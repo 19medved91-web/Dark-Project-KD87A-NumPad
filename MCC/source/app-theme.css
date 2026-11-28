@@ -1,0 +1,151 @@
+:root{
+  --preview-key-bg:#061018;
+  --preview-key-border:#75828b;
+  --preview-idle-border:#4c5962;
+  --preview-idle-inner:#1d2a33;
+  --preview-key-inset:#24313a;
+  --preview-key-base-inset:#23323c;
+  --preview-key-text:#fff;
+  --preview-case-border:#d6dfe4;
+  --preview-case-inset:#0a141b;
+  --preview-case-line:#6a7882;
+  --preview-control-border:#dbe1e5;
+  --preview-wheel-base:#080b0d;
+  --preview-wheel-stripe:#3c4145;
+  --preview-wheel-inner:#1b242b;
+  --preview-wheel-rgb:60,65,69;
+  --preview-lcd-bg:#010609;
+  --preview-lcd-label:#d1dbe0;
+  --preview-lcd-text:#f0eee9;
+  --preview-fn-bg:#121314;
+  --preview-fn-border:#55565c;
+  --preview-fn-inner:#242529;
+  --preview-hover-border:#88898f;
+  --preview-assigned-text:#f9d8bf;
+  --preview-fixed-text:#ffe9eb;
+  --preview-pressed-outline:rgba(255,255,255,.96);
+  --preview-lock-off:#16222b;
+  color-scheme:dark;
+  --app-surface-inset:#121314;
+  --app-surface-high:#1b1c1f;
+  --app-surface-low:#151618;
+  --app-line-soft:#242529;
+  --app-control-line:#3e3f45;
+  --app-line-hover:#717279;
+  --app-neutral-label:#88898f;
+  --app-text-secondary:#dedcd7;
+  --app-text-tertiary:#cccbc7;
+  --app-active-text:#f9d8bf;
+  --app-selected-bg:#33251d;
+  --app-switch-knob:#f4f6f8;
+  --app-danger-line:#62352f;
+  --app-danger-hover:#b64b42;
+  --app-danger-surface:#1b1112;
+  --app-disabled-line:#3b3030;
+  --app-danger-strong:#7a3b32;
+  --app-focus:#a9c0cc;
+  --app-accent-rgb:241,148,81;
+  --app-green-rgb:138,186,157;
+  --app-stage-rgb:38,35,32;
+  --app-dialog-overlay:rgba(0,0,0,.72);
+  --app-dialog-shadow:rgba(0,0,0,.65);
+  --app-picker-overlay:#000b;
+  --app-release-overlay:#0f101199;
+}
+:root[data-theme="light"]{
+  --preview-key-bg:#faf9f7;
+  --preview-key-border:#aaa69f;
+  --preview-idle-border:#aaa69f;
+  --preview-idle-inner:#dedad3;
+  --preview-key-inset:#e0ddd8;
+  --preview-key-base-inset:#e0ddd8;
+  --preview-key-text:#292724;
+  --preview-case-border:#b7b4ae;
+  --preview-case-inset:#f0eeea;
+  --preview-case-line:#aaa69f;
+  --preview-control-border:#aaa69f;
+  --preview-wheel-base:#faf9f7;
+  --preview-wheel-stripe:#b7b4ae;
+  --preview-wheel-inner:#dedad3;
+  --preview-wheel-rgb:183,180,174;
+  --preview-lcd-bg:#ffffff;
+  --preview-lcd-label:#55514c;
+  --preview-lcd-text:#292724;
+  --preview-fn-bg:#faf9f7;
+  --preview-fn-border:#aaa69f;
+  --preview-fn-inner:#dedad3;
+  --preview-hover-border:#7f7b74;
+  --preview-assigned-text:#80491f;
+  --preview-fixed-text:#8f1f29;
+  --preview-pressed-outline:rgba(41,39,36,.9);
+  --preview-lock-off:#e4e1dd;
+  color-scheme:light;
+  --bg:#eeece8;
+  --panel:#ffffff;
+  --panel2:#f5f3f0;
+  --line:#d9d6d1;
+  --line2:#a9a59e;
+  --accent:#9c5424;
+  --accent2:#8d491e;
+  --text:#292724;
+  --muted:#64615d;
+  --green:#2d7048;
+  --danger:#a83f36;
+  --blue:#356d9f;
+  --app-surface-inset:#faf9f7;
+  --app-surface-high:#ffffff;
+  --app-surface-low:#fbfaf8;
+  --app-line-soft:#e4e1dd;
+  --app-control-line:#c6c4c1;
+  --app-line-hover:#9f9c98;
+  --app-neutral-label:#64615d;
+  --app-text-secondary:#3c3a37;
+  --app-text-tertiary:#55514c;
+  --app-active-text:#80491f;
+  --app-selected-bg:#f8e9de;
+  --app-switch-knob:#ffffff;
+  --app-danger-line:#d6aba5;
+  --app-danger-hover:#a83f36;
+  --app-danger-surface:#fff1ef;
+  --app-disabled-line:#d5c8c6;
+  --app-danger-strong:#b15a4f;
+  --app-focus:#577994;
+  --app-accent-rgb:156,84,36;
+  --app-green-rgb:45,112,72;
+  --app-stage-rgb:226,218,209;
+  --app-dialog-overlay:rgba(30,36,43,.28);
+  --app-dialog-shadow:rgba(30,36,43,.16);
+  --app-picker-overlay:rgba(30,36,43,.28);
+  --app-release-overlay:#eeeae699;
+}
+:root[data-theme="light"] .topbar{background:var(--bg);color:var(--text)}
+.kd-detection-row{height:auto;min-height:48px;gap:8px;padding-block:8px}
+.kd-detection-row>b{text-align:right;overflow-wrap:anywhere}
+.kd-detection-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+#kdDetectionModel{
+  color:var(--text);
+  background-color:var(--app-surface-inset);
+  border-color:var(--app-control-line);
+  border-radius:4px;
+  color-scheme:inherit;
+}
+#numModelSelect{
+  color:var(--text);
+  background-color:var(--app-surface-inset);
+  border-color:var(--app-control-line);
+  border-radius:4px;
+  color-scheme:inherit;
+}
+#numModelSelect option{
+  color:var(--text);
+  background-color:var(--app-surface-inset);
+}
+#numModelSelect:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.lcd{color:var(--preview-lcd-text)}
+
+:root[data-theme="light"] .medved-wordmark{filter:url(#medvedWordmarkInk)}
+:root[data-theme="light"] .fn-device-stage .key.fn-assigned,
+:root[data-theme="light"] .fn-device-stage .key.fn-fixed{text-shadow:none!important}
