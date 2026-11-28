@@ -5,7 +5,7 @@ I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?sho
 
 ## MCC Screenshots
 
-Main screen
+![Main screen](https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144)
 
 <details>
 <summary>All MCC screenshots (click to expand)</summary>
