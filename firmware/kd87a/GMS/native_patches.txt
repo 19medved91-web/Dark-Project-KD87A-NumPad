@@ -1,0 +1,652 @@
+# Native integration patches for the verified factory application.
+# The four ELF sections and the game prompt are installed separately.
+# Offsets are hexadecimal. Erase lengths are decimal. bl and thumb resolve linker symbols.
+# Offset  Operation  Argument       Reason
+0000c  thumb  beta_game_hard_fault  # Record a game frame fault before the stock reset handler
+00058  thumb  beta_lcd_frame_irq  # Close the theme display transfer only after SPI0 drains
+00266  bl     beta_lcd_sleep  # Quiesce theme DMA before the stock LCD sleep routine
+00312  bl     beta_rgb_wired_suspend  # Keep matrix PWM running across USB suspend while RGB is enabled
+00316  write  28d1          # Keep matrix PWM running across USB suspend while RGB is enabled
+00348  bl     beta_lcd_sleep  # Quiesce theme DMA before the stock LCD sleep routine
+0036a  write  00bf00bf      # Run the stock vendor service after HID
+0037a  bl     beta_macro_keyboard  # beta_macro_keyboard
+00392  bl     beta_macro_nkro  # beta_macro_nkro
+003d6  bl     beta_macro_consumer  # beta_macro_consumer
+003e8  bl     beta_macro_system  # beta_macro_system
+003fa  bl     beta_macro_mouse  # beta_macro_mouse
+00410  write  0ae0          # Skip the retired upload's EP4 completion reply
+00412  erase  22            # Erase retired stock EP3 upload code or literals
+00428  write  37e2          # Send HID before the stock vendor service
+00444  write  00bf00bf      # Detach the stock LCD DMA timer during native initialization
+00450  write  12e0          # Skip the retired UART resend state
+00452  erase  38            # Erase the retired stock UART transport or private writer
+00480  bl     beta_rgb_stock_tick  # beta_rgb_stock_tick
+004d4  write  02e0          # Skip padding left by retired periodic calls
+004d6  erase  6             # Erase detached stock block retired_tick_padding
+004dc  bl     beta_theme_movie_tick  # Remove retired animation producer before historical cleanup audits
+00512  bl     transport_event  # transport_event
+00536  write  09e0          # Bypass deferred internal Flash save for old LCD scenes
+00538  erase  20            # Erase detached stock block stock_fn_lcd
+0055e  bl     beta_version_expire  # Existing LCD timeout posts restore job
+00562  write  0de0          # Return to stock periodic path after timeout
+0057c  write  00bf00bf      # Stop obsolete LCD refresh from clearing the shared notice queue
+00610  erase  8             # Erase retired stock EP3 upload code or literals
+00644  erase  4             # Erase detached stock block C12
+0064c  write  00bf          # Do not select the old animation scene
+0064e  write  00bf00bf      # Remove call to a detached stock routine
+0069c  write  00bf          # Do not select the old clock scene
+006a0  write  00bf00bf      # Detach stock LCD producer 101
+006a6  write  00bf00bf      # Detach stock LCD producer 73
+006ac  write  00bf00bf      # Detach stock LCD producer 74
+006b2  write  00bf00bf      # Detach stock LCD producer 75
+006b8  write  00bf00bf      # Detach stock LCD producer 76
+006be  write  00bf00bf      # Detach stock LCD producer 104
+006c4  write  00bf00bf      # Detach stock LCD producer 77
+006ca  write  00bf00bf      # Detach stock LCD producer 105
+006d0  write  00bf00bf      # Detach stock LCD producer 78
+006d4  write  00bf00bf      # Detach RTC from automatic scene and unrelated operations
+006da  write  00bf          # Do not select the old clock scene
+006e6  write  00bf00bf      # Detach stock LCD producer 101
+006ec  write  00bf00bf      # Detach stock LCD producer 102
+00740  bl     beta_hold_expired  # Dispatch factory reset only for the armed Fn+Delete
+007a4  write  00bf00bf      # Do not queue discarded stock LCD messages
+007ee  write  05e0          # Remove LCD diagnostic entry
+0083a  write  00bf00bf      # Detach RTC from automatic scene and unrelated operations
+00858  bl     beta_kd_start  # beta_kd_start
+00860  write  00bf00bf      # Remove UART effect startup
+00864  write  00bf00bf      # Remove stock extra effect startup
+0086c  write  00bf00bf      # Initialize SPI1 before restoring external settings
+00870  write  00bf00bf      # Leave UART2 clock and interrupt disabled at startup
+00878  bl     single_screen_start  # single_screen_start
+00886  write  03f01afc      # Consume the matrix before background work
+0088a  write  17e0          # Send key reports before periodic and LCD work
+0088c  write  fff7cdfd      # Run periodic work after HID
+00890  write  10f01afa      # Run the LCD event worker after HID
+00894  write  0ff085fc      # Run the LCD transfer worker after HID
+00898  write  f4e7          # Return to watchdog and input
+0089a  bl     beta_vendor_tail  # Stock USB vendor tail
+0089e  write  00bf00bf00bf00bf00bf00bf  # Remove superseded main-loop calls
+008aa  erase  18            # Erase the retired stock UART transport or private writer
+008c0  write  e4e7          # USB return to periodic and LCD work
+008c2  erase  246           # Erase dormant GPIO serial or alternate sleep (C01)
+009ba  write  00bf          # Remove the unused stock GPIO serial tick
+009be  write  00bf          # Remove the unused stock GPIO serial tick
+009c4  write  0ae0          # Resume SysTick after the retired RGB and UART2 timers
+009c6  erase  22            # Native firmware adjustment
+00a02  write  00bf00bf      # Remove timers used only by the disabled stock RGB renderer
+00a06  write  00bf00bf      # Remove stock extra effect scheduling
+00a0c  erase  14            # Erase detached stock block C08
+00adc  erase  40            # Erase dormant GPIO serial or alternate sleep (C01)
+00b08  erase  8             # Erase dormant GPIO serial or alternate sleep (C01)
+00b18  erase  4             # Erase detached stock block C08
+00c30  erase  244           # Native firmware adjustment
+00d34  erase  28            # Native firmware adjustment
+00e94  erase  46            # Erase detached stock block C08
+00fb8  write  00bf00bf      # Keep EP3 interrupt acknowledgement only
+01048  bl     beta_usb_bus_reset  # beta_usb_bus_reset
+01084  bl     beta_lamp_out_hook  # beta_lamp_out_hook
+012cc  erase  66            # Erase detached stock block C14
+01322  erase  54            # Erase detached stock block C14
+01400  erase  8             # Erase detached stock block C14
+0144a  write  014b184700bf  # Clear the pending suspend request on USB resume before native resume handling
+01450  thumb  beta_usb_wired_resume  # Clear the pending suspend request on USB resume before native resume handling
+01574  write  fff78dfe      # Disable EP3 instead of arming it on configuration
+0190a  bl     beta_lamp_descriptor_hook  # beta_lamp_descriptor_hook
+01942  bl     beta_lamp_setup_hook  # beta_lamp_setup_hook
+019a4  bl     beta_lamp_standard_hook  # beta_lamp_standard_hook
+019aa  bl     beta_lamp_class_hook  # beta_lamp_class_hook
+019d4  bl     beta_feature_status_hook  # Keep BOOT magic exclusive to stock Feature requests
+01a08  bl     beta_boot_notice_hook  # beta_boot_notice_hook
+01a18  bl     beta_clean_boot_handoff  # Clear volatile user data before the stock ROM handoff on a verified full clean
+01aac  bl     beta_feature_out_hook  # Separate MEDVED Feature requests from the stock BOOT buffer
+01ae6  write  d8e7          # Detach direct legacy USB PWM writer
+01ae8  erase  82            # Erase retired stock USB/UART code or literals
+01bc0  erase  24            # Erase retired stock USB/UART code or literals
+01e4c  bl     beta_feature_get_hook  # beta_feature_get_hook
+020a4  erase  138           # Native firmware adjustment
+022b2  write  00bf00bf      # Do not queue discarded stock LCD messages
+022b8  write  00bf00bf      # Do not queue discarded stock LCD messages
+022bc  write  c8e7          # Remove input-switch scene
+022cc  write  00bf00bf      # Detach stock LCD producer 72
+022d4  write  00bf          # Detach old LCD frame address
+022e8  write  00bf00bf      # Detach stock LCD producer 62
+022f0  write  00bf00bf      # Detach stock LCD producer 63
+02374  write  00bf00bf      # Detach stock LCD producer 6
+023de  write  28e0          # Wheel volume up without LCD menu
+023f6  write  00bf00bf      # Detach stock LCD producer 8
+0241e  write  00bf00bf      # Detach stock LCD producer 72
+02426  write  00bf          # Detach old LCD frame address
+0242c  write  00bf00bf      # Detach stock LCD producer 8
+0243e  bl     beta_wheel_up  # Queue the theme event and preserve the native media action
+02454  write  2ae0          # Wheel volume down without LCD menu
+0246c  write  00bf00bf      # Detach stock LCD producer 9
+02498  write  00bf00bf      # Detach stock LCD producer 72
+024a0  write  00bf          # Detach old LCD frame address
+024a6  write  00bf00bf      # Detach stock LCD producer 9
+024b8  bl     beta_wheel_down  # Queue the theme event and preserve the native media action
+024d4  write  10e0          # Release wheel consumer report directly
+024de  write  00bf00bf      # Detach stock LCD producer 10
+024f2  write  00bf00bf      # Detach stock LCD producer 11
+024f8  bl     beta_fn_wheel_timeout  # Complete a volume tick without clearing a later Fn media report
+024fc  write  03e0          # Complete a volume tick without clearing a later Fn media report
+02d7c  write  1de0          # Retain base assignments, detach legacy Fn assignment page
+02d7e  erase  60            # Erase detached stock block stock_fn_lcd
+030e4  write  00bf00bf      # Detach stock LCD producer 9
+030ec  write  00bf00bf      # Detach stock LCD producer 11
+030fa  write  00bf00bf      # Detach stock LCD producer 8
+03102  write  00bf00bf      # Detach stock LCD producer 10
+03110  write  00bf00bf      # Detach stock LCD producer 12
+03118  write  00bf00bf      # Detach stock LCD producer 13
+03320  write  00bf00bf      # Remove call to a detached stock routine
+03328  write  00bf00bf      # Remove call to a detached stock routine
+0334e  write  00bf00bf      # Stop obsolete LCD refresh from clearing the shared notice queue
+03362  write  91e7          # Consume legacy screen-cycle shortcut
+03384  write  00bf00bf      # Remove call to a detached stock routine
+03396  write  00bf00bf      # Remove call to a detached stock routine
+033e8  write  00bf00bf      # Detach stock LCD producer 101
+033ee  write  00bf00bf      # Detach stock LCD producer 73
+033f4  write  00bf00bf      # Detach stock LCD producer 74
+033fa  write  00bf00bf      # Detach stock LCD producer 75
+03400  write  00bf00bf      # Detach stock LCD producer 76
+03406  write  00bf00bf      # Detach stock LCD producer 104
+0340c  write  00bf00bf      # Detach stock LCD producer 77
+03412  write  00bf00bf      # Detach stock LCD producer 105
+03418  write  00bf00bf      # Detach stock LCD producer 78
+0341c  write  00bf00bf      # Detach RTC from automatic scene and unrelated operations
+0342c  write  00bf00bf      # Detach stock LCD producer 101
+03432  write  00bf00bf      # Detach stock LCD producer 102
+03458  write  00bf00bf      # Remove call to a detached stock routine
+03460  write  00bf00bf      # Remove call to a detached stock routine
+03566  write  00bf00bf      # Remove call to a detached stock routine
+0358c  write  00bf00bf      # Remove call to a detached stock routine
+035b2  write  00bf00bf      # Remove call to a detached stock routine
+035d8  write  00bf00bf      # Remove call to a detached stock routine
+03614  write  00bf00bf      # Stop obsolete LCD refresh from clearing the shared notice queue
+03674  write  12e0          # Keep reset hold without LCD prompt
+0367c  write  00bf00bf      # Detach stock LCD producer 101
+03688  write  00bf00bf      # Detach stock LCD producer 103
+03696  write  01e0          # Legacy reset release without LCD redraw
+03698  write  00bf00bf      # Stop obsolete LCD refresh from clearing the shared notice queue
+036a8  write  00bf00bf      # Remove call to a detached stock routine
+036ae  write  00bf00bf      # Detach stock LCD producer 8
+036b4  write  00bf00bf      # Remove call to a detached stock routine
+036ba  write  00bf00bf      # Detach stock LCD producer 10
+036cc  write  00bf00bf      # Remove call to a detached stock routine
+036d2  write  00bf00bf      # Detach stock LCD producer 9
+036d8  write  00bf00bf      # Remove call to a detached stock routine
+036de  write  00bf00bf      # Detach stock LCD producer 10
+036f8  write  52e0          # Direct mute without LCD menu
+03716  write  00bf00bf      # Detach stock LCD producer 12
+037ae  bl     beta_wheel_mute  # Queue the theme event and preserve the native media action
+037c0  write  00bf00bf      # Detach stock LCD producer 13
+03802  write  00bf00bf      # Detach stock LCD producer 10
+0385e  write  00bf00bf      # Detach stock LCD producer 11
+038b4  write  00bf00bf      # Detach stock LCD producer 11
+03902  write  00bf00bf      # Detach stock LCD producer 11
+03932  write  00bf00bf      # Detach stock LCD producer 9
+03992  write  0021          # Preserve only normal stock key selection
+03a3a  write  23e0          # Preserve only normal stock release selection
+03a3c  erase  70            # Erase detached stock block stock_fn_lcd
+03ada  write  1ae0          # Remove stock Fn+Ctrl arrow combinations
+03adc  erase  54            # Erase detached stock block stock_fn_lcd
+03b12  bl     beta_version_key  # beta_version_key
+03b3c  bl     beta_win_lock  # Apply MEDVED Win lock to effective GUI usages
+03d68  erase  2             # Erase detached stock block C12
+03d88  erase  584           # Remove unreachable audited stock RGB instructions
+03ff0  erase  128           # Native firmware adjustment
+0409c  bl     beta_rgb_stock_key  # beta_rgb_stock_key
+040b8  write  0628          # Process only the six sampled rows of each changed column
+040ca  bl     beta_matrix_take_snapshot  # Release the scanner before debounce and HID
+040ce  write  2846          # Reuse the matrix-state base already held in r5
+040d0  write  2a46          # Reuse the matrix-state base already held in r5
+0410c  write  2846          # Reuse the matrix-state base already held in r5
+0412c  write  00bf00bf      # Detach superseded unsafe pair-stream macro player
+04136  write  00bf          # Keep the next snapshot published by IRQ
+04144  bl     beta_macro_tick  # beta_macro_tick
+04186  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+0418e  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+04196  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+0419e  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041a6  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041b0  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041ba  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+041c4  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+041ce  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041d6  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041de  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041e8  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041f2  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+041fe  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+0420a  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+04216  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+0421e  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+04276  bl     beta_matrix_sample_rows  # Sample each GPIO row port once
+0427a  write  1de0          # Retain the native matrix return
+0427c  erase  60            # Erase detached stock block stock_matrix_rows
+042ba  erase  84            # Native firmware adjustment
+04418  write  00bf          # Remove old LCD Flash save request; retain RTC update
+0441a  write  00bf00bf      # Remove call to a detached stock routine
+0443e  bl     beta_rtc_write_and_refresh  # Keep the stock RTC writer and request a theme clock refresh
+04486  write  00bf          # RTC update without changing screen
+0448a  write  00bf00bf      # Detach stock LCD producer 101
+04490  write  00bf00bf      # Detach stock LCD producer 73
+04496  write  00bf00bf      # Detach stock LCD producer 74
+0449c  write  00bf00bf      # Detach stock LCD producer 75
+044a2  write  00bf00bf      # Detach stock LCD producer 76
+044a8  write  00bf00bf      # Detach stock LCD producer 104
+044ae  write  00bf00bf      # Detach stock LCD producer 77
+044b4  write  00bf00bf      # Detach stock LCD producer 105
+044ba  write  00bf00bf      # Detach stock LCD producer 78
+044c4  write  00bf          # Remove old LCD Flash save request; retain RTC update
+0460e  write  00bf00bf      # Detach RTC from automatic scene and unrelated operations
+04632  erase  416           # Erase retired stock USB/UART code or literals
+04824  erase  20            # Erase retired stock EP3 upload code or literals
+04844  erase  8             # Erase retired stock EP3 upload code or literals
+04880  erase  14            # Erase retired stock USB/UART code or literals
+048ac  write  26e0          # Use the retained Flash read, without direct PWM readback
+048ae  erase  60            # Erase retired stock USB/UART code or literals
+049f6  write  5fe0          # Reject obsolete USER Flash write 11 before erase
+049f8  erase  10            # Erase retired stock USB/UART code or literals
+04a06  write  57e0          # Reject obsolete USER Flash write 27 before erase
+04a08  erase  10            # Erase retired stock USB/UART code or literals
+04a16  write  4fe0          # Reject legacy RGB record write 13
+04a18  erase  10            # Erase retired stock USB/UART code or literals
+04a26  write  47e0          # Reject obsolete USER Flash write 23 before erase
+04a28  erase  10            # Erase retired stock USB/UART code or literals
+04a36  write  3fe0          # Reject obsolete USER Flash write 15 before erase
+04a38  erase  10            # Erase retired stock USB/UART code or literals
+04a46  write  37e0          # Reject legacy configuration write 17
+04a48  erase  10            # Erase retired stock USB/UART code or literals
+04a70  write  22e0          # Reject obsolete USER Flash save F0
+04a72  erase  10            # Erase retired stock USB/UART code or literals
+04a88  write  16e0          # Reject obsolete out-of-range PWM readback F5
+04a8a  erase  18            # Native firmware adjustment
+04a9c  write  0ce0          # Reject legacy direct RGB command 20
+04a9e  erase  4             # Erase retired stock USB/UART code or literals
+04aa2  write  09e0          # Reject retired stock EP3 upload command (38/72)
+04aa4  erase  2             # Erase retired stock EP3 upload code or literals
+04aa6  write  07e0          # Reject retired stock EP3 upload command (38/72)
+04aa8  erase  2             # Erase retired stock EP3 upload code or literals
+04bbc  write  e0e7          # Close obsolete USER write or PWM path at GET dispatch
+04bbe  erase  20            # Erase retired stock USB/UART code or literals
+04bec  write  c8e7          # Close obsolete USER write or PWM path at GET dispatch
+04bee  erase  20            # Erase retired stock USB/UART code or literals
+04c1e  erase  2             # Erase detached stock block C12
+04c26  write  abe7          # Close obsolete USER write or PWM path at GET dispatch
+04c28  erase  24            # Erase retired stock USB/UART code or literals
+04c54  erase  4             # Erase retired stock USB/UART code or literals
+04c96  write  73e7          # Close obsolete USER write or PWM path at GET dispatch
+04c98  erase  24            # Erase retired stock USB/UART code or literals
+04cc8  write  5ae7          # Close obsolete USER write or PWM path at GET dispatch
+04cca  erase  22            # Erase retired stock USB/UART code or literals
+04cf8  write  42e7          # Close obsolete USER write or PWM path at GET dispatch
+04cfa  erase  22            # Erase retired stock USB/UART code or literals
+04d10  write  36e7          # Close obsolete USER write or PWM path at GET dispatch
+04d12  erase  10            # Erase retired stock USB/UART code or literals
+04d1c  write  30e7          # Close obsolete USER write or PWM path at GET dispatch
+04d1e  erase  8             # Erase retired stock USB/UART code or literals
+04d26  write  2be7          # Reject retired stock EP3 upload command (38/72)
+04d28  erase  52            # Erase retired stock EP3 upload code or literals
+04d5c  write  10e7          # Reject retired stock EP3 upload command (38/72)
+04d5e  erase  76            # Erase retired stock EP3 upload code or literals
+04de0  write  00206070      # Clear retired USER Flash write state 2 and return
+04dfa  write  00206070      # Clear retired upload state 5 and return
+04e60  erase  16            # Erase retired stock EP3 upload code or literals
+04eb2  erase  970           # Erase the retired stock UART transport or private writer
+05288  erase  754           # Native firmware adjustment
+055de  erase  84            # Erase inactive helper C09
+0565e  write  00bf00bf      # Detach stock LCD producer 72
+05674  write  00bf          # Detach old LCD frame address
+0567a  write  00bf          # Detach old LCD frame address
+0567e  write  00bf00bf      # Detach stock LCD producer 66
+0568e  erase  30            # Erase the retired stock UART transport or private writer
+056b0  erase  16            # Erase the retired stock UART transport or private writer
+056c4  erase  4             # Erase inactive helper C09
+056e4  erase  1018          # Native firmware adjustment
+05ae0  erase  1678          # Native firmware adjustment
+06170  erase  1056          # Native firmware adjustment
+06594  erase  304           # Erase the retired stock UART transport or private writer
+06824  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+06844  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+06864  write  0020          # Write only the intended GPIO mask
+06884  write  0020          # Write only the intended GPIO mask
+068a4  write  0020          # Write only the intended GPIO mask
+068c4  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+068e6  write  0020          # Write only the intended GPIO mask
+06904  write  0021          # Write only the intended GPIO mask
+06924  write  0021          # Write only the intended GPIO mask
+06944  write  0020          # Write only the intended GPIO mask
+06964  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+06984  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+069a6  write  0021          # Write only the intended GPIO mask
+069c4  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+069de  erase  4             # Erase detached stock block C12
+069ec  write  0020          # Write only the intended GPIO mask
+06a0c  write  0021          # Write only the intended GPIO mask
+06a2c  write  0020          # Write only the intended GPIO mask
+06a4c  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+06a64  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+06a6e  write  0021          # Write only the intended GPIO mask
+06a78  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+06a84  write  0021          # Write only the intended GPIO mask
+06b3a  bl     beta_matrix_wrap  # End the IRQ scan at column seventeen
+06b52  bl     beta_matrix_wrap  # End the IRQ scan at column seventeen
+06bf0  write  617e0020      # Align the scanner snapshot with the consumer buffer
+06c00  erase  250           # Native firmware adjustment
+06cfc  erase  28            # Native firmware adjustment
+06d30  erase  56            # Erase detached stock block C08
+06dc6  erase  318           # Native firmware adjustment
+06f0c  erase  4             # Erase detached stock block C08
+06f14  erase  56            # Native firmware adjustment
+06f9e  erase  12            # Erase detached stock block C13
+06fd0  erase  6             # Erase detached stock block C13
+06ff8  erase  2             # Erase detached stock block C13
+07800  erase  860           # Native firmware adjustment
+07b9e  write  02e0          # RTC read independent of LCD scene
+07bda  write  00bf00bf      # Detach stock LCD producer 78
+07bfa  write  00bf00bf      # Detach stock LCD producer 77
+07c1a  write  00bf00bf      # Detach stock LCD producer 76
+07c3a  write  00bf00bf      # Detach stock LCD producer 75
+07c5a  write  00bf00bf      # Detach stock LCD producer 74
+07c78  write  00bf00bf      # Detach stock LCD producer 73
+07c7e  erase  102           # Erase inactive helper C07
+07d6e  erase  66            # Erase inactive helper C07
+07ebe  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+07eca  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+07f5a  erase  20            # Erase detached stock block C08
+07f8c  write  00bf          # Skip reserved Flash LPMODE 0x31 at USER reset
+07f9e  bl     beta_game_stack_capture  # Capture game stack usage before stock USER SRAM initialization
+07ff8  write  0115          # USER USB bcdDevice
+08e32  erase  56            # Erase detached stock block C08
+08f18  erase  48            # Remove audited stock remnant C05
+0b03e  write  00bf00bf      # Skip clearing stock opacity before overwriting the whole frame
+0b078  write  00bf00bf      # Skip the initial clear of the unused stock opacity frame
+0b0a6  write  0020          # Restore USB mode even if older settings selected UART
+0b10c  erase  738           # Remove unreachable audited stock RGB instructions
+0b434  erase  252           # Native firmware adjustment
+0b53a  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+0b548  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+0b558  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+0b56a  erase  612           # Remove unreachable audited stock RGB instructions
+0b834  write  00bf00bf      # Skip resetting the unused stock opacity frame
+0b854  write  00bf00bf      # Remove stock effect restart after factory reset
+0b858  bl     single_screen_start  # single_screen_start
+0b860  erase  28            # Native firmware adjustment
+0b888  erase  8             # Native firmware adjustment
+0b894  erase  36            # Native firmware adjustment
+0b8c8  erase  1010          # Remove unreachable audited stock RGB instructions
+0bcbc  erase  2170          # Native firmware adjustment
+0c538  erase  1066          # Native firmware adjustment
+0c964  erase  2214          # Native firmware adjustment
+0d20c  erase  2184          # Native firmware adjustment
+0da98  erase  68            # Native firmware adjustment
+0daf0  erase  51            # Native firmware adjustment
+0db25  erase  432           # Native firmware adjustment
+0dcd7  erase  513           # Remove unreachable audited stock RGB instructions
+0dee0  erase  92            # Native firmware adjustment
+0df64  erase  138           # Remove unreachable audited stock RGB instructions
+0e060  erase  120           # Remove unreachable audited stock RGB instructions
+0e0f8  erase  4             # Remove unused audited stock RGB literal
+0e100  erase  8             # Native firmware adjustment
+0e138  erase  16            # Native firmware adjustment
+0e2ce  erase  600           # Native firmware adjustment
+0e548  erase  100           # Native firmware adjustment
+0e5c2  erase  924           # Remove unreachable audited stock RGB instructions
+0e968  erase  1486          # Native firmware adjustment
+0ef38  erase  4             # Remove audited stock remnant C02
+0ef40  erase  12            # Remove audited stock remnant C02
+0ef58  write  0021          # Write only the intended GPIO mask
+0ef66  write  0020          # Write only the intended GPIO mask
+0efee  write  0020          # Write only the intended GPIO mask
+0f004  write  0020          # Write only the intended GPIO mask
+0f010  write  0020          # Write only the intended GPIO mask
+0f1c2  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+0f1d6  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+0f26c  erase  98            # Unreachable former LCD instructions
+0f3a4  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+0f3c8  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+0f3ec  erase  2             # Remove audited stock remnant C05
+0f400  erase  84            # Remove audited stock remnant C05
+0f468  erase  162           # Remove audited stock remnant C05
+0f50f  erase  731           # Native firmware adjustment
+0f7ec  erase  572           # Native firmware adjustment
+0fa2a  erase  1254          # Native firmware adjustment
+0ff28  erase  249           # Unreachable former LCD instructions
+10026  erase  380           # Native firmware adjustment
+101f4  bl     beta_version_dispatch  # beta_version_dispatch
+101f8  write  08            # One-screen switch table
+10202  erase  98            # One-screen switch table
+10274  erase  18            # Unreachable former LCD instructions
+102c0  erase  8             # Native firmware adjustment
+1037c  erase  104           # Native firmware adjustment
+103f6  erase  756           # Unreachable former LCD instructions
+1070c  erase  20            # Native firmware adjustment
+10728  erase  450           # Native firmware adjustment
+108ec  erase  36            # Native firmware adjustment
+1097c  erase  796           # Native firmware adjustment
+10d00  bl     single_screen_dispatch  # single_screen_dispatch
+10d04  erase  19            # Delete 17-mode selector
+10d18  erase  104           # Unreachable former LCD instructions
+10d84  erase  4             # Unused former LCD literal
+10d90  erase  84            # Native firmware adjustment
+10dec  erase  32            # Native firmware adjustment
+10e0f  erase  195           # Native firmware adjustment
+10ed4  erase  301           # Native firmware adjustment
+11002  erase  314           # Unreachable former LCD instructions
+1113e  erase  384           # Native firmware adjustment
+112c0  erase  424           # Unreachable former LCD instructions
+1146a  erase  53            # Native firmware adjustment
+114a0  erase  185           # Native firmware adjustment
+1155a  erase  521           # Native firmware adjustment
+11764  erase  239           # Native firmware adjustment
+11854  erase  212           # Unreachable former LCD instructions
+11964  write  00bf00bf      # Detach stock LCD producer 72
+1196a  write  00bf          # Detach old LCD frame address
+1196e  write  00bf00bf      # Detach stock LCD producer 67
+119a8  write  00bf00bf      # Stop obsolete LCD refresh from clearing the shared notice queue
+119e8  write  00bf00bf      # Detach stock LCD producer 87
+119f0  write  00bf00bf      # Detach stock LCD producer 72
+119fc  write  00bf          # Detach old LCD frame address
+11a02  write  00bf          # Detach old LCD frame address
+11a08  write  00bf00bf      # Detach stock LCD producer 57
+11a10  write  00bf00bf      # Detach stock LCD producer 58
+11a18  write  00bf00bf      # Detach stock LCD producer 59
+11a20  write  00bf00bf      # Detach stock LCD producer 60
+11a28  write  00bf00bf      # Detach stock LCD producer 61
+11a4a  write  00bf00bf      # Detach stock LCD producer 72
+11a50  write  00bf          # Detach old LCD frame address
+11a54  write  00bf00bf      # Detach stock LCD producer 88
+11a64  write  00bf00bf      # Detach stock LCD producer 72
+11a6a  write  00bf          # Detach old LCD frame address
+11a6e  write  00bf00bf      # Detach stock LCD producer 65
+11a7a  erase  2             # Erase detached stock block C12
+11aa0  write  00bf00bf      # Detach stock LCD producer 72
+11aa6  write  00bf          # Detach old LCD frame address
+11aaa  write  00bf00bf      # Detach stock LCD producer 69
+11abe  write  00bf00bf      # Detach stock LCD producer 72
+11ac4  write  00bf          # Detach old LCD frame address
+11ac8  write  00bf00bf      # Detach stock LCD producer 68
+11af8  write  00bf00bf      # Detach stock LCD producer 81
+11b08  write  00bf00bf      # Detach stock LCD producer 82
+11b10  erase  80            # Native firmware adjustment
+11b8e  write  00bf00bf      # Detach stock LCD producer 85
+11b9e  write  00bf00bf      # Detach stock LCD producer 83
+11ba6  write  00bf00bf      # Detach stock LCD producer 86
+11bae  write  00bf00bf      # Detach stock LCD producer 84
+11bf6  write  00bf00bf      # Detach stock LCD producer 81
+11bfe  write  00bf00bf      # Detach stock LCD producer 72
+11c04  write  00bf          # Detach old LCD frame address
+11c08  write  00bf00bf      # Detach stock LCD producer 71
+11c20  write  00bf00bf      # Detach stock LCD producer 82
+11c28  write  00bf00bf      # Detach stock LCD producer 85
+11c38  write  00bf00bf      # Detach stock LCD producer 83
+11c40  write  00bf00bf      # Detach stock LCD producer 86
+11c48  write  00bf00bf      # Detach stock LCD producer 84
+11c4e  erase  29            # Native firmware adjustment
+11c6c  erase  205           # Native firmware adjustment
+11d3a  erase  45            # Native firmware adjustment
+11d68  erase  67            # Native firmware adjustment
+11dac  erase  49            # Native firmware adjustment
+11dde  erase  404           # Unreachable former LCD instructions
+11f80  erase  612           # Native firmware adjustment
+1224c  erase  12            # Remove audited stock remnant C11
+12372  erase  202           # Native firmware adjustment
+1250c  erase  56            # Erase detached stock block C08
+12560  write  7047          # Return from the unused UART2 vector
+12562  erase  378           # Erase the retired stock UART transport or private writer
+12722  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+1272c  write  0021          # Write only the intended GPIO mask
+12736  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+12742  write  0021          # Write only the intended GPIO mask
+127da  write  d9e0          # Advance empty PWM slots without loading match values during Flash erase
+127de  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+127ee  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+127fe  write  0023          # Write only the intended GPIO mask
+1280e  write  0023          # Write only the intended GPIO mask
+1281e  write  0023          # Write only the intended GPIO mask
+1282e  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+1283c  write  0022          # Write only the intended GPIO mask
+1284a  write  0023          # Write only the intended GPIO mask
+1285a  write  0023          # Write only the intended GPIO mask
+1286a  write  0023          # Write only the intended GPIO mask
+1287a  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+1288a  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+12898  write  0022          # Write only the intended GPIO mask
+128a6  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+128b2  erase  4             # Erase detached stock block C12
+128be  write  0023          # Write only the intended GPIO mask
+128ce  write  0023          # Write only the intended GPIO mask
+128de  write  0023          # Write only the intended GPIO mask
+128ee  write  0022          # Write the exact retained GPIO mask without reading a write-only alias
+129f6  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a02  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a10  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a24  write  0021          # Write the exact retained GPIO mask without reading a write-only alias
+12a3a  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a52  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a70  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a7a  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a86  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12a96  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12aae  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12aba  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12ad2  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12ade  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12aea  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12af2  erase  130           # Erase inactive helper C07
+12bcc  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12bd8  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12be6  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12bec  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12c12  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12c1e  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12c3c  write  0020          # Write the exact retained GPIO mask without reading a write-only alias
+12ca0  erase  60            # Erase inactive helper C07
+12d70  write  02d3          # Retain Flash mode 0x39 at nominal 48 MHz
+12d7c  write  03d9          # Use documented low-frequency Flash mode at exactly 24 MHz
+12df4  erase  30            # Erase detached stock block C13
+12e72  erase  32            # Native firmware adjustment
+12fb4  erase  176           # Native firmware adjustment
+131e6  write  24034b0044002d003800370041002d003000300030003100300031002d0047004d005300000000000000  # GMS USB product string and lookup lengths
+1325c  write  24000000      # GMS USB product string and lookup lengths
+13268  write  24000000      # GMS USB product string and lookup lengths
+13439  erase  1             # Remove factory Fn binding
+1343b  erase  1             # Remove factory Fn binding
+1343d  erase  1             # Remove factory Fn binding
+1343f  erase  1             # Remove factory Fn binding
+13441  erase  1             # Remove factory Fn binding
+13443  erase  1             # Remove factory Fn binding
+13445  erase  1             # Remove factory Fn binding
+13447  erase  1             # Remove factory Fn binding
+13449  erase  1             # Remove factory Fn binding
+1344b  erase  1             # Remove factory Fn binding
+1344d  erase  1             # Remove factory Fn binding
+1344f  erase  1             # Remove factory Fn binding
+13451  erase  1             # Remove factory Fn binding
+13453  erase  1             # Remove factory Fn binding
+13455  erase  1             # Remove factory Fn binding
+13457  erase  1             # Remove factory Fn binding
+13459  erase  1             # Remove factory Fn binding
+1345b  erase  1             # Remove factory Fn binding
+1345d  erase  1             # Remove factory Fn binding
+1345f  erase  1             # Remove factory Fn binding
+13461  erase  1             # Remove factory Fn binding
+13463  erase  1             # Remove factory Fn binding
+13465  erase  1             # Remove factory Fn binding
+13467  erase  1             # Remove factory Fn binding
+13469  erase  1             # Remove factory Fn binding
+1346b  erase  1             # Remove factory Fn binding
+1346d  erase  1             # Remove factory Fn binding
+1346f  erase  1             # Remove factory Fn binding
+13471  erase  1             # Remove factory Fn binding
+13473  erase  1             # Remove factory Fn binding
+13475  erase  1             # Remove factory Fn binding
+13477  erase  1             # Remove factory Fn binding
+13479  erase  1             # Remove factory Fn binding
+1347b  erase  1             # Remove factory Fn binding
+1347d  erase  1             # Remove factory Fn binding
+1347f  erase  1             # Remove factory Fn binding
+13481  erase  1             # Remove factory Fn binding
+13483  erase  1             # Remove factory Fn binding
+13485  erase  1             # Remove factory Fn binding
+13487  erase  1             # Remove factory Fn binding
+13489  erase  1             # Remove factory Fn binding
+1348b  erase  1             # Remove factory Fn binding
+1348d  erase  1             # Remove factory Fn binding
+1348f  erase  1             # Remove factory Fn binding
+13491  erase  1             # Remove factory Fn binding
+13493  erase  1             # Remove factory Fn binding
+13495  erase  1             # Remove factory Fn binding
+13497  erase  1             # Remove factory Fn binding
+13499  erase  1             # Remove factory Fn binding
+1349b  erase  1             # Remove factory Fn binding
+1349d  erase  1             # Remove factory Fn binding
+1349f  erase  1             # Remove factory Fn binding
+134a1  erase  1             # Remove factory Fn binding
+134a3  erase  1             # Remove factory Fn binding
+134a5  erase  1             # Remove factory Fn binding
+134a7  erase  1             # Remove factory Fn binding
+134a9  erase  1             # Remove factory Fn binding
+134ab  erase  1             # Remove factory Fn binding
+134ad  erase  1             # Remove factory Fn binding
+134af  erase  1             # Remove factory Fn binding
+134b1  erase  1             # Remove factory Fn binding
+134b3  erase  1             # Remove factory Fn binding
+134b5  erase  1             # Remove factory Fn binding
+134b7  erase  1             # Remove factory Fn binding
+134b9  erase  1             # Remove factory Fn binding
+134bb  erase  1             # Remove factory Fn binding
+134bd  erase  1             # Remove factory Fn binding
+134bf  erase  1             # Remove factory Fn binding
+134c1  erase  1             # Remove factory Fn binding
+134c3  erase  1             # Remove factory Fn binding
+134c5  erase  1             # Remove factory Fn binding
+134c7  erase  1             # Remove factory Fn binding
+134c9  erase  1             # Remove factory Fn binding
+134cb  erase  1             # Remove factory Fn binding
+134cd  erase  1             # Remove factory Fn binding
+134cf  erase  1             # Remove factory Fn binding
+134d1  erase  1             # Remove factory Fn binding
+134d3  erase  1             # Remove factory Fn binding
+134d5  erase  1             # Remove factory Fn binding
+134d7  erase  1             # Remove factory Fn binding
+134d9  erase  1             # Remove factory Fn binding
+134db  erase  1             # Remove factory Fn binding
+134dd  erase  1             # Remove factory Fn binding
+134df  erase  1             # Remove factory Fn binding
+134e1  erase  1             # Remove factory Fn binding
+134e3  erase  1             # Remove factory Fn binding
+134e5  erase  1             # Remove factory Fn binding
+134e7  erase  1             # Remove factory Fn binding
+134e9  erase  1             # Remove factory Fn binding
+134eb  erase  1             # Remove factory Fn binding
+134ed  erase  1             # Remove factory Fn binding
+134ef  erase  1             # Remove factory Fn binding
+134f1  erase  1             # Remove factory Fn binding
+134f3  erase  1             # Remove factory Fn binding
+13598  erase  82            # Erase dormant GPIO serial or alternate sleep (C01)
+13644  erase  65            # Native firmware adjustment
+13950  erase  1222          # Native firmware adjustment
+14102  erase  104           # Native firmware adjustment
+1417f  erase  66            # Native firmware adjustment
+141c2  erase  64            # Native firmware adjustment
