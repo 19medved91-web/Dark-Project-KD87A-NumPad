@@ -1,3 +1,4 @@
+[🇬🇧 English](README.en.md)
 # ПО для Dark Project KD87A MEDVED — кастомная прошивка
 
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
