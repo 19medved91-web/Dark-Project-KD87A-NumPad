@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "product": "MEDVED_CONTROL_CENTER",
+  "version": "1.0.1",
+  "executable": "MEDVED_CONTROL_CENTER_1.0.1.exe",
+  "files": [
+    {
+      "path": "MEDVED_CONTROL_CENTER_1.0.1.exe",
+      "bytes": 4509184,
+      "sha256": "af5548b2555af8cecb6c7c4a5ae8299795fc9b8516b359c8aea8eb8b40e5f5d7"
+    },
+    {
+      "path": "WEBVIEW2_LICENSE.txt",
+      "bytes": 1487,
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "path": "Resources/LcdSystemResources/0044C9B8-2411.bin",
+      "bytes": 2411,
+      "sha256": "aae2c148d5a13fcfa9ec293cfb9f708ddcf1bb16591417d114c87c02c16251a9"
+    },
+    {
+      "path": "Resources/LcdSystemResources/37808FCC-2411.bin",
+      "bytes": 2411,
+      "sha256": "3ff950a5534c61e6e7298e53d5de90da5a20f873423c9bce35e5f278a7530526"
+    },
+    {
+      "path": "Resources/LcdSystemResources/408A154D-2411.bin",
+      "bytes": 2411,
+      "sha256": "1af8ade1563f754de2baf6fdd300565d576bf785c67c067d3ab40b083e916cdf"
+    },
+    {
+      "path": "Resources/LcdSystemResources/444590B3-2411.bin",
+      "bytes": 2411,
+      "sha256": "7c86bb7291297152db030a299c6ec44ebe61383d4c5573568b2e58b747f663a2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/48656A73-2411.bin",
+      "bytes": 2411,
+      "sha256": "aefc8f463f742e504d265e6c6f8eddaa34b646e5387db2346f71ee7cf830be3f"
+    },
+    {
+      "path": "Resources/LcdSystemResources/688C2EFD-2411.bin",
+      "bytes": 2411,
+      "sha256": "357e3bde12b22e079a76c07962bdd8a63ae6e6f5eaabc9d1a16dd4d4905b8fb7"
+    },
+    {
+      "path": "Resources/LcdSystemResources/6F91423D-2411.bin",
+      "bytes": 2411,
+      "sha256": "3323574c3bbc8014317c82e44c5c864e3d37e8fc895f346b5b4121c9f9cee975"
+    },
+    {
+      "path": "Resources/LcdSystemResources/7B7970EE-2411.bin",
+      "bytes": 2411,
+      "sha256": "621797c1f69c03f9f45cef0c2c6d022955a6e3060b360818d7f8fb36e883c72b"
+    },
+    {
+      "path": "Resources/LcdSystemResources/87E8546D-2411.bin",
+      "bytes": 2411,
+      "sha256": "645dfd081c03c295a9a0f13bb0a8a8a28fcf4bed08a92308aa9a41d44cd594a1"
+    },
+    {
+      "path": "Resources/LcdSystemResources/A76AF23A-2411.bin",
+      "bytes": 2411,
+      "sha256": "9204adc2f5ff867dfdce265fdb2969edfa2da60350f60507a152fbc5238d8281"
+    },
+    {
+      "path": "Resources/LcdSystemResources/B8E250EC-2411.bin",
+      "bytes": 2411,
+      "sha256": "ce3ed782b4eef72e3064b9af25a19a58b90f136a9b100ecf474493ff3efad6ee"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C3E90D66-2411.bin",
+      "bytes": 2411,
+      "sha256": "3f91b5ee4ebc4628e69d2e71b57856787bd5853ec04f448477a879aa22c8c210"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C7268898-2411.bin",
+      "bytes": 2411,
+      "sha256": "c294904e94e318a1ed169fd3d5156a40b3e32dfe664fa30b232119bde0aba5a2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C95018A8-2411.bin",
+      "bytes": 2411,
+      "sha256": "873d3f6fc644724351125d68c0579e200eff7ca54716be7c7534e219f492fbb2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/CATALOG.json",
+      "bytes": 3695,
+      "sha256": "01f89d334c93eeddbdc02a31b8564cd49f480c89400bd76cdcbda1477a1d0d4d"
+    },
+    {
+      "path": "Resources/LcdSystemResources/CFC9F7A6-2411.bin",
+      "bytes": 2411,
+      "sha256": "049c09b3b7ffc37f298588207ce32564dbd0e429ef31952b0df1586278031696"
+    },
+    {
+      "path": "Resources/LcdSystemResources/D770A591-2411.bin",
+      "bytes": 2411,
+      "sha256": "9939e20b88c8a92a493ba375458d93b177a96165f73dd4bdad495ad43af8fd7c"
+    },
+    {
+      "path": "Resources/LcdSystemResources/DAA546BB-2411.bin",
+      "bytes": 2411,
+      "sha256": "dda1ed102a003ddccbc361ea485d0c2a9152d67c2f72c2c2d485fdb63f2ce7a8"
+    },
+    {
+      "path": "Resources/LcdSystemResources/DDB82A7B-2411.bin",
+      "bytes": 2411,
+      "sha256": "13955c849f036ac6df9d3492b7fd92e991d048344116f6b4373ea8a7cfa2f860"
+    },
+    {
+      "path": "Resources/LcdSystemResources/FC66D11A-2411.bin",
+      "bytes": 2411,
+      "sha256": "87916b612108841a12f402cf9ac8400baf52be9f7892c8566517a10d3b596b6e"
+    },
+    {
+      "path": "Resources/Native/MEDVED_GMS_NATIVE_019.exe",
+      "bytes": 3321856,
+      "sha256": "8a60ff9f748b704daf8b8e292b4683a7ecf3d2a6152a4bb9f4727fdde4a40690"
+    },
+    {
+      "path": "Resources/Store/animation.html",
+      "bytes": 8667,
+      "sha256": "2b5e9a0e850f0d7739bf0f8a93f7d35dc2f3237ea831ee1b613ac8f31b1dea2a"
+    },
+    {
+      "path": "Resources/Store/base.html",
+      "bytes": 434181,
+      "sha256": "a9ebe9990e733f7a9d8f7a27d998372ac48c798f3b8e5ce55b3523230a637899"
+    },
+    {
+      "path": "Resources/Store/bear-kd.md.theme",
+      "bytes": 82207,
+      "sha256": "502a112382bfba126ba692398c929c9f2811fb0470e93a6acefdd659826ed4ad"
+    },
+    {
+      "path": "Resources/Store/bear.html",
+      "bytes": 3447088,
+      "sha256": "4072aafb5224f80b3b85914535ce0cb77612d65751733f1523d0a8c81d983f18"
+    },
+    {
+      "path": "Resources/Store/clock.html",
+      "bytes": 92594,
+      "sha256": "d05f605b6dbd0e5b94ca10974097881be38b035f26b4e4c977686450caf51bd1"
+    },
+    {
+      "path": "Resources/Store/daisy.html",
+      "bytes": 4702878,
+      "sha256": "f02a1b2be163b9ad5248e3f10ff73b5345f8152d2aa0b0e903fc1385dc5c75c7"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-00.otf",
+      "bytes": 88896,
+      "sha256": "c6578605ddc6992008044a1c7266cdd46dcf846a5d5f5dffbd391023e6ba0552"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-01.otf",
+      "bytes": 33016,
+      "sha256": "d5e2ce662ec1f2b5dfc805857c33654e4bcc78183977d4f285df979200c0cdae"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-02.otf",
+      "bytes": 311224,
+      "sha256": "5fcb05a66534730bad6a72140629310b7611d6689954f30c1a515ebabf9f43fc"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-03.otf",
+      "bytes": 45144,
+      "sha256": "7e325cd18930295927b96bd93c9af945b63aab443a35dd902e4c90eafdcc68c7"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-04.otf",
+      "bytes": 46872,
+      "sha256": "86237652b84436a7be6acf5436cca718af249c445afc07b2c4042e0d4adb25b4"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-05.otf",
+      "bytes": 46752,
+      "sha256": "5f5a852756eb99f2800cec92d782286c7029ccb191156ae7d743b6f8359d0674"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-06.otf",
+      "bytes": 46976,
+      "sha256": "9661ac3f75fbccd1d39430754febcd8a4bea48d52336fe11b711ccd495812074"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-07.otf",
+      "bytes": 33548,
+      "sha256": "9320f7f61a9259691b2cf8e028723415d7f5c9863b2906624f4cdf9c6918421d"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-08.otf",
+      "bytes": 33112,
+      "sha256": "826a9afe70895830947948e8487ef9cf5f3286e788de80b3af09f0982447e199"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-09.otf",
+      "bytes": 27568,
+      "sha256": "658479335e89c88a3da881df4737feda757c7d2a468b777cf33507f6fe3c69c8"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-10.otf",
+      "bytes": 40320,
+      "sha256": "d925ed2e1ccf4df59ba0270f10d847b0a7d9980a19c05ad7622dcc4a09a8096f"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-11.otf",
+      "bytes": 41268,
+      "sha256": "5071cbe15ad3f7b9a81e9d49f9c5930424209d49ed964ff890ca4a70aab13bab"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-12.otf",
+      "bytes": 51012,
+      "sha256": "9dce7aa899f05ceb2b6a52df50b80b2d9e7477611755aeea7a199ecc1aa13b1d"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-13.ttf",
+      "bytes": 22544,
+      "sha256": "6253e9203730a022f72b8212fa96befeb65d8d251c3ccd81d8620e5f94e22de2"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-14.ttf",
+      "bytes": 25308,
+      "sha256": "3ea08b283361fad52e95e860d1d70aafed0d697c8392b97484b6d0ee4442c9c5"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-15.ttf",
+      "bytes": 30476,
+      "sha256": "2e6f619cc80a37036569261640c38c538ceb888763ae0f62b382ad5abf05a756"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-16.ttf",
+      "bytes": 46420,
+      "sha256": "2f66be7364c370fcfce2e38d30b129de3a2bb5728fab91a2e0cacc6df13c5055"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-17.ttf",
+      "bytes": 23144,
+      "sha256": "b0db6d1372f705922485ec003a3cee06f7de64ee23067639bd14e34d8278dd2e"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-18.ttf",
+      "bytes": 26088,
+      "sha256": "52715f20b3e5dfc76d6dfbf2d212ba039481db297b7185dbcbc1954393a14e58"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-19.ttf",
+      "bytes": 31504,
+      "sha256": "083485382f5ce496eb7fef37d818c3f8f7b6d1aef4a36ed7382f15be2677eb86"
+    },
+    {
+      "path": "Resources/Store/Fonts/clock-font-20.ttf",
+      "bytes": 48036,
+      "sha256": "90fd7cd6152a6a9b1b3e1cb1d14cf365f195d2d76bf0922ed915346b3e95878b"
+    },
+    {
+      "path": "Resources/Store/theme-export.js",
+      "bytes": 36568,
+      "sha256": "1f4940cc36ee81e41e9019b5b0e4fb52eca13e117e22ef1c300595edcdfdcbbb"
+    }
+  ]
+}
