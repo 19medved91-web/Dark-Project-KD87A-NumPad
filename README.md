@@ -26,7 +26,7 @@
 <img width="2559" height="1385" alt="image" src="https://github.com/user-attachments/assets/b1545f85-357a-48c3-8658-74b70820f73d" />
 
 </details>
-![Главный экран](src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4")
+![Главный экран](https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4)
 
 <details>
 <summary>Все скриншоты MCC 1.3.10 (клик, чтобы раскрыть)</summary>
