@@ -6,7 +6,7 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "GAM_stable_1.5.1"
+VERSION = "GAM_stable 1.6.4"
 ARM_FLAGS = ("--target=armv6m-none-eabi", "-mcpu=cortex-m0", "-mthumb")
 SOURCE = ROOT / "source"
 GENERATED = ROOT / "generated"
@@ -16,28 +16,68 @@ CLANG64 = Path("C:/msys64/clang64/bin")
 
 
 def source_paths():
-    names = (
-        "version_screen", "macro_kd", "fn_actions", "fn_storage", "key_remap", "fn_wire",
-        "rgb_control", "rgb_storage", "rgb_engine", "calculator", "game_runtime", "game_storage",
-        "game_tile", "device_ram", "crc32", "nor_bus", "lcd_frame", "profile_playback",
-        "animation_playback", "clock_frames", "nor_task", "nor_clear", "settings_journal",
-        "external_layout", "lcd_assets", "lcd_theme", "windows_lighting", "lamp_usb",
-        "lamp_descriptors",
-    )
-    yield from (SOURCE / f"{name}.c" for name in names)
-    yield from (MACRO / f"macro20_{name}.c" for name in ("player", "store", "trigger", "reports"))
-    yield from (SOURCE / name for name in ("matrix_fast.S", "rgb_publish.S", "lamp_hooks.S"))
-    names = (
-        "basic_effects", "codec", "effects", "lifecycle", "radar", "rgb_angle", "rgb_curve",
-        "rgb_geometry", "rgb_paths", "ripple", "snake", "spatial_cells", "stars", "lamp_array",
-    )
-    for name in names:
-        filename = f"{name}.c"
-        adapted_source = GENERATED / filename
-        yield adapted_source if adapted_source.is_file() else RGB / "core" / "src" / filename
-    yield from (RGB / "src" / f"kd_{name}.c" for name in ("board_data", "lamp_data", "runtime_support"))
-    yield RGB / "hal" / "kd_runtime_abi.S"
-    yield SOURCE / "reactive_patterns.c"
+    # Production link order, including the scan and USB interrupt handlers.
+    for filename in (
+        "source/stock_hooks.S",
+        "source/version_screen.c",
+        "source/revisions/GAM_stable_1.5.1/macro_kd.c",
+        "source/fn_actions.c",
+        "source/revisions/GAM_beta_0.0.169/fn_storage.c",
+        "source/key_remap.c",
+        "source/revisions/GAM_beta_0.0.168/fn_wire.c",
+        "source/rgb_control.c",
+        "source/revisions/GAM_stable_1.5.1/rgb_storage.c",
+        "source/revisions/GAM_beta_0.0.153/rgb_engine.c",
+        "source/revisions/GAM_beta_0.0.152/calculator.c",
+        "source/revisions/GAM_beta_0.0.152/game_runtime.c",
+        "source/revisions/GAM_beta_0.0.169/game_storage.c",
+        "source/revisions/GAM_beta_0.0.152/game_tile.c",
+        "source/device_ram.c",
+        "source/crc32.c",
+        "source/nor_bus.c",
+        "source/lcd_frame.c",
+        "source/revisions/GAM_stable_1.5.1/profile_playback.c",
+        "source/revisions/GAM_stable_1.5.1/animation_playback.c",
+        "source/clock_frames.c",
+        "source/revisions/GAM_stable_1.5.1/nor_task.c",
+        "source/revisions/GAM_stable_1.5.1/nor_clear.c",
+        "source/revisions/GAM_stable_1.5.1/settings_journal.c",
+        "source/revisions/GAM_stable_1.5.1/external_layout.c",
+        "source/lcd_assets.c",
+        "source/revisions/GAM_stable_1.5.1/lcd_theme.c",
+        "source/revisions/GAM_stable_1.5.1/windows_lighting.c",
+        "source/lamp_usb.c",
+        "source/lamp_descriptors.c",
+        "shared/macro20/macro20_player.c",
+        "shared/macro20/macro20_store.c",
+        "shared/macro20/macro20_trigger.c",
+        "shared/macro20/macro20_reports.c",
+        "source/matrix_fast.S",
+        "source/rgb_publish.S",
+        "source/lamp_hooks.S",
+        "source/basic_effects.c",
+        "source/codec.c",
+        "source/effects.c",
+        "source/lifecycle.c",
+        "source/radar.c",
+        "shared/rgb/core/src/rgb_angle.c",
+        "shared/rgb/core/src/rgb_curve.c",
+        "shared/rgb/core/src/rgb_geometry.c",
+        "shared/rgb/core/src/rgb_paths.c",
+        "shared/rgb/core/src/ripple.c",
+        "source/snake.c",
+        "shared/rgb/core/src/spatial_cells.c",
+        "source/stars.c",
+        "source/lamp_array.c",
+        "shared/rgb/src/kd_board_data.c",
+        "shared/rgb/src/kd_lamp_data.c",
+        "shared/rgb/src/kd_runtime_support.c",
+        "shared/rgb/hal/kd_runtime_abi.S",
+        "source/reactive_patterns.c",
+        "source/scan_period.S",
+        "source/usb_irq_events.S",
+    ):
+        yield ROOT / filename
 
 
 def main():
@@ -69,14 +109,13 @@ def main():
         return obj
 
     objects = [compile_source(source) for source in source_paths()]
-    hooks = compile_source(SOURCE / "stock_hooks.S")
     elf = output / "stock_extension.elf"
     run(
         "-nostdlib", "-fuse-ld=lld",
         "-Wl,--no-undefined,--build-id=none,--gc-sections,--entry=beta_version_key",
         "-Wl,-T," + str(SOURCE / "stock_extension.ld"),
         "-Wl,-Map," + str(output / "stock_extension.map"),
-        hooks, *objects, "-o", elf,
+        *objects, "-o", elf,
     )
     print(elf)
 
