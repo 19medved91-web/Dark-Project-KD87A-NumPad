@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="ru" data-design-trial>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=4,user-scalable=yes">
+<title>Медведь — Центр управления 1.3.10</title>
+<meta name="medved-build" content="1.3.10">
+<style>
+:root{--bg:#0f1011;--panel:#18191b;--panel2:#1d1e21;--line:#2b2c30;--line2:#55565c;--accent:#f19451;--accent2:#f9b383;--text:#f0eee9;--muted:#a4a5aa;--green:#8aba9d;--danger:#e18a7f;--blue:#80b7e4}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;min-height:100%;overflow:auto}body{visibility:visible}
+html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+button,input,select{font:inherit}button{color:inherit}.holder{position:relative;margin:0 auto}.stage{position:absolute;left:0;top:0;width:1600px;height:980px;background:radial-gradient(circle at 55% 8%,rgba(var(--app-stage-rgb),.2),transparent 34%),var(--bg);overflow:hidden}
+.topbar{position:relative;height:82px;display:grid;grid-template-columns:245px 1fr 430px;align-items:center;padding:0 20px 0 26px;gap:18px}.brand{display:flex;align-items:center;gap:18px}.bars{display:flex;align-items:center;gap:5px}.bars i{width:5px;border-radius:4px;background:var(--accent);box-shadow:0 0 14px rgba(var(--app-accent-rgb),.45)}.bars i:nth-child(1){height:28px}.bars i:nth-child(2){height:52px}.bars i:nth-child(3){height:38px}.bars i:nth-child(4){height:46px}.brand-text .small{font-size:17px;letter-spacing:1.2px}.brand-text .model{font-size:24px;margin-top:1px}.medved-name{font:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit;margin-left:8px}.top-actions{position:absolute;top:8px;right:10px;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:0;padding:0}.iconbtn{border:0;background:transparent;width:34px;height:34px;border-radius:8px;font-size:19px}.iconbtn:hover{background:var(--panel2)}.switch{position:relative;display:inline-block;width:52px;height:30px;border-radius:99px;border:1px solid var(--app-control-line);background:var(--line);vertical-align:middle;flex:0 0 auto;cursor:pointer}.switch::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;left:3px;top:3px;background:var(--app-switch-knob);transition:.15s}.switch.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px rgba(var(--app-accent-rgb),.35)}.switch.on::after{left:25px}.switch.disabled{opacity:.32;pointer-events:none}
+.workspace{height:calc(100% - 82px);padding:0 16px 16px;display:grid;grid-template-columns:180px minmax(0,1fr) 340px;grid-template-rows:minmax(0,386fr) minmax(0,471fr);gap:12px}.workspace>*{min-width:0;min-height:0}.panel{position:relative;background:linear-gradient(145deg,var(--app-surface-high),var(--app-surface-low));border:1px solid var(--line);border-radius:15px;overflow:hidden}.sidebar,.effects,.mid-center>.panel,.sync,.view-page,.emulator,.card{overflow:auto;scrollbar-width:none;overscroll-behavior:contain}.sidebar::-webkit-scrollbar,.effects::-webkit-scrollbar,.mid-center>.panel::-webkit-scrollbar,.sync::-webkit-scrollbar,.view-page::-webkit-scrollbar,.emulator::-webkit-scrollbar,.card::-webkit-scrollbar{width:0;height:0;display:none}.mid-center,.mid-center>*{min-width:0;min-height:0}
+.sidebar{grid-row:1/3;padding:7px;background:linear-gradient(var(--app-surface-inset),var(--panel));border:1px solid var(--app-line-soft);border-radius:0 15px 15px 0;display:flex;flex-direction:column}.nav-shop{margin-top:auto}.nav{width:100%;height:61px;border:0;background:transparent;border-radius:13px;text-align:left;padding:0 16px;font-size:16px;color:var(--app-text-secondary);display:flex;align-items:center;gap:13px}.nav .ico{font-size:24px;width:27px;text-align:center}.nav.active{border:1px solid var(--accent);background:linear-gradient(90deg,rgba(var(--app-accent-rgb),.18),rgba(var(--app-accent-rgb),.03));color:var(--app-active-text)}.nav:hover{background:var(--panel2)}
+.device-panel{grid-column:2;grid-row:1;padding:26px 16px 16px;display:flex;justify-content:center;align-items:center;gap:14px}.device-wrap{height:100%;display:flex;align-items:center;justify-content:center}.device-wrap.kd{flex:1 1 auto;min-width:0}.device-wrap.num{width:206px;flex:0 0 206px}.device-wrap.off{display:none}.device-panel.only-kd .device-wrap.kd{flex-basis:100%}.device-panel.only-kd .keyboard{max-width:900px}.device-panel.only-num .device-wrap.num{width:280px;flex-basis:280px}.device-panel.none::after{content:"Устройства не подключены";font-size:24px;color:var(--muted);letter-spacing:.04em}
+.keyboard{width:100%;max-width:780px;height:320px;border:2px solid var(--preview-case-border);border-radius:17px;padding:11px;background:var(--preview-key-bg);box-shadow:inset 0 0 0 4px var(--preview-case-inset),inset 0 0 0 5px var(--preview-case-line);display:flex;flex-direction:column;gap:8px}.kbd-row{display:flex;gap:5px;height:42px}.key{position:relative;border:1px solid #e1e6e9;border-radius:4px;background:var(--preview-key-bg);color:var(--preview-key-text);box-shadow:inset 0 0 0 2px var(--preview-key-base-inset);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1.02;text-align:center;padding:0 3px;user-select:none}.key:hover,.key.active-key{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--preview-fn-inner),0 0 9px rgba(241,148,81,.22)}.u1{width:42px}.u15{width:62px}.u175{width:72px}.u2{width:88px}.u225{width:100px}.space{flex:1}.gap{width:12px;flex:0 0 12px}.grow{flex:1}.arrow-cluster{width:136px;flex:0 0 136px;display:grid;grid-template-columns:repeat(3,42px);gap:5px}.arrow-cluster .key{width:42px}.arrow-cluster.top .key{grid-column:2}.topmod{display:flex;gap:7px;margin-left:auto}.volume-wheel{width:46px;height:42px;border:1px solid var(--preview-control-border);border-radius:50%;background:repeating-linear-gradient(90deg,var(--preview-wheel-base) 0 2px,var(--preview-wheel-stripe) 2px 3px);box-shadow:inset 0 0 0 3px var(--preview-wheel-inner)}.volume-wheel:hover{outline:2px solid var(--accent)}.lcd{width:88px;height:42px;border:1px solid var(--preview-control-border);border-radius:4px;background:var(--preview-lcd-bg);position:relative;overflow:hidden}.lcd::before{content:"MEDVED";position:absolute;left:6px;top:5px;font-size:6px;color:var(--preview-lcd-label);letter-spacing:1px}.lcd::after{content:attr(data-time);position:absolute;right:6px;bottom:4px;font-size:11px;font-weight:700}.num-pad{width:206px;height:320px;border:2px solid var(--preview-case-border);border-radius:15px;padding:9px;background:var(--preview-key-bg);box-shadow:inset 0 0 0 4px var(--preview-case-inset),inset 0 0 0 5px var(--preview-case-line);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:5px}.num-pad .key{font-size:10px}.num-pad .media{font-size:18px}.plus{grid-column:4;grid-row:3/5}.enter{grid-column:4;grid-row:5/7}.zero{grid-column:1/3;grid-row:6;width:auto!important}
+/* DEVICE RGB VISUALIZER — only key lighting changes; legends stay white */
+.keyboard,.num-pad{--rgb:#ffb400;--rgbA12:rgba(255,180,0,.12);--rgbA28:rgba(255,180,0,.28);--rgbA55:rgba(255,180,0,.55);--rgbA82:rgba(255,180,0,.82);--glow:10px;--glow2:14px;--dur:2.4s;--durFast:1.7s;--durLong:3.6s;--durSnake:6.2s}
+.keyboard .key,.num-pad .key{--keyColor:var(--rgb);--keyA12:var(--rgbA12);--keyA28:var(--rgbA28);--keyA55:var(--rgbA55);--keyA82:var(--rgbA82);--hitColor:var(--rgb);--hitA12:var(--rgbA12);--hitA55:var(--rgbA55);--hitA82:var(--rgbA82);color:var(--preview-key-text);border-color:var(--preview-key-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-key-inset);transition:border-color .14s,background .14s,box-shadow .14s,opacity .14s,transform .08s;will-change:box-shadow,border-color,background,opacity,filter}
+.keyboard.lighting-off .key,.num-pad.lighting-off .key{border-color:var(--preview-idle-border)!important;background:var(--preview-key-bg)!important;box-shadow:inset 0 0 0 1px var(--preview-idle-inner)!important;animation:none!important;filter:none!important;opacity:1!important;text-shadow:none!important}
+.keyboard.fx-static .key,.num-pad.fx-static .key{border-color:var(--rgb);background:var(--rgbA12);box-shadow:inset 0 0 0 1px var(--rgbA55),0 0 var(--glow) var(--rgbA28)}
+.keyboard.fx-radar .key:not(.key-override),.num-pad.fx-radar .key:not(.key-override){animation:none!important;border-color:var(--preview-idle-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-idle-inner);opacity:.56}
+.keyboard .key.key-override.fx-radar,.num-pad .key.key-override.fx-radar{animation:none!important;border-color:var(--preview-idle-border)!important;background:var(--preview-key-bg)!important;box-shadow:inset 0 0 0 1px var(--preview-idle-inner)!important;opacity:.56!important}
+.keyboard .key.radar-head,.num-pad .key.radar-head{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)!important;opacity:1!important}
+.keyboard .key.radar-trail-1,.num-pad .key.radar-trail-1{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA55),0 0 var(--glow) var(--keyA28)!important;opacity:.90!important}
+.keyboard .key.radar-trail-2,.num-pad .key.radar-trail-2{border-color:var(--keyA55)!important;background:rgba(255,255,255,.018)!important;box-shadow:inset 0 0 0 1px var(--keyA28),0 0 calc(var(--glow)*.45) var(--keyA28)!important;opacity:.72!important}
+@keyframes medvedWave{0%,100%{border-color:var(--preview-idle-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-idle-inner),0 0 0 transparent}50%{border-color:var(--keyColor);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow) var(--keyA55)}}
+.keyboard.fx-wave .key,.num-pad.fx-wave .key{animation:medvedWave var(--dur) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes medvedRainbow{
+0%,100%{border-color:#ff2638;background:rgba(255,38,56,.12);box-shadow:inset 0 0 0 1px rgba(255,38,56,.82),0 0 var(--glow) rgba(255,38,56,.55)}
+12.5%{border-color:#ff7a18;background:rgba(255,122,24,.12);box-shadow:inset 0 0 0 1px rgba(255,122,24,.82),0 0 var(--glow) rgba(255,122,24,.55)}
+25%{border-color:#ffd51f;background:rgba(255,213,31,.12);box-shadow:inset 0 0 0 1px rgba(255,213,31,.82),0 0 var(--glow) rgba(255,213,31,.55)}
+37.5%{border-color:#62e43a;background:rgba(98,228,58,.12);box-shadow:inset 0 0 0 1px rgba(98,228,58,.82),0 0 var(--glow) rgba(98,228,58,.55)}
+50%{border-color:#32d8e7;background:rgba(50,216,231,.12);box-shadow:inset 0 0 0 1px rgba(50,216,231,.82),0 0 var(--glow) rgba(50,216,231,.55)}
+62.5%{border-color:#2582ff;background:rgba(37,130,255,.12);box-shadow:inset 0 0 0 1px rgba(37,130,255,.82),0 0 var(--glow) rgba(37,130,255,.55)}
+75%{border-color:#744dff;background:rgba(116,77,255,.12);box-shadow:inset 0 0 0 1px rgba(116,77,255,.82),0 0 var(--glow) rgba(116,77,255,.55)}
+87.5%{border-color:#ea2eb8;background:rgba(234,46,184,.12);box-shadow:inset 0 0 0 1px rgba(234,46,184,.82),0 0 var(--glow) rgba(234,46,184,.55)}
+}
+.keyboard.fx-rainbow .key,.num-pad.fx-rainbow .key{animation:medvedRainbow var(--dur) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes medvedPulse{0%,100%{border-color:var(--preview-idle-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-idle-inner)}50%{border-color:var(--keyColor);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)}}
+.keyboard.fx-pulse .key,.num-pad.fx-pulse .key{animation:medvedPulse var(--durFast) ease-in-out infinite}
+.keyboard.fx-stars .key,.num-pad.fx-stars .key{animation:none!important;border-color:var(--preview-idle-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-idle-inner);opacity:.72;transition:border-color .38s ease,background .38s ease,box-shadow .38s ease,opacity .38s ease}
+.keyboard.fx-stars .key.star-hit,.num-pad.fx-stars .key.star-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)!important;opacity:1!important}
+.keyboard.fx-ripple .key,.num-pad.fx-ripple .key{animation:none!important;border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow) var(--keyA55)!important;opacity:1!important;transition:border-color .55s ease,background .55s ease,box-shadow .55s ease}
+.keyboard.fx-ripple .key.ripple-hit,.num-pad.fx-ripple .key.ripple-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow) var(--keyA55)!important;opacity:1!important}
+.keyboard.fx-snake .key,.num-pad.fx-snake .key{animation:none!important;border-color:var(--preview-idle-border);background:var(--preview-key-bg);box-shadow:inset 0 0 0 1px var(--preview-idle-inner);opacity:.58;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,opacity .18s ease}
+.keyboard.fx-snake .key.snake-hit,.num-pad.fx-snake .key.snake-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)!important;opacity:1!important}
+.keyboard.fx-snake .key.snake-fade-1,.num-pad.fx-snake .key.snake-fade-1{border-color:var(--keyA82)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA55),0 0 calc(var(--glow2)*.65) var(--keyA28)!important;opacity:.72!important}
+.keyboard.fx-snake .key.snake-fade-2,.num-pad.fx-snake .key.snake-fade-2{border-color:var(--keyA55)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA28),0 0 calc(var(--glow2)*.35) var(--keyA12)!important;opacity:.42!important}
+.keyboard.fx-snake .key.snake-fade-3,.num-pad.fx-snake .key.snake-fade-3{border-color:var(--keyA28)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA28),0 0 calc(var(--glow2)*.22) var(--keyA12)!important;opacity:.28!important}
+.keyboard.fx-snake .key.snake-fade-4,.num-pad.fx-snake .key.snake-fade-4{border-color:var(--keyA12)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA12),0 0 calc(var(--glow2)*.12) var(--keyA12)!important;opacity:.16!important}
+.keyboard.fx-reactive .key,.num-pad.fx-reactive .key{border-color:var(--keyA55);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA55),0 0 calc(var(--glow)*.35) var(--keyA28)}
+@keyframes medvedHit{0%{border-color:#fff;background:rgba(255,255,255,.25);box-shadow:0 0 var(--glow2) var(--hitColor),inset 0 0 0 1px #fff;transform:scale(.95)}35%{border-color:var(--hitColor);background:var(--hitA12);box-shadow:0 0 var(--glow2) var(--hitA55),inset 0 0 0 1px var(--hitA82)}100%{border-color:var(--keyA55);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA55),0 0 calc(var(--glow)*.35) var(--keyA28);transform:scale(1)}}
+.keyboard.fx-reactive .key.reactive-hit,.num-pad.fx-reactive .key.reactive-hit{animation:medvedHit .72s ease-out 1!important}
+
+.scope-box{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.scope-title{font-size:12px;color:var(--app-text-secondary);margin-bottom:6px}.scope-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scope-btn{height:30px;border:1px solid var(--app-control-line);border-radius:8px;background:var(--panel);color:var(--app-text-tertiary);font-size:11px}.scope-btn.active{border-color:var(--accent);color:var(--app-active-text);background:rgba(var(--app-accent-rgb),.10)}.scope-selected{margin-top:6px;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scope-selected b{color:var(--text)}
+.device-panel{position:relative;user-select:none}.marquee-box{position:absolute;z-index:50;border:1px solid var(--blue);background:rgba(72,145,255,.16);box-shadow:0 0 0 1px rgba(120,185,255,.12) inset;pointer-events:none}.keyboard .key.marquee-preview,.num-pad .key.marquee-preview{outline:2px solid #67a9ff!important;outline-offset:2px;z-index:4}.keyboard .key.scope-selected-key,.num-pad .key.scope-selected-key{outline:2px solid #67a9ff!important;outline-offset:2px;z-index:4}
+.keyboard .key.key-override.fx-static,.num-pad .key.key-override.fx-static{animation:none!important;border-color:var(--keyColor);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA55),0 0 var(--glow) var(--keyA28)}
+.keyboard .key.key-override.fx-radar,.num-pad .key.key-override.fx-radar{animation:none!important}
+.keyboard .key.key-override.fx-wave,.num-pad .key.key-override.fx-wave{animation:medvedWave var(--dur) linear infinite!important;animation-delay:var(--delay,0s)!important}
+.keyboard .key.key-override.fx-rainbow,.num-pad .key.key-override.fx-rainbow{animation:medvedRainbow var(--dur) linear infinite!important;animation-delay:var(--delay,0s)!important}
+.keyboard .key.key-override.fx-pulse,.num-pad .key.key-override.fx-pulse{animation:medvedPulse var(--durFast) ease-in-out infinite!important}
+.keyboard .key.key-override.fx-stars,.num-pad .key.key-override.fx-stars{animation:none!important;border-color:var(--preview-idle-border)!important;background:var(--preview-key-bg)!important;box-shadow:inset 0 0 0 1px var(--preview-idle-inner)!important;opacity:.72}.keyboard .key.key-override.fx-stars.star-hit,.num-pad .key.key-override.fx-stars.star-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)!important;opacity:1!important}
+.keyboard .key.key-override.fx-ripple,.num-pad .key.key-override.fx-ripple{animation:none!important;border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow) var(--keyA55)!important;opacity:1!important;transition:border-color .55s ease,background .55s ease,box-shadow .55s ease}.keyboard .key.key-override.fx-ripple.ripple-hit,.num-pad .key.key-override.fx-ripple.ripple-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow) var(--keyA55)!important;opacity:1!important}
+.keyboard .key.key-override.fx-snake,.num-pad .key.key-override.fx-snake{animation:none!important;border-color:var(--preview-idle-border)!important;background:var(--preview-key-bg)!important;box-shadow:inset 0 0 0 1px var(--preview-idle-inner)!important;opacity:.58}.keyboard .key.key-override.fx-snake.snake-hit,.num-pad .key.key-override.fx-snake.snake-hit{border-color:var(--keyColor)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA82),0 0 var(--glow2) var(--keyA55)!important;opacity:1!important}
+.keyboard .key.key-override.fx-snake.snake-fade-1,.num-pad .key.key-override.fx-snake.snake-fade-1{border-color:var(--keyA82)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA55),0 0 calc(var(--glow2)*.65) var(--keyA28)!important;opacity:.72!important}.keyboard .key.key-override.fx-snake.snake-fade-2,.num-pad .key.key-override.fx-snake.snake-fade-2{border-color:var(--keyA55)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA28),0 0 calc(var(--glow2)*.35) var(--keyA12)!important;opacity:.42!important}.keyboard .key.key-override.fx-snake.snake-fade-3,.num-pad .key.key-override.fx-snake.snake-fade-3{border-color:var(--keyA28)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA28),0 0 calc(var(--glow2)*.22) var(--keyA12)!important;opacity:.28!important}.keyboard .key.key-override.fx-snake.snake-fade-4,.num-pad .key.key-override.fx-snake.snake-fade-4{border-color:var(--keyA12)!important;background:var(--keyA12)!important;box-shadow:inset 0 0 0 1px var(--keyA12),0 0 calc(var(--glow2)*.12) var(--keyA12)!important;opacity:.16!important}
+.keyboard .key.key-override.fx-reactive,.num-pad .key.key-override.fx-reactive{animation:none!important;border-color:var(--keyA55);background:var(--keyA12);box-shadow:inset 0 0 0 1px var(--keyA55),0 0 calc(var(--glow)*.35) var(--keyA28)}
+.keyboard .key.key-override.fx-reactive.reactive-hit,.num-pad .key.key-override.fx-reactive.reactive-hit{animation:medvedHit .72s ease-out 1!important}
+
+/* Keep labels white in every visual effect */
+.keyboard .key,.num-pad .key{color:var(--preview-key-text)!important;text-shadow:none!important}
+
+.effects{grid-column:3;grid-row:1;padding:16px 14px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head h3{margin:0;font-size:19px}.tabs{height:40px;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;margin-bottom:12px}.tab{flex:1;border:0;background:var(--panel);color:var(--app-text-tertiary)}.tab.active{border:1px solid var(--accent);border-radius:10px;color:var(--app-active-text);background:var(--app-selected-bg)}.effect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.effect{height:73px;border:1px solid var(--line);border-radius:10px;background:var(--app-surface-inset);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px}.effect.active{border-color:var(--accent);box-shadow:0 0 16px rgba(var(--app-accent-rgb),.18)}.wave{font-size:27px;font-weight:800;letter-spacing:-6px}.yellow{color:#ffc928}.rainbow{background:linear-gradient(90deg,#ff3131,#ffdf20,#3de463,#32c9ff,#744dff,#ff2fba);color:transparent;background-clip:text}.blue{color:#4b55ff}.green{color:#32e35d}.pink{color:#ef2dcc}.mix{background:linear-gradient(90deg,#ff6700,#ffe71d,#20e568,#2dc7ff);color:transparent;background-clip:text}.effect-content{height:271px}.advanced-tab-view{display:none}.advanced-tab-view.show{display:block}.effect-grid.hide{display:none}
+.mid-center{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,36fr);gap:12px}.pad{padding:17px}.title{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.15;margin-bottom:14px;min-height:26px}.glyph{color:var(--accent);font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;overflow:visible}.range{margin:6px 0 10px}.range label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.range input{width:100%;accent-color:var(--accent)}.dirs{display:flex;gap:14px}.circle-btn{width:39px;height:39px;border-radius:50%;border:1px solid var(--app-control-line);background:var(--panel2);font-size:22px}.circle-btn.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(var(--app-accent-rgb),.18)}.rainbow-only-dir{display:none!important}.dirs.show-rainbow-vertical .rainbow-only-dir{display:inline-flex!important}.colorbox{display:grid;grid-template-columns:118px 1fr;gap:10px}.colorwheel{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.92) 8%,rgba(255,255,255,.55) 34%,rgba(255,255,255,0) 70%),conic-gradient(#ff0037,#ffda00,#45f15e,#3fe7f7,#3157ff,#b230ff,#ff25a8,#ff0037);position:relative;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);touch-action:none;user-select:none}.colorwheel::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 18px rgba(0,0,0,.12)}.colorwheel .picker{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid transparent}.swatch.active{border-color:#fff;outline:2px solid var(--accent)}.mode-color-config{margin-top:6px}.mode-color-note{font-size:11px;line-height:1.25;color:var(--muted);padding-top:4px}.mode-color-title{font-size:12px;color:var(--app-text-secondary);margin:4px 0 6px}.mode-color-grid{display:grid;grid-template-columns:1fr;gap:6px}.mode-chip{height:28px;border:1px solid var(--app-control-line);border-radius:8px;background:var(--panel);display:flex;align-items:center;gap:8px;padding:0 8px;font-size:11px;min-width:0}.mode-chip.active{border-color:var(--accent);box-shadow:0 0 12px rgba(var(--app-accent-rgb),.16)}.mode-dot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.88);box-shadow:0 0 8px rgba(255,255,255,.10) inset;flex:0 0 13px}.mode-dot.all-colors{background:conic-gradient(#ff2638,#ffb400,#eaff24,#35e85d,#32d8e7,#2582ff,#6d39ff,#ea2eb8,#ff2638)!important}.mode-chip span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mode-chip b{margin-left:auto;color:var(--app-text-tertiary);font-weight:700;font-size:10px;white-space:nowrap}.rgb-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.rgb-inputs label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--app-text-secondary)}.rgb-inputs input{width:100%;height:28px;border-radius:8px;border:1px solid var(--app-control-line);background:var(--panel);color:var(--text);padding:0 8px;font:inherit}
+.sync{grid-column:3;grid-row:2;padding:14px 16px}.sync-row{min-height:44px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.sync-row:last-of-type{border-bottom:0}.sync-name{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(var(--app-green-rgb),.5)}.dot.off{background:var(--app-neutral-label);box-shadow:none}.small{font-size:10px;line-height:1.2;color:var(--muted)}.sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sync-action{height:34px;border:1px solid var(--app-control-line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:700;padding:0 8px}.sync-action.save{border-color:var(--accent);color:var(--app-active-text);background:linear-gradient(90deg,rgba(var(--app-accent-rgb),.17),rgba(var(--app-accent-rgb),.05))}.sync-action:disabled{opacity:.38;cursor:default;box-shadow:none}.sync-dirty{margin-top:6px;font-size:10px;color:var(--accent2);min-height:12px}.sync-dirty.clean{color:var(--app-neutral-label)}
+.emulator{grid-column:1/4;grid-row:3;padding:14px 16px}.emu-title{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.06em;margin-bottom:10px}.emu-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.emu-card{height:86px;border:1px solid var(--app-control-line);border-radius:15px;background:var(--panel);display:grid;grid-template-columns:110px 1fr 80px 58px;align-items:center;padding:0 24px;gap:14px}.emu-card.on{border-color:var(--accent);background:linear-gradient(90deg,rgba(var(--app-accent-rgb),.25),rgba(var(--app-accent-rgb),.05));box-shadow:inset 0 0 28px rgba(var(--app-accent-rgb),.07)}.emu-icon{font-size:44px;text-align:center}.emu-name{font-size:28px;font-weight:760;letter-spacing:.03em}.emu-state{font-size:15px;color:var(--app-text-tertiary);text-align:right}.emu-card.on .emu-state{color:var(--app-active-text)}
+.view-page{display:none;grid-column:2/4;grid-row:1/3;padding:20px}.view-page.show{display:block}.view-head{position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.view-head-actions{display:flex;align-items:center;gap:8px}.view-center-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap;pointer-events:none}.view-head-actions .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;line-height:1;margin:0;padding:0 14px;vertical-align:middle}.view-head h2{margin:0;font-size:26px}.view-head p{margin:4px 0 0;color:var(--muted)}.view-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h3{margin:0 0 12px}.btn{height:38px;border:1px solid var(--app-control-line);border-radius:9px;background:var(--panel2);padding:0 14px}.btn.active{border-color:var(--accent);color:var(--app-active-text)}.choice{display:flex;gap:8px;flex-wrap:wrap}.setting{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.setting:last-child{border-bottom:0}.field{height:38px;border:1px solid var(--app-control-line);border-radius:8px;background:var(--app-surface-inset);color:var(--text);padding:0 10px}.macro-row{height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 10px 0 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.macro-row-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.macro-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}.macro-icon-btn{width:34px;height:30px;padding:0;border:1px solid var(--app-control-line);border-radius:7px;background:var(--panel2);color:var(--text);display:inline-flex;align-items:center;justify-content:center}.macro-icon-btn:hover{border-color:var(--app-line-hover)}.macro-rename{color:var(--app-text-secondary)}.macro-rename:hover{border-color:var(--app-neutral-label);background:var(--panel2)}.macro-delete{color:var(--danger);border-color:var(--app-danger-line)}.macro-delete:hover{border-color:var(--app-danger-hover);background:var(--app-danger-surface)}.macro-empty{height:42px;border:1px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted);margin-bottom:10px}.macro-row.macro-selected{border-color:var(--accent);background:rgba(var(--app-accent-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--app-accent-rgb),.10)}.macro-record-list{margin-top:16px;max-height:260px;overflow:auto;scrollbar-width:none}.macro-record-list::-webkit-scrollbar{display:none}.macro-record-empty{height:42px;border:1px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted)}.macro-record-row{min-height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 10px 0 12px;display:grid;grid-template-columns:48px 1fr 76px;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}.macro-record-index{color:var(--muted)}.macro-record-action{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.macro-record-delay{text-align:right;color:var(--app-text-tertiary)}.macro-recording{color:var(--accent)!important;text-shadow:0 0 8px rgba(var(--app-accent-rgb),.35)}.lcd-display-row{display:grid;grid-template-columns:50% 1fr;gap:28px;align-items:start}.lcd-actions{display:grid;grid-template-columns:1fr;gap:12px;align-content:start;padding-top:2px;width:260px;max-width:100%;justify-self:end}.lcd-action-btn{height:42px;border:1px solid var(--app-control-line);border-radius:9px;background:var(--panel2);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:600}.lcd-action-btn:hover{border-color:var(--app-line-hover);background:var(--panel2)}.lcd-action-btn.danger{border-color:var(--app-danger-line);color:var(--danger)}.lcd-action-btn.danger:hover{border-color:var(--app-danger-hover);background:var(--app-danger-surface)}.lcd-preview{width:100%;height:auto;aspect-ratio:320/172;border:1px solid #67747d;border-radius:11px;background:#010609;position:relative;overflow:hidden}.lcd-live-label{position:absolute;left:7.5%;top:12%;font-size:clamp(12px,1.25vw,20px);color:#dedcd7;letter-spacing:.16em}.lcd-live-time{position:absolute;right:7%;bottom:10%;font-size:clamp(24px,3vw,48px);font-weight:800;color:#fff}.lcd-preview.off .lcd-live-label,.lcd-preview.off .lcd-live-time{display:none}.toast{position:absolute;left:50%;bottom:165px;transform:translateX(-50%) translateY(15px);background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:9px 15px;opacity:0;pointer-events:none;transition:.15s;z-index:30}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.home-only.hidden{display:none!important}
+
+/* APPROVED PHYSICAL LAYOUT — compact device geometry only */
+.device-panel{gap:12px;padding:24px 16px 16px}
+.device-wrap.num{width:170px;flex:0 0 170px}
+.device-panel.only-kd .keyboard{max-width:760px}
+.device-panel.only-num .device-wrap.num{width:190px;flex-basis:190px}
+.keyboard{max-width:680px;height:270px;padding:9px;gap:6px;border-radius:15px}
+.kbd-row{gap:4px;height:35px}
+.keyboard .key{flex:0 0 auto;font-size:9px;padding:0 2px}
+.u1{width:33px}.u15{width:49px}.u175{width:56px}.u2{width:69px}.u225{width:78px}
+.gap{width:9px;flex:0 0 9px}
+.arrow-cluster{width:107px;flex:0 0 107px;grid-template-columns:repeat(3,33px);gap:4px}
+.arrow-cluster .key{width:33px}
+.topmod{gap:5px}
+.volume-wheel{width:36px;height:35px}
+.lcd{width:70px;height:35px}
+.lcd::before{left:5px;top:4px;font-size:5px}.lcd::after{right:5px;bottom:3px;font-size:9px}
+.num-pad{width:170px;height:270px;padding:8px;gap:4px;border-radius:14px}
+.num-pad .key{font-size:9px}.num-pad .media{font-size:15px}
+
+/* STRICT PHYSICAL LAYOUT — user reference image. Geometry only; no design changes. */
+.device-panel{
+  display:grid!important;
+  grid-template-columns:720px 170px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:24px 16px 16px!important;
+}
+.device-wrap.kd{width:720px!important;min-width:720px!important;max-width:720px!important;flex:none!important;}
+.device-wrap.num{width:170px!important;min-width:170px!important;max-width:170px!important;flex:none!important;}
+/* Disconnect must not reflow the other device. The slot stays reserved. */
+.device-wrap.off{display:flex!important;visibility:hidden!important;pointer-events:none!important;}
+.device-panel.only-kd .device-wrap.kd,
+.device-panel.only-num .device-wrap.num{width:inherit;flex:none!important;}
+.device-panel.only-kd .keyboard{max-width:none!important;}
+.device-panel.only-num .device-wrap.num{width:170px!important;flex-basis:auto!important;}
+.keyboard{width:720px!important;max-width:720px!important;height:270px!important;padding:9px!important;gap:6px!important;border-radius:15px!important;}
+.kbd-row{gap:4px!important;height:35px!important;}
+.keyboard .key{flex:0 0 auto!important;font-size:9px!important;padding:0 2px!important;}
+.u1{width:33px!important}.u15{width:49px!important}.u175{width:56px!important}.u2{width:69px!important}.u225{width:78px!important}
+.gap{width:9px!important;flex:0 0 9px!important}
+/* Space is long on the approved physical layout; arrows remain a separate right block. */
+.space{width:190px!important;flex:0 0 190px!important;}
+.grow{flex:1 1 auto!important;min-width:0!important;}
+.arrow-cluster{width:107px!important;flex:0 0 107px!important;grid-template-columns:repeat(3,33px)!important;gap:4px!important;}
+.arrow-cluster .key{width:33px!important;}
+.topmod{gap:5px!important;}
+.volume-wheel{width:36px!important;height:35px!important;}
+.lcd{width:70px!important;height:35px!important;}
+.num-pad{width:170px!important;height:270px!important;padding:8px!important;gap:4px!important;border-radius:14px!important;}
+.num-pad .key{font-size:9px!important}.num-pad .media{font-size:15px!important}
+
+/* EXACT USER-PROVIDED KD87 PHYSICAL KEY PLACEMENT — geometry only. */
+.keyboard{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+.kbd-row{
+  width:100%!important;
+  height:35px!important;
+  display:grid!important;
+  grid-template-columns:551px 111px!important;
+  column-gap:14px!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+}
+.kbd-main,.kbd-nav{height:35px;display:flex;align-items:stretch;gap:4px;min-width:0}
+.kbd-main{width:551px;flex:0 0 551px}
+.kbd-main.f-main{gap:0!important}.fgroup{display:flex;gap:4px;height:35px}.f-main .fgap-esc{width:31px;flex:0 0 31px}.f-main .fgap{width:20px;flex:0 0 20px}
+.kbd-nav{width:111px;flex:0 0 111px}
+.kbd-nav.empty{visibility:hidden}
+.kbd-nav.up{justify-content:flex-start;padding-left:37px}
+.keyboard .key{height:35px!important;flex:none!important}
+.keyboard .u1{width:33px!important}
+.keyboard .u125{width:42px!important}
+.keyboard .u15{width:51px!important}
+.keyboard .u175{width:61px!important}
+.keyboard .u2{width:70px!important}
+.keyboard .u225{width:79px!important}
+.keyboard .u275{width:98px!important}
+.keyboard .space{width:229px!important;flex:0 0 229px!important}
+.keyboard .backspace{width:70px!important}
+.keyboard .backslash{width:51px!important}
+.keyboard .enter-wide{width:79px!important}
+.keyboard .shift-right{width:98px!important}
+.keyboard .fgap-esc{width:32px;flex:0 0 32px}
+.keyboard .fgap{width:24px;flex:0 0 24px}
+.keyboard .topmod{width:111px!important;height:35px!important;margin-left:0!important;display:flex!important;gap:5px!important;justify-content:flex-start!important}
+.keyboard .volume-wheel{width:36px!important;height:35px!important;flex:0 0 36px!important}
+.keyboard .lcd{width:70px!important;height:35px!important;flex:0 0 70px!important}
+.keyboard .navkey{width:33px!important}
+body[data-num-side="left"] .device-panel:not(.only-kd):not(.only-num):not(.none),
+body[data-num-side="left"] .fn-device-stage:not(.only-kd):not(.only-num):not(.none){grid-template-columns:170px 720px!important}
+body[data-num-side="left"] #numWrap,body[data-num-side="left"] .fn-device-stage .fn-num{order:-1}
+.sync .num-side{min-width:100px;height:30px}
+.device-rgb-status{min-width:0;text-align:right}
+.device-rgb-status .small{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Device-state layout: preserve device geometry, but center the remaining connected device. */
+.device-panel.only-kd{grid-template-columns:720px!important;justify-content:center!important;}
+.device-panel.only-num{grid-template-columns:170px!important;justify-content:center!important;}
+.device-panel.none{grid-template-columns:1fr!important;}
+.device-panel.only-kd .device-wrap.num,
+.device-panel.only-num .device-wrap.kd,
+.device-panel.none .device-wrap{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+.device-panel.only-kd .device-wrap.kd{display:flex!important;visibility:visible!important;width:720px!important;min-width:720px!important;max-width:720px!important;}
+.device-panel.only-num .device-wrap.num{display:flex!important;visibility:visible!important;width:170px!important;min-width:170px!important;max-width:170px!important;}
+.device-panel.only-kd .keyboard,.device-panel.only-num .keyboard,.device-panel.none .keyboard{width:720px!important;max-width:720px!important}
+
+.num-pad .zero{grid-column:1/3!important;grid-row:6!important;width:auto!important}
+
+/* Fn keys view: exact device scheme, lighting disabled */
+.fn-device-card{padding:14px;overflow:auto}
+.fn-device-stage{min-height:315px;display:grid;grid-template-columns:720px 170px;gap:14px;align-items:center;justify-content:center}
+.fn-device-stage.only-kd{grid-template-columns:720px}
+.fn-device-stage.only-num{grid-template-columns:170px}
+.fn-device-stage.none{grid-template-columns:1fr}
+.fn-device-stage.none::after{content:"Устройства не подключены";display:flex;align-items:center;justify-content:center;height:270px;color:var(--muted);font-size:20px}
+.fn-device-stage .fn-kd,.fn-device-stage .fn-num{display:flex;align-items:center;justify-content:center}
+.fn-device-stage.only-kd .fn-num,.fn-device-stage.only-num .fn-kd,.fn-device-stage.none .fn-kd,.fn-device-stage.none .fn-num{display:none}
+.fn-device-stage .keyboard,.fn-device-stage .num-pad{transform:none!important;filter:none!important}
+.fn-device-stage .keyboard .key,.fn-device-stage .num-pad .key{animation:none!important;filter:none!important;border-color:var(--preview-fn-border)!important;background:var(--preview-fn-bg)!important;box-shadow:inset 0 0 0 1px var(--preview-fn-inner)!important;opacity:1!important;color:var(--preview-key-text)!important;text-shadow:none!important}
+.fn-device-stage .keyboard .key:hover,.fn-device-stage .num-pad .key:hover{border-color:var(--preview-hover-border)!important;box-shadow:inset 0 0 0 1px var(--preview-fn-inner)!important}
+.fn-device-stage .keyboard .key.fn-selected,.fn-device-stage .num-pad .key.fn-selected{outline:2px solid var(--accent)!important;outline-offset:1px;border-color:var(--preview-hover-border)!important}
+.fn-controls{margin-top:12px}
+.remap-controls{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.remap-controls section{flex:1 1 270px;max-width:520px;text-align:center}
+body[data-num-side="left"] #numRemapControls{order:-1}
+#remapDeviceStage .key.remap-changed{border-color:var(--accent)!important}
+#remapDeviceStage .key.remap-fixed{border-color:#d95a50!important}
+
+/* Fn assignment popup */
+.fn-device-stage .keyboard .key.fn-assigned,.fn-device-stage .num-pad .key.fn-assigned{border-color:#f19451!important;background:linear-gradient(180deg,rgba(241,148,81,.22),rgba(215,119,54,.10))!important;box-shadow:0 0 12px rgba(241,148,81,.55),0 0 4px rgba(241,148,81,.72),inset 0 0 0 1px rgba(249,216,191,.98)!important;color:var(--preview-assigned-text)!important;text-shadow:0 0 8px rgba(249,179,131,.65)!important}.fn-device-stage .keyboard .key.fn-assigned:hover,.fn-device-stage .num-pad .key.fn-assigned:hover{border-color:#f9b383!important;box-shadow:0 0 14px rgba(241,148,81,.68),0 0 5px rgba(241,148,81,.85),inset 0 0 0 1px rgba(249,216,191,1)!important}.fn-device-stage .keyboard .key.fn-selected.fn-assigned,.fn-device-stage .num-pad .key.fn-selected.fn-assigned{outline:2px solid var(--preview-assigned-text)!important;outline-offset:1px}
+.fn-device-stage .keyboard .key.fn-fixed,.fn-device-stage .num-pad .key.fn-fixed{border-color:#ff3b45!important;background:linear-gradient(180deg,rgba(255,55,66,.24),rgba(190,18,30,.12))!important;box-shadow:0 0 13px rgba(255,48,60,.58),0 0 4px rgba(255,68,80,.82),inset 0 0 0 1px rgba(255,145,153,.98)!important;color:var(--preview-fixed-text)!important;text-shadow:0 0 8px rgba(255,70,82,.65)!important}.fn-device-stage .keyboard .key.fn-fixed:hover,.fn-device-stage .num-pad .key.fn-fixed:hover{border-color:#ff7078!important;box-shadow:0 0 15px rgba(255,48,60,.72),0 0 5px rgba(255,80,90,.9),inset 0 0 0 1px rgba(255,180,186,1)!important}
+.fn-assignment-summary{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--app-text-tertiary);font-size:13px}
+.fn-assignment-summary b{color:var(--text)}
+.fn-bottom-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px 14px;align-items:stretch}
+.fn-system-binding{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;color:var(--app-text-secondary);min-width:0}
+.fn-system-binding b{min-width:92px;color:var(--app-active-text);white-space:nowrap}
+.fn-system-binding span{color:var(--text);line-height:1.35}
+.fn-bottom-action{width:100%;min-height:44px;height:100%}
+.fn-bottom-action:disabled{opacity:.38;cursor:default;filter:saturate(.45)}
+.fn-system-binding.fn-system-wide{grid-column:1/3}
+.fn-assigned-list{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}.fn-assigned-list-title{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;font-size:13px}.fn-assigned-list-empty{padding:11px 12px;color:var(--muted);font-size:12px}.fn-assigned-list-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:9px 12px;border-top:1px solid var(--app-line-soft);font-size:12px}.fn-assigned-list-row:first-of-type{border-top:0}.fn-assigned-list-key{color:var(--accent2);font-weight:800}.fn-assigned-list-command{color:var(--text)}
+
+.fn-modal-backdrop{position:absolute;inset:0;z-index:5000;background:var(--app-dialog-overlay);display:flex;align-items:center;justify-content:center;padding:36px}
+.fn-modal{width:720px;max-height:780px;border:1px solid var(--accent);border-radius:16px;background:var(--app-surface-inset);box-shadow:0 24px 70px var(--app-dialog-shadow),0 0 24px rgba(var(--app-accent-rgb),.08);padding:18px;display:flex;flex-direction:column;gap:12px}
+.fn-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fn-modal-head h3{margin:0;font-size:20px}.fn-modal-head .small{margin-top:4px}
+.fn-modal-close{width:34px;height:34px;border:1px solid var(--app-control-line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:20px}
+.fn-command-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;max-height:590px;padding-right:4px;scrollbar-width:none}
+.fn-command-list::-webkit-scrollbar{display:none}
+.fn-assignment-picker{width:min(900px,100%);max-height:100%;min-height:0}
+.fn-command-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 4px 2px 1px;align-content:start;align-items:start}
+.fn-command-column{display:grid;gap:8px;min-width:0}
+.fn-command-group{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:11px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;align-content:start;align-self:start}
+.fn-command-group h4,.fn-command-group p{grid-column:1/-1}
+.fn-command-group h4{margin:0 0 3px;color:var(--text);font-size:15px;font-weight:700}
+.fn-command-group .fn-command,.fn-command.fn-fixed-command{min-width:0;min-height:54px;padding:8px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.fn-command-icon{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+.fn-command-label{display:grid;gap:3px;overflow-wrap:anywhere}
+.fn-command-group .fn-command:disabled .fn-command-icon{color:var(--muted)}
+.fn-command-group .fn-command:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fn-command{min-height:54px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-align:left;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:1.25}
+.fn-command:hover{border-color:var(--app-line-hover);background:var(--panel2)}.fn-command.active{border-color:var(--accent);box-shadow:0 0 12px rgba(var(--app-accent-rgb),.13);background:rgba(var(--app-accent-rgb),.08)}
+.fn-command.taken,.fn-command:disabled{opacity:.48;cursor:not-allowed;border-color:var(--app-disabled-line);background:var(--app-surface-high);color:var(--muted)}
+.fn-command.taken:hover,.fn-command:disabled:hover{border-color:var(--app-disabled-line);background:var(--app-surface-high)}
+.fn-command-group .fn-command:disabled{opacity:1;background:var(--app-surface-inset)}
+.fn-command .cmd-code{color:var(--muted);font-size:11px;white-space:nowrap}.fn-command .cmd-code.taken{color:var(--danger)}
+.fn-modal-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:4px}
+.game-picker{width:min(560px,calc(100% - 32px));max-height:min(640px,calc(100% - 32px));margin:auto;color:var(--text,var(--text))}
+.game-picker:not([open]){display:none}
+.game-picker::backdrop{background:var(--app-picker-overlay)}
+.game-picker-list{display:grid;gap:8px;overflow:auto;min-height:0}
+.game-picker-list .fn-command>span:first-child{overflow-wrap:anywhere;min-width:0}
+.game-picker-list .fn-command:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.firmware-file-version,.firmware-file-description{display:block;color:var(--muted);margin-top:3px;font-size:11px;font-weight:400;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.setting.firmware-file-row{height:auto;min-height:48px;padding-block:8px}
+.firmware-file-row>b{text-align:right;min-width:0;overflow-wrap:anywhere}
+.game-progress{width:100%;height:8px;display:block;accent-color:var(--accent)}
+.game-progress[hidden]{display:none}
+.fn-reset{border-color:var(--app-danger-strong)!important;color:var(--danger)!important}
+
+</style>
+<style>
+.medved-brand{gap:12px;width:245px;height:60px}
+.medved-symbol,.medved-lettering{display:block;flex:none;overflow:hidden;pointer-events:none}
+.shop-preview{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);align-items:center;gap:26px}
+.shop-display{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #2b3842;border-radius:9px;background:#000}
+.shop-display iframe,.shop-loading{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0}
+.shop-display iframe{pointer-events:none}
+.shop-display iframe.theme-position-editing{pointer-events:auto}
+.shop-loading{z-index:1;display:grid;place-items:center;padding:16px;text-align:center;background:var(--app-surface-inset);color:var(--muted)}
+.shop-loading[hidden]{display:none}
+.shop-preview [hidden]{display:none!important}
+.shop-preview-info h3{margin:7px 0 8px;font-size:26px}
+.shop-preview-info p{margin:0 0 22px;color:var(--muted);line-height:1.5}
+.shop-preview-info .shop-profile-label{margin:0 0 8px}
+.shop-preview-info .choice{margin-bottom:12px}
+.shop-kicker{color:var(--muted);font-size:12px;letter-spacing:.05em}
+.shop-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.shop-item{display:grid;gap:7px;text-align:left;cursor:pointer}
+.shop-item strong{font-size:17px}
+.shop-price{font-size:14px;color:var(--green);font-weight:650}
+.shop-item:hover,.shop-item[aria-pressed="true"],.shop-preview-info button[aria-pressed="true"]{background:var(--panel2)}
+.shop-item:focus-visible,.shop-preview-info button:focus-visible{outline:2px solid var(--app-focus);outline-offset:2px}
+.shop-preview-info button:disabled{opacity:.45}
+.shop-levels{min-width:0;margin:12px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--line);display:grid;gap:5px}
+.shop-levels legend{padding:0 8px 0 0;color:var(--muted);font-size:13px}
+.shop-level-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,32px);align-items:center;gap:6px;font-size:13px;max-width:220px}
+.shop-level-row .btn{height:30px;padding:0;font-size:16px;line-height:1}
+.shop-level-row [data-shop-mute]{grid-column:2/4;font-size:12px;white-space:normal;line-height:1.05;padding:2px}
+.shop-clock-settings,.shop-animation-settings,.display-theme-settings{min-width:0;margin:14px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line)}
+.shop-clock-settings legend,.shop-animation-settings legend,.display-theme-settings legend{padding:0 8px 0 0;color:var(--muted);font-size:13px}
+.shop-animation-settings label{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;align-items:center;font-size:13px}
+.shop-animation-settings input{width:100%;min-width:0;height:31px}
+.shop-animation-settings .small{font-size:12px}
+.shop-clock-fields{display:grid;grid-template-columns:92px minmax(0,1fr) 38px auto;gap:6px 9px;align-items:center;font-size:13px}
+.shop-clock-fields select{width:100%;min-width:0;height:31px;padding:0 7px}
+.shop-clock-fields input[type=color],.display-theme-fields input[type=color]{width:38px;height:31px;padding:3px;border:1px solid var(--app-control-line);border-radius:6px;background:var(--app-surface-inset);cursor:pointer}
+.shop-clock-fields .btn,.display-theme-fields .btn{height:31px;padding:0 9px}
+.shop-clock-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.shop-clock-actions .btn{height:32px;padding:0 10px;font-size:13px}
+.shop-clock-settings .shop-clock-status,.display-theme-settings .shop-clock-status{margin:6px 0 0;font-size:12px;overflow-wrap:anywhere}
+.shop-clock-settings .shop-clock-status:empty,.display-theme-settings .shop-clock-status:empty{margin:0}
+.shop-clock-settings .shop-clock-status[data-error="true"],.display-theme-settings .shop-clock-status[data-error="true"]{color:var(--danger)}
+.display-theme-fields{display:grid;gap:7px;font-size:13px}
+.shop-preview.has-theme-settings{align-items:start;grid-template-columns:minmax(0,min(49%,760px)) minmax(0,1fr);row-gap:16px;container:theme-preview / inline-size}
+.display-theme-section{grid-column:1/-1;min-width:0}
+.display-theme-settings{margin:0}
+@container theme-preview (min-width:800px){
+  .display-theme-fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+}
+@container theme-preview (max-width:620px){
+  .shop-display,.shop-preview-info{grid-column:1/-1;min-width:0}
+}
+.display-theme-field{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.display-theme-field .field{min-width:0;max-width:100%;height:31px}
+.display-theme-field .choice{flex-wrap:wrap;gap:6px;min-width:0;margin:0}
+.display-theme-field .small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.display-theme-field input.switch{appearance:none;box-sizing:border-box;margin:0}
+.display-theme-field input.switch:checked{background:var(--accent);border-color:var(--accent)}
+.display-theme-field input.switch:checked::after{left:16px}
+.display-theme-field input.switch:focus-visible{outline:2px solid var(--app-focus);outline-offset:2px}
+.display-theme-clock-row{grid-template-columns:92px minmax(0,1fr) 38px auto}
+.display-theme-clock-row [data-theme-field-type=select]{grid-column:2;grid-row:1}
+.display-theme-clock-row [data-theme-field-type=color]{grid-column:3;grid-row:1}
+.display-theme-clock-row [data-theme-field-type=font]{grid-column:4;grid-row:1}
+.display-theme-clock-row [data-theme-field-type=font] .choice{max-width:116px}
+.display-theme-clock-row [data-theme-field-type=font] .small{flex-basis:100%}
+.display-theme-fields [hidden],.display-theme-section[hidden]{display:none!important}
+.screen-theme-choice{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.screen-theme-choice span,.screen-theme-choice strong{font-size:14px}
+.screen-device-controls{margin-top:14px}
+.screen-device-controls [hidden]{display:none!important}
+.screen-device-controls .choice{margin-top:12px;flex-wrap:wrap}
+.screen-device-controls .small:empty{margin:0}
+</style><style id="print-wheel-rgb">
+.key.volume-wheel{border-radius:50%!important;padding:0}
+.key.volume-wheel::after{content:"";position:absolute;inset:4px;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 2px,rgba(var(--preview-wheel-rgb),.65) 2px 3px);pointer-events:none}
+.key.volume-wheel.active-key{outline:2px solid var(--accent);outline-offset:1px}
+</style><style id="restored-rgb-profile-toolbar">
+.top-profiles{display:flex;justify-content:center;gap:12px}
+.profile-top{height:50px;min-width:145px;border:1px solid var(--line);border-radius:13px;background:var(--panel);font-size:16px}
+.profile-top.active{border-color:var(--accent);box-shadow:0 0 18px rgba(var(--app-accent-rgb),.25),inset 0 0 18px rgba(var(--app-accent-rgb),.08);color:var(--app-active-text)}
+</style><style id="windows-appearance-style">
+.windows-appearance-panel,.windows-color-controls{display:none}.windows-appearance-panel h3{margin:3px 0 17px;font-size:16px}.windows-effect-label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.windows-appearance-panel .field{width:100%;height:40px}.windows-appearance-panel .hint{line-height:1.4;margin-top:14px}.windows-color-controls{padding:8px 0}.windows-color-row{display:grid;grid-template-columns:1fr 62px 78px;align-items:center;gap:12px;margin:0 0 15px;font-size:13px}.windows-color-row input{width:62px;height:39px;padding:3px;border:1px solid var(--app-control-line);border-radius:7px;background:var(--panel);cursor:pointer}.windows-color-row input:disabled{opacity:.4;cursor:default}.windows-color-row span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.windows-color-controls .hint{margin:13px 0 0;line-height:1.4}.windows-color-row[hidden],#windowsApplyColor[hidden]{display:none!important}body.windows-lighting #effectGrid,body.windows-lighting #medvedColorControls,body.windows-lighting #medvedDirectionControls,body.windows-lighting #lightingLayerToolbar{display:none!important}body.windows-lighting .windows-appearance-panel:not(.hide),body.windows-lighting .windows-color-controls{display:block}
+</style>
+<style id="key-remapping-style">
+.nav[data-view="remap"]{font-size:14px;gap:10px}
+#numWrap{position:relative}
+.num-remap-source .key{cursor:pointer;position:relative}.num-remap-source .key.remap-changed{border-color:var(--accent)!important}.num-remap-source .key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.remap-assigned{position:absolute;bottom:2px;right:3px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:7px!important;line-height:9px;color:var(--accent);pointer-events:none}.num-remap-actions{display:flex;justify-content:center;gap:12px}.num-remap-message{text-align:center;min-height:20px;line-height:1.45}.num-remap-actions button:disabled{opacity:.4;cursor:default}
+.remap-modal{width:1080px;max-width:calc(100% - 24px);max-height:850px}.remap-virtual{display:grid;grid-template-columns:minmax(0,1fr) 138px 178px;gap:18px;overflow:auto;padding:8px 2px}.remap-main,.remap-nav{display:grid;grid-template-rows:repeat(6,39px);gap:6px}.remap-row{display:flex;gap:4px;min-width:0}.remap-nav-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.remap-key{flex:var(--key-width,1) 1 0;min-width:0;height:39px;padding:2px;border:1px solid var(--app-control-line);border-bottom:3px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);font-size:10px;line-height:1.15;white-space:pre-line;cursor:pointer}.remap-key:hover,.remap-key:focus-visible{border-color:var(--accent);outline:none;color:var(--app-active-text)}.remap-key.active{border-color:var(--accent);background:var(--app-selected-bg);color:var(--app-active-text);box-shadow:0 0 10px rgba(var(--app-accent-rgb),.14)}.remap-space{flex:var(--key-width,1) 1 0;pointer-events:none}.remap-pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,39px);gap:6px 4px}.remap-pad .remap-key{height:auto}.remap-command-row{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+.remap-command-row .remap-key{display:grid;place-items:center}
+.remap-command-row .fn-command-icon{width:24px;height:24px}
+.remap-command-row button:disabled{cursor:default;border-color:var(--line)}
+.remap-command-row button:disabled .fn-command-icon{color:var(--muted)}
+@media(max-width:800px){.remap-command-row{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.remap-modal-note{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.remap-modal .fn-modal-actions{justify-content:flex-end}
+.kd-remap-stage{display:flex;justify-content:center;padding:22px 0 16px;overflow:hidden}.kd-remap-source .key{cursor:pointer;position:relative}.kd-remap-source .key.remap-changed{border-color:var(--accent)!important}.kd-remap-source .key.remap-fixed{border-color:#d95a50!important;cursor:default}.kd-remap-source .key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.kd-remap-source .key:disabled{opacity:.65;cursor:default}
+</style>
+</head>
+<body>
+<div class="holder" id="holder"><div class="stage" id="stage">
+<header class="topbar">
+  <div class="brand medved-brand" role="img" aria-label="Медведь — Центр управления">
+    <svg class="medved-symbol" width="60" height="60" viewBox="86 106 1080 1080" aria-hidden="true">
+      <image class="ring-paw" href="https://medved.local/ring-paw.png" width="1254" height="1254"/>
+    </svg>
+    <svg class="medved-lettering" width="173" height="51" viewBox="695 160 1440 420" aria-hidden="true">
+      <defs>
+        <clipPath id="medvedWordmarkTop"><rect x="695" y="160" width="1440" height="269"/></clipPath>
+        <clipPath id="medvedWordmarkBottom"><rect x="695" y="429" width="1440" height="151"/></clipPath>
+        <filter id="medvedWordmarkInk" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feFlood flood-color="#292724"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#medvedWordmarkTop)"><image class="medved-wordmark" href="https://medved.local/brand.png" width="2172" height="724"/></g>
+      <g clip-path="url(#medvedWordmarkBottom)"><image href="https://medved.local/brand.png" width="2172" height="724"/></g>
+    </svg>
+  </div>
+  <!-- Profile switching belongs to Home only; keep it out of Fn, macros, display, settings and shop. -->
+
+  <div class="top-actions"><button class="iconbtn" type="button" id="trialThemeToggle"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon trial-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v3m0 14v3M2 12h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon trial-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.5A8.8 8.8 0 0 1 8.5 3.5a9 9 0 1 0 12 12z"/></svg><span>Светлая тема</span></button><button class="iconbtn" data-nav="settings" title="Настройки" aria-label="Настройки"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l.7 2.5 2 .9 2.5-.6 2 3.4-1.8 1.8v2l1.8 1.8-2 3.4-2.5-.6-2 .9-.7 2.5H9l-.7-2.5-2-.9-2.5.6-2-3.4L3.6 13v-2L1.8 9.2l2-3.4 2.5.6 2-.9z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></button><button class="iconbtn" id="minBtn" aria-label="Свернуть"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button class="iconbtn" id="maxBtn" aria-label="Развернуть"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/></svg></button><button class="iconbtn" id="closeBtn" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</header>
+<div class="workspace">
+  <nav class="sidebar" aria-label="Разделы Центра управления">
+    <button class="nav active" data-view="home"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z M9 20v-6h6v6"/></svg>Главная</button>
+<button class="nav" data-view="keys"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M7 10h.01m3.3 0h.01m3.4 0h.01m3.3 0h.01M7 14h.01m3 0h4m3 0h.01"/></svg>Клавиши Fn</button>
+    <button class="nav" data-view="remap"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>Переназначение клавиш</button>
+    <button class="nav" data-view="macros"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8a2 2 0 1 0-2 2h10a2 2 0 1 0-2-2v8a2 2 0 1 0 2-2H7a2 2 0 1 0 2 2z"/></svg>Макросы</button>
+    <button class="nav" data-view="display"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3z M9 21h6m-3-4v4"/></svg>Экран</button>
+    <button class="nav" data-view="game"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l1 5a2.1 2.1 0 0 1-3.5 2l-3-2h-7l-3 2A2.1 2.1 0 0 1 2 15l1-5a4 4 0 0 1 4-3z M6 11h4m-2-2v4m7-2h.01m3 2h.01"/></svg>Игра</button>
+    <button class="nav" data-view="firmware"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Прошивка</button>
+    <button class="nav nav-shop" data-view="shop"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1.5 12h-17z M9 9V7a3 3 0 0 1 6 0v2"/></svg>Магазин</button>
+  </nav>
+  <div class="trial-overview home-only"><h1>Подсветка</h1><span>Профиль</span><div class="top-profiles home-only"><button class="profile-top active" data-topprofile="1" aria-label="Профиль 1">I</button><button class="profile-top" data-topprofile="2" aria-label="Профиль 2">II</button><button class="profile-top" data-topprofile="3" aria-label="Профиль 3">III</button></div></div>
+  <main class="lighting-workspace home-only">
+    <div class="lighting-left">
+      <section class="panel lighting-preview" aria-labelledby="lighting-preview-title">
+        <header class="lighting-preview-head">
+          <h2 id="lighting-preview-title"><svg class="trial-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M7 15h10"/></svg>Предпросмотр</h2>
+          <div class="scope-buttons" role="group" aria-label="Область клавиш"><button id="scopeAll" class="scope-btn active">Все клавиши</button><button id="scopeKey" class="scope-btn">Отдельная клавиша</button></div>
+        </header>
+        <div class="lighting-surface">
+          <div class="lighting-legend"><div id="scopeSelected" class="scope-selected">Применение: <b>вся область KD + NUM</b></div><span id="previewEffectName"></span></div>
+  <section id="devicePanel" class="device-panel">
+    <div id="kdWrap" class="device-wrap kd"><div id="keyboard" class="keyboard"></div></div>
+    <div id="numWrap" class="device-wrap num"><div id="numpad" class="num-pad"></div></div>
+  </section>
+
+        </div>
+      </section>
+  <section class="panel sync home-only"><div class="title"><span class="glyph"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 6-1.5 1.5a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m3.5-.5 1.5-1.5a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg></span>Устройства</div>
+    <div class="lighting-device-states">
+    <div class="sync-row"><div class="sync-name"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M7 10h.01m3.3 0h.01m3.4 0h.01m3.3 0h.01M7 14h.01m3 0h4m3 0h.01"/></svg><span>KD87A</span><span id="kdDot" class="dot"></span></div><div class="device-rgb-status"><span id="kdLabel">Не подключена</span><div id="kdInstalledEffect" class="small"></div><div id="kdInstalledTheme" class="small"></div></div></div>
+    <div class="sync-row"><div class="sync-name"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 7h.01m3 0h.01m3 0h.01M9 10h.01m3 0h.01m3 0h.01M9 13h.01m3 0h.01m3 0h.01M9 16h3m3 0h.01"/></svg><span>NumPad</span><span id="numDot" class="dot"></span></div><div class="device-rgb-status"><span id="numLabel">Не подключён</span><div id="numInstalledEffect" class="small"></div></div></div>
+    </div>
+    <div class="lighting-sync-controls">
+    <div class="sync-row"><label for="numSide">Положение NumPad</label><select class="field num-side" id="numSide"><option value="left">Слева</option><option value="right" selected>Справа</option></select></div>
+
+    <div class="sync-row"><div><div class="sync-name"><span class="glyph"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 6-1.5 1.5a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m3.5-.5 1.5-1.5a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg></span><span>Синхронизировать подсветку</span></div></div><span id="syncSwitch" class="switch on"></span></div></div>
+  </section>
+
+    </div>
+    <div class="panel lighting-editor">
+  <section class="panel effects home-only">
+    <div class="section-head"><h3><span class="trial-heading-icon"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v3m0 14v3M2 12h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></span>Настройки подсветки</h3><span id="lightSwitch" class="switch on"></span></div>
+    <div class="tabs"><button class="tab active" data-etab="effects">Эффекты</button><button class="tab" data-etab="advanced">Дополнительно</button></div>
+    <div class="effect-content"><div id="windowsAppearancePanel" class="windows-appearance-panel"><h3 id="windowsEffectTitle">Эффекты Windows</h3><label class="windows-effect-label" for="windowsEffect">Эффект</label><select id="windowsEffect" class="field"><option value="" disabled hidden>Не подтверждён</option><option value="0">Статичный</option><option value="1">Дыхание</option><option value="2">Радуга</option><option value="4">Волна</option><option value="5">Колесо</option><option value="6">Градиент</option></select><p id="windowsAppearanceMessage" class="hint"></p></div><div id="effectGrid" class="effect-grid"></div><div id="advancedTab" class="advanced-tab-view"></div></div>
+  </section>
+
+  <section class="mid-center home-only">
+    <h3 class="trial-parameters-heading"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm-6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>Параметры</h3>
+    <div class="panel pad lighting-levels"><div class="title"><span class="glyph"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v3m0 14v3M2 12h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></span>Яркость</div><div class="range"><label><span>Яркость</span><b id="brightVal">5/5 · 100%</b></label><input id="bright" type="range" min="0" max="5" step="1" value="5"></div><div class="range"><label><span>Скорость эффекта</span><b id="speedVal">4/6</b></label><input id="speed" type="range" min="1" max="6" value="4"></div><div id="medvedDirectionControls"><div class="title" style="margin:0 0 8px"><span class="glyph"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></span>Направление</div><div id="directionButtons" class="dirs"><button class="circle-btn" data-dir="left" title="Справа налево" aria-label="Справа налево"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button class="circle-btn active" data-dir="right" title="Слева направо" aria-label="Слева направо"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button class="circle-btn rainbow-only-dir" data-dir="up" title="Снизу вверх" aria-label="Снизу вверх"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button><button class="circle-btn rainbow-only-dir" data-dir="down" title="Сверху вниз" aria-label="Сверху вниз"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m6-6-6 6-6-6"/></svg></button></div></div></div>
+    <div id="colorPanel" class="panel pad"><div class="title"><span class="glyph"><svg xmlns="http://www.w3.org/2000/svg" class="trial-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-11z M9 16c1 1.2 2.2 1.6 3.5 1.5"/></svg></span><span id="colorPanelTitle">Цвет</span></div><div id="medvedColorControls" class="colorbox"><div id="mainColorWheel" class="colorwheel"><div id="wheelPicker" class="picker"></div></div><div><div id="swatches" class="swatches"></div><div id="modeColorConfig" class="mode-color-config"></div><div class="rgb-inputs"><label>R<input id="rgbR" type="number" min="0" max="255" value="255"></label><label>G<input id="rgbG" type="number" min="0" max="255" value="180"></label><label>B<input id="rgbB" type="number" min="0" max="255" value="0"></label></div></div></div><div id="windowsColorControls" class="windows-color-controls"><div class="windows-color-row" id="windowsPrimaryRow"><label for="windowsColor">Основной цвет</label><input id="windowsColor" type="color" value="#ffffff"><span id="windowsColorHex"></span></div><div class="windows-color-row" id="windowsSecondaryRow"><label for="windowsColor2">Второй цвет</label><input id="windowsColor2" type="color" value="#ffffff"><span id="windowsColor2Hex"></span></div><button id="windowsApplyColor" type="button" class="btn">Применить цвет</button><p id="windowsColorStatus" class="hint"></p></div></div>
+  </section>
+
+    </div>
+  </main>
+
+  <footer class="trial-actions home-only"><div id="syncDirtyState" class="sync-dirty clean" role="status">Изменений нет</div><div class="sync-actions"><button id="cancelLightingChanges" class="sync-action">Отменить изменения</button><button id="saveToKeyboard" class="sync-action save">Применить</button></div></footer>
+
+  <section id="viewPage" class="panel view-page"><div class="view-head"><div><h2 id="viewTitle"></h2><p id="viewSubtitle"></p></div><div id="viewCenterStatus" class="view-center-status">В РАЗРАБОТКЕ</div><div class="view-head-actions"><button id="softwareUpdateBtn" class="btn" style="display:none">Обновление ПО</button><button class="btn" data-nav="home">На главную</button></div></div><div id="viewBody"></div></section>
+
+</div>
+<div id="toast" class="toast"></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={kd:false,num:false,profile:1,light:true,sync:true,effect:'Статичный',brightness:5,speed:4,direction:'right',color:'#ffb400',effectColors:['#ff2638','#ffb400','#32d8e7'],colorTarget:0,view:'home',selectedKey:'F1',macroRecording:false,macroRecordingLastTs:0,activeMacroId:1,macros:[{id:1,name:'M1 — Media HUD',steps:[]},{id:2,name:'M2 — Copy / Paste',steps:[]},{id:3,name:'M3 — Work',steps:[]}],os:'Windows',winLock:false,lcd:true,clock:true,date:true,media:true,bear:true,fwTab:'kd',fwFileKD:'',fwFileNUM:'',keyColors:{},scope:'all',selectedUid:'',selectedUids:[],keyLighting:{},starAllColors:false,allColors:{'Радар':false,'Пульсация':false,'Звёзды':false,'Рябь':false,'Змейка':false},windowsLightSync:false,fnAssignments:{}};
+let savedLighting=null;
+let macroRecordingTimer=null;
+const MACRO_RECORDING_MAX_MS=10000;
+function lightingSnapshot(){return {brightnessSchema:2,light:state.light,sync:state.sync,windowsLightSync:!!state.windowsLightSync,effect:state.effect,brightness:state.brightness,speed:state.speed,direction:state.direction,color:state.color,effectColors:[...state.effectColors],keyColors:{...state.keyColors},keyLighting:JSON.parse(JSON.stringify(state.keyLighting)),starAllColors:!!state.starAllColors,allColors:JSON.parse(JSON.stringify(state.allColors||{}))}}
+function lightingEqual(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function updateSaveState(){const dirty=savedLighting?!lightingEqual(lightingSnapshot(),savedLighting):false;const save=$('#saveToKeyboard'),cancel=$('#cancelLightingChanges'),label=$('#syncDirtyState');if(save){save.disabled=!dirty||!state.kd}if(cancel){cancel.disabled=!dirty}if(label){label.textContent=dirty?'Есть несохранённые изменения':'Изменений нет';label.classList.toggle('clean',!dirty)}return dirty}
+function markLightingDirty(){updateSaveState()}
+let lightingPaintPending=false;
+function restoreLightingSnapshot(snapshot){
+  if(!snapshot)return;
+  // Brightness migration returns a deep copy, so the editable fields below
+  // can use that copy without sharing storage with the saved profile.
+  const s=medvedRgbBrightness.snapshot(snapshot);
+  state.light=s.light;state.sync=s.sync;state.windowsLightSync=!!s.windowsLightSync;
+  state.effect=s.effect;state.brightness=s.brightness;state.speed=s.speed;
+  state.direction=s.direction;state.color=s.color;state.effectColors=s.effectColors;
+  state.keyColors=s.keyColors||{};state.keyLighting=s.keyLighting||{};
+  state.starAllColors=!!s.starAllColors;
+  state.allColors=s.allColors||{'Радар':false,'Пульсация':false,'Звёзды':state.starAllColors,'Рябь':false,'Змейка':false};
+  if(document.hidden){
+    // Color selection is editor state. A two-color effect can invalidate the
+    // previously selected third color even when several profiles pass in tray.
+    normalizeEffectColorTarget(activeLightingConfig(false).effect);
+    lightingPaintPending=true;
+    applyLighting();
+    return;
+  }
+  paintRestoredLighting();
+  updateSaveState();
+}
+function paintRestoredLighting(){
+  lightingPaintPending=false;
+  toggle($('#lightSwitch'),state.light);
+  toggle($('#syncSwitch'),state.sync);
+  applyLighting();
+  syncScopeUi();
+}
+function saveLightingToKeyboard(){toast('Передача подсветки пока недоступна. Настройки не загружены на клавиатуру.')}
+function cancelLightingChanges(){if(!savedLighting||lightingEqual(lightingSnapshot(),savedLighting))return toast('Несохранённых изменений нет');restoreLightingSnapshot(savedLighting);toast('Несохранённые изменения отменены')}
+
+function cloneLightingConfig(src){return {effect:src.effect,brightness:src.brightness,speed:src.speed,direction:src.direction,color:src.color,effectColors:[...(src.effectColors||state.effectColors)],starAllColors:!!src.starAllColors,allColors:JSON.parse(JSON.stringify(src.allColors||state.allColors||{}))}}
+function keyConfig(uid,create=false){if(!uid)return null;if(!state.keyLighting[uid]&&create)state.keyLighting[uid]=cloneLightingConfig(state);return state.keyLighting[uid]||null}
+function activeScopeUids(){if(state.scope==='key')return state.selectedUid?[state.selectedUid]:[];if(state.scope==='selection')return [...(state.selectedUids||[])];return []}
+function activeLightingConfig(create=false){const ids=activeScopeUids();return ids.length?(keyConfig(ids[0],create)||state):state}
+function mutateActiveConfigs(mutator){const ids=activeScopeUids();if(!ids.length){mutator(state);state.keyLighting={};return}ids.forEach(uid=>mutator(keyConfig(uid,true)))}
+function keyLabelFromEl(el){return (el?.dataset.key||'').replace(/<br>/g,' ').replace(/<[^>]+>/g,'')}
+function assignKeyUids(){let i=0;[...$('#keyboard').querySelectorAll('.key')].forEach(q=>{q.dataset.uid=q.id==='volumeWheel'?'KD:84':'KD:'+i++;q.dataset.device='KD'});[...$('#numpad').querySelectorAll('.key')].forEach((q,i)=>{q.dataset.uid='NUM:'+i;q.dataset.device='NUM'});if(!state.selectedUid){const q=$('#keyboard .key');if(q){state.selectedUid=q.dataset.uid;state.selectedKey=keyLabelFromEl(q)}}}
+function syncScopeUi(){const c=activeLightingConfig(false);$('#scopeAll')?.classList.toggle('active',state.scope==='all');$('#scopeKey')?.classList.toggle('active',state.scope==='key');const picked=new Set(state.scope==='selection'?(state.selectedUids||[]):state.scope==='key'?[state.selectedUid]:[]);$$('#keyboard .key,#numpad .key').forEach(q=>q.classList.toggle('scope-selected-key',picked.has(q.dataset.uid)));const label=$('#scopeSelected');if(label){if(state.scope==='all')label.innerHTML='Применение: <b>вся область KD + NUM</b>';else if(state.scope==='selection')label.innerHTML='Выделено рамкой: <b>'+picked.size+' клавиш</b>';else label.innerHTML='Выбрана: <b>'+state.selectedKey+'</b>'}
+ if($('#bright')){$('#bright').value=c.brightness;$('#brightVal').textContent=medvedRgbBrightness.label(c.brightness)}if($('#speed')){$('#speed').value=c.speed;$('#speedVal').textContent=c.speed+'/6'}updateDirectionUi();buildEffects();buildSwatches();renderModeColorConfig();renderColorEditors()}
+function updateDirectionUi(){const c=activeLightingConfig(false);const dirs=$('#directionButtons');if(dirs)dirs.classList.toggle('show-rainbow-vertical',(c.effect==='Радуга'||c.effect==='Змейка'||c.effect==='Волна'));$$('[data-dir]').forEach(b=>b.classList.toggle('active',b.dataset.dir===c.direction))}
+function rgbPreviewDeviceEnabled(device){return window.__rgbProfiles?.controls(state.profile,device)?.enabled??state.light}
+function rgbPreviewAnyEnabled(){return state.kd&&rgbPreviewDeviceEnabled('KD')||state.num&&rgbPreviewDeviceEnabled('NUM')}
+function previewSnapshotFor(device){return window.__rgbPreviewSnapshot?.(device)||state}
+function effectiveConfigForKey(q){const snapshot=previewSnapshotFor(q.dataset.device);return snapshot.keyLighting[q.dataset.uid]||snapshot}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>el.classList.remove('show'),1200)}
+function toggle(el,on){if(el)el.classList.toggle('on',!!on)}
+function key(label,cls='u1',extra=''){return `<button class="key ${cls} ${extra}" data-key="${label.replace(/\"/g,'&quot;')}">${label}</button>`}
+function buildKeyboard(){
+  const nav3=(a,b,c)=>`<div class="kbd-nav">${key(a,'u1','navkey')}${key(b,'u1','navkey')}${key(c,'u1','navkey')}</div>`;
+  const rows=[];
+  rows.push(`<div class="kbd-row"><div class="kbd-main f-main">${key('Esc')}<div class="fgap-esc"></div><div class="fgroup">${['F1','F2','F3','F4'].map(x=>key(x)).join('')}</div><div class="fgap"></div><div class="fgroup">${['F5','F6','F7','F8'].map(x=>key(x)).join('')}</div><div class="fgap"></div><div class="fgroup">${['F9','F10','F11','F12'].map(x=>key(x)).join('')}</div></div><div class="kbd-nav"><div class="topmod"><button id="volumeWheel" type="button" class="key volume-wheel" data-key="Print Screen" aria-label="Print Screen — колесо громкости" title="Print Screen / колесо громкости"></button><button id="lcd" class="lcd" data-time="20:35" title="LCD"></button></div></div></div>`);
+  rows.push(`<div class="kbd-row"><div class="kbd-main">${['~<br>`','!<br>1','@<br>2','#<br>3','$<br>4','%<br>5','^<br>6','&<br>7','*<br>8','(<br>9',')<br>0','-<br>_','+<br>='].map(x=>key(x)).join('')}${key('←','u2','backspace')}</div>${nav3('Ins','Home','PgUp')}</div>`);
+  rows.push(`<div class="kbd-row"><div class="kbd-main">${key('Tab','u15')}${['Q','W','E','R','T','Y','U','I','O','P','{<br>[','}<br>]'].map(x=>key(x)).join('')}${key('|<br>\\','u15','backslash')}</div>${nav3('Del','End','PgDn')}</div>`);
+  rows.push(`<div class="kbd-row"><div class="kbd-main">${key('Caps','u175')}${['A','S','D','F','G','H','J','K','L',':<br>;','"<br>\''].map(x=>key(x)).join('')}${key('Enter','u225','enter-wide')}</div><div class="kbd-nav empty"></div></div>`);
+  rows.push(`<div class="kbd-row"><div class="kbd-main">${key('Shift','u225')}${['Z','X','C','V','B','N','M','<<br>,','><br>.','?<br>/'].map(x=>key(x)).join('')}${key('Shift','u275','shift-right')}</div><div class="kbd-nav up">${key('↑','u1','navkey')}</div></div>`);
+  rows.push(`<div class="kbd-row"><div class="kbd-main">${key('Ctrl','u125')}${key('⊞','u125')}${key('Alt','u125')}${key('—','space')}${key('Alt','u125')}${key('Fn','u125')}${key('▤','u125')}${key('Ctrl','u125')}</div>${nav3('←','↓','→')}</div>`);
+  $('#keyboard').innerHTML=rows.join('');
+  $('#volumeWheel').addEventListener('wheel',e=>{e.preventDefault();toast(e.deltaY<0?'Громкость +':'Громкость −')},{passive:false});
+  $('#volumeWheel').onclick=()=>toast('Mute / Unmute');
+  $('#lcd').onclick=()=>navigate('display')
+}
+function buildNumpad(){$('#numpad').innerHTML=[key('▶','u1','media'),key('⏮','u1','media'),key('⏭','u1','media'),key('🔇','u1','media'),key('Num<br>Lock'),key('/'),key('*'),key('-'),key('7<br>Home'),key('8<br>▲'),key('9<br>PgUp'),key('+','u1','plus'),key('4<br>◀'),key('5'),key('6<br>▶'),key('1<br>End'),key('2<br>▼'),key('3<br>PgDn'),key('Enter','u1','enter'),key('0<br>Ins','u1','zero'),key('.<br>Del')].join('')}
+function wireKeys(){$$('.key').forEach(b=>{if(b.id==='volumeWheel'&&!b.__mediaClick)b.__mediaClick=b.onclick;b.onclick=()=>{state.selectedUid=b.dataset.uid||state.selectedUid;state.selectedKey=keyLabelFromEl(b);if(state.scope==='selection'){state.scope='key';state.selectedUids=[]}$$('.key.active-key').forEach(x=>x.classList.remove('active-key'));b.classList.add('active-key');if(state.scope==='key')syncScopeUi();const cfg=effectiveConfigForKey(b);if(cfg.effect==='Интерактивный'&&rgbPreviewDeviceEnabled(b.dataset.device)){b.classList.remove('reactive-hit');void b.offsetWidth;b.classList.add('reactive-hit');window.__medvedRgbTiming.finishHit(b)}if(b.__mediaClick&&state.scope==='all')b.__mediaClick();else toast('Клавиша: '+state.selectedKey)}})}
+const eff=[['Статичный','yellow'],['Волна','rainbow'],['Радар','blue'],['Интерактивный','green'],['Радуга','rainbow'],['Пульсация','pink'],['Звёзды','blue'],['Рябь','mix'],['Змейка','rainbow']];
+function selectedBaseEffect(){
+  if(!state.kd||!window.__rgbEditTargets?.().includes('KD'))return activeLightingConfig(false).effect;
+  const selected=activeScopeUids(),keys=selected.length?selected:medvedKdRgbMap.slots;
+  const effect=(keyConfig(keys[0])||state).effect;
+  return keys.every(uid=>(keyConfig(uid)||state).effect===effect)?effect:null;
+}
+function buildEffects(){const selected=selectedBaseEffect();$('#effectGrid').innerHTML=eff.map(([n,c])=>`<button class="effect ${selected===n?'active':''}" data-effect="${n}"><span class="wave ${c}">∿∿</span><span>${n}</span></button>`).join('');$$('[data-effect]').forEach(b=>b.onclick=()=>{window.__lightingLayers.selectBaseEffect(b.dataset.effect);const cfg=activeLightingConfig(false);if(cfg.effect==='Интерактивный'&&state.colorTarget>1)state.colorTarget=0;syncScopeUi();applyLighting();markLightingDirty();toast('Эффект: '+cfg.effect)})}
+function buildSwatches(){const colors=['#ff2638','#ffb400','#8fe71f','#32d8e7','#2582ff','#6d39ff','#ea2eb8'];const current=getActiveColor();$('#swatches').innerHTML=colors.map(c=>`<button class="swatch ${current===c?'active':''}" style="background:${c}" data-color="${c}"></button>`).join('');$$('[data-color]').forEach(b=>b.onclick=()=>{setActiveColor(b.dataset.color);buildSwatches();renderModeColorConfig();renderColorEditors();applyLighting();markLightingDirty();toast('Цвет выбран')})}
+function rgbParts(hex){const h=hex.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function toHex(v){return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')}
+function rgbToHex(r,g,b){return '#'+toHex(r)+toHex(g)+toHex(b)}
+function supportsEffectBackground(effect){return ['Радар','Пульсация','Звёзды','Змейка'].includes(effect)}
+// A single rotating beam or constellation has one period for its participating keys.
+function sharedEffectSpeed(keys){
+  return keys.reduce((sum,key)=>sum+effectMotionSpeed(key.dataset.uid,effectiveConfigForKey(key)),0)/keys.length;
+}
+function effectForegroundPower(uid,cfg){return medvedRgbBrightness.power(cfg.brightness);}
+function effectMotionSpeed(uid,cfg){return cfg.speed;}
+function effectBackgroundRate(uid,cfg){
+  const background=window.__lightingLayers.renderBackground(uid,cfg);
+  return background.movesWithEffect?window.__medvedRgbTiming.playbackRate(uid.split(':')[0])*cfg.speed/4:0;
+}
+function getActiveColor(){
+  const c=activeLightingConfig(false);
+  if(state.colorTarget==='background'){
+    if(supportsEffectBackground(c.effect))return window.__lightingLayers.editorBackground(c.effect).color;
+    state.colorTarget=0;
+  }
+  return c.effect==='Статичный'?c.color:c.effectColors[state.colorTarget];
+}
+function setActiveColor(hex){
+  const first=activeLightingConfig(false);
+  if(state.colorTarget==='background'){
+    if(supportsEffectBackground(first.effect)){window.__lightingLayers.setBackground(first.effect,{color:hex,allColors:false});return;}
+    state.colorTarget=0;
+  }
+  mutateActiveConfigs(c=>{
+    if(c.effect==='Статичный')c.color=hex;else c.effectColors[state.colorTarget]=hex;
+    if(supportsAllColors(c.effect))setAllColorsEnabled(c,c.effect,false);
+  });
+}
+function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=max===0?0:d/max,v=max;if(d!==0){switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h*=60;if(h<0)h+=360}return {h,s,v}}
+function hsvToRgb(h,s,v){const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c;let r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return {r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)}}
+function renderColorEditors(){const hex=getActiveColor(),[r,g,b]=rgbParts(hex);const wheel=$('#mainColorWheel'),picker=$('#wheelPicker');if($('#rgbR'))$('#rgbR').value=r;if($('#rgbG'))$('#rgbG').value=g;if($('#rgbB'))$('#rgbB').value=b;if(wheel&&picker){const {h,s}=rgbToHsv(r,g,b);const rect={w:wheel.clientWidth,h:wheel.clientHeight};const rad=Math.min(rect.w,rect.h)/2;const ang=(h-90)*Math.PI/180;const rr=s*rad;picker.style.left=(rad+Math.cos(ang)*rr)+'px';picker.style.top=(rad+Math.sin(ang)*rr)+'px';}}
+function attachColorWheel(){
+  const wheel=$('#mainColorWheel');
+  if(!wheel)return;
+  function applyColor(hex){
+    setActiveColor(hex);
+    buildSwatches();renderModeColorConfig();renderColorEditors();
+    applyLighting();markLightingDirty();
+  }
+  let pointer=null,pending=null,frame=null,lastColor=null;
+  function paint(){
+    frame=null;
+    const event=pending;
+    pending=null;
+    if(!event)return;
+    const rect=wheel.getBoundingClientRect(),radius=Math.min(rect.width,rect.height)/2;
+    if(!radius)return;
+    const x=event.clientX-rect.left-rect.width/2,y=event.clientY-rect.top-rect.height/2;
+    const saturation=Math.min(1,Math.hypot(x,y)/radius);
+    const hue=(Math.atan2(y,x)*180/Math.PI+450)%360;
+    const {r,g,b}=hsvToRgb(hue,saturation,1),color=rgbToHex(r,g,b);
+    if(color!==lastColor){applyColor(color);lastColor=color;}
+  }
+  wheel.onpointerdown=event=>{
+    if(pointer!==null)return;
+    pointer=event.pointerId;lastColor=null;
+    wheel.setPointerCapture?.(pointer);
+    pending=event;paint();
+  };
+  wheel.onpointermove=event=>{
+    if(event.pointerId!==pointer)return;
+    pending=event;
+    if(frame===null)frame=requestAnimationFrame(paint);
+  };
+  function finish(event){
+    if(event.pointerId!==pointer)return;
+    if(frame!==null)cancelAnimationFrame(frame);
+    if(event.type==='pointerup')pending=event;
+    paint();pointer=null;lastColor=null;
+  }
+  wheel.onpointerup=finish;wheel.onpointercancel=finish;wheel.onlostpointercapture=finish;
+  for(const id of ['rgbR','rgbG','rgbB']){
+    const input=$('#'+id);
+    if(input)input.oninput=()=>applyColor(rgbToHex(+$('#rgbR').value||0,+$('#rgbG').value||0,+$('#rgbB').value||0));
+  }
+}
+function setColorVars(el,prefix,color,k){const [r,g,b]=rgbParts(color);el.style.setProperty(`--${prefix}Color`,color);el.style.setProperty(`--${prefix}A12`,`rgba(${r},${g},${b},${(.05+.10*k).toFixed(2)})`);el.style.setProperty(`--${prefix}A28`,`rgba(${r},${g},${b},${(.10+.24*k).toFixed(2)})`);el.style.setProperty(`--${prefix}A55`,`rgba(${r},${g},${b},${(.20+.45*k).toFixed(2)})`);el.style.setProperty(`--${prefix}A82`,`rgba(${r},${g},${b},${(.35+.58*k).toFixed(2)})`)}
+function supportsAllColors(effect){return ['Радар','Пульсация','Звёзды','Рябь','Змейка'].includes(effect)}
+function allColorsEnabled(cfg,effect=cfg.effect){return !!(cfg.allColors&&cfg.allColors[effect])}
+function setAllColorsEnabled(cfg,effect,on){if(!cfg.allColors)cfg.allColors={'Радар':false,'Пульсация':false,'Звёзды':false,'Рябь':false,'Змейка':false};cfg.allColors[effect]=!!on;if(effect==='Звёзды')cfg.starAllColors=!!on}
+function spectrumColor(index,total){const hue=((index/Math.max(1,total))*360)%360;const {r,g,b}=hsvToRgb(hue,.94,1);return rgbToHex(r,g,b)}
+function normalizeEffectColorTarget(effect){
+  if(state.colorTarget==='background'&&!supportsEffectBackground(effect))state.colorTarget=0;
+  if(effect==='Статичный'||effect==='Радуга')return;
+  const count=effect==='Интерактивный'||effect==='Радар'||effect==='Рябь'?2:3;
+  if(state.colorTarget>=count||(effect==='Интерактивный'&&state.colorTarget!==0&&state.colorTarget!==1))state.colorTarget=0;
+}
+function renderModeColorConfig(){
+  const box=$('#modeColorConfig');if(!box)return;
+  const cfg=activeLightingConfig(false);
+  if(cfg.effect==='Статичный'){box.innerHTML='<div class="mode-color-note">Для режима «Статичный» используется один основной цвет.</div>';renderColorEditors();return}
+  if(cfg.effect==='Радуга'){box.innerHTML='';renderColorEditors();return}
+  normalizeEffectColorTarget(cfg.effect);
+  const labels=cfg.effect==='Интерактивный'?['Постоянный','При нажатии']:(['Радар','Рябь'].includes(cfg.effect)?['Цвет 1','Цвет 2']:['Цвет 1','Цвет 2','Цвет 3']);
+  const hasAll=supportsAllColors(cfg.effect), allOn=hasAll&&allColorsEnabled(cfg);
+  const allColors=hasAll?`<button class="mode-chip ${allOn?'active':''}" id="effectAllColors"><span class="mode-dot all-colors"></span><span>Все цвета</span><b>${allOn?'ВКЛ':'ВЫКЛ'}</b></button>`:'';
+  box.innerHTML='<div class="mode-color-title">Цвета эффекта</div><div class="mode-color-grid">'+allColors+labels.map((label,i)=>`<button class="mode-chip ${state.colorTarget===i&&!allOn?'active':''}" data-target="${i}"><span class="mode-dot" style="background:${cfg.effectColors[i]}"></span><span>${label}</span><b>${cfg.effectColors[i]}</b></button>`).join('')+'</div>';
+  const all=$('#effectAllColors');
+  if(all)all.onclick=()=>{const c=activeLightingConfig(false);const effect=c.effect;const next=!allColorsEnabled(c,effect);if(state.colorTarget==='background')state.colorTarget=0;mutateActiveConfigs(cfg=>setAllColorsEnabled(cfg,effect,next));buildSwatches();renderModeColorConfig();applyLighting();markLightingDirty();toast(effect+': '+(next?'все цвета':'выбранные цвета'))};
+  $$('[data-target]').forEach(b=>b.onclick=()=>{const c=activeLightingConfig(false);if(supportsAllColors(c.effect))mutateActiveConfigs(cfg=>setAllColorsEnabled(cfg,c.effect,false));state.colorTarget=+b.dataset.target;buildSwatches();renderModeColorConfig();renderColorEditors();applyLighting();markLightingDirty()});
+  renderColorEditors();
+}
+let radarTimer=null,radarAngle=270;
+function clearRadar(){clearTimeout(radarTimer);radarTimer=null;$$('.key.radar-head,.key.radar-trail-1,.key.radar-trail-2').forEach(k=>k.classList.remove('radar-head','radar-trail-1','radar-trail-2'))}
+function radarCandidates(){return $$('.key').filter(q=>{const host=q.closest('.keyboard,.num-pad');if(!host)return false;if(host.id==='keyboard'&&!state.kd)return false;if(host.id==='numpad'&&!state.num)return false;return effectiveConfigForKey(q).effect==='Радар'})}
+function radarTick(){
+  clearTimeout(radarTimer);radarTimer=null;
+  if(!state.light){clearRadar();return}
+  const keys=radarCandidates();if(!keys.length){clearRadar();return}
+  const pts=keys.map(k=>{const r=k.getBoundingClientRect();return {k,x:r.left+r.width/2,y:r.top+r.height/2}});
+  const minX=Math.min(...pts.map(p=>p.x)),maxX=Math.max(...pts.map(p=>p.x)),minY=Math.min(...pts.map(p=>p.y)),maxY=Math.max(...pts.map(p=>p.y));
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  $$('.key.radar-head,.key.radar-trail-1,.key.radar-trail-2').forEach(k=>k.classList.remove('radar-head','radar-trail-1','radar-trail-2'));
+  pts.forEach(p=>{
+    const cfg=effectiveConfigForKey(p.k),power=effectForegroundPower(p.k.dataset.uid,cfg);
+    const keyAngle=(Math.atan2(p.y-cy,p.x-cx)*180/Math.PI+360)%360;
+    const clockwise=cfg.direction!=='left';
+    const diff=clockwise?(radarAngle-keyAngle+360)%360:(keyAngle-radarAngle+360)%360;
+    let cls='';if(diff<=18)cls='radar-head';else if(diff<=48)cls='radar-trail-1';else if(diff<=82)cls='radar-trail-2';
+    if(!cls)return;
+    let color;
+    if(allColorsEnabled(cfg,'Радар')){const hue=(radarAngle-diff*.55+360)%360;const rgb=hsvToRgb(hue,.94,1);color=rgbToHex(rgb.r,rgb.g,rgb.b)}
+    else color=cls==='radar-head'?cfg.effectColors[0]:cfg.effectColors[1];
+    setColorVars(p.k,'key',color,power);setColorVars(p.k,'hit',color,power);p.k.classList.add(cls);
+  });
+  const cfg=effectiveConfigForKey(keys[0]),speed=sharedEffectSpeed(keys);
+  const fullTurnMs=14000-(speed-1)*1400,interval=70,step=360/(fullTurnMs/interval);
+  radarAngle=(radarAngle+(cfg.direction==='left'?-step:step)+360)%360;
+  radarTimer=setTimeout(radarTick,interval);
+}
+function scheduleRadar(){clearRadar();radarAngle=270;if(!rgbPreviewAnyEnabled()||!radarCandidates().length)return;radarTimer=setTimeout(radarTick,70)}
+
+let starTimers=[];let starBatchTimer=null;
+function clearStarTimers(){starTimers.forEach(clearTimeout);starTimers=[];clearTimeout(starBatchTimer);starBatchTimer=null;$$('.key.star-hit').forEach(k=>k.classList.remove('star-hit'))}
+function scheduleStars(){
+  clearStarTimers();
+  if(!state.light)return;
+  const candidates=$$('.key').filter(q=>{
+    const host=q.closest('.keyboard,.num-pad');
+    if(!host)return false;
+    if(host.id==='keyboard'&&!state.kd)return false;
+    if(host.id==='numpad'&&!state.num)return false;
+    return effectiveConfigForKey(q).effect==='Звёзды';
+  });
+  if(!candidates.length)return;
+  const shuffled=[...candidates].sort(()=>Math.random()-.5);
+  const count=Math.min(shuffled.length,16+Math.floor(Math.random()*15));
+  const chosen=shuffled.slice(0,count);
+  const speed=sharedEffectSpeed(candidates);
+  const spread=850+(6-speed)*170;
+  const holdBase=900+(6-speed)*180;
+  chosen.forEach(k=>{
+    const onDelay=Math.floor(Math.random()*spread);
+    const hold=holdBase+Math.floor(Math.random()*700);
+    starTimers.push(setTimeout(()=>{
+      const cfg=effectiveConfigForKey(k);
+      if(allColorsEnabled(cfg,'Звёзды')){const hue=Math.random()*360;const sat=.78+Math.random()*.22;const {r,g,b}=hsvToRgb(hue,sat,1);setColorVars(k,'key',rgbToHex(r,g,b),effectForegroundPower(k.dataset.uid,cfg))}
+      k.classList.add('star-hit');
+      starTimers.push(setTimeout(()=>k.classList.remove('star-hit'),hold));
+    },onDelay));
+  });
+  const nextBatch=spread+holdBase+1300+(6-speed)*240;
+  starBatchTimer=setTimeout(scheduleStars,nextBatch);
+}
+let rippleTimer=null;
+function clearRippleTimers(){clearTimeout(rippleTimer);rippleTimer=null}
+function rippleCandidates(){return $$('.key').filter(q=>{const host=q.closest('.keyboard,.num-pad');if(!host)return false;if(host.id==='keyboard'&&!state.kd)return false;if(host.id==='numpad'&&!state.num)return false;return effectiveConfigForKey(q).effect==='Рябь'})}
+function rippleTick(){
+  clearTimeout(rippleTimer);rippleTimer=null;
+  if(!state.light)return;
+  const candidates=rippleCandidates();if(!candidates.length)return;
+  const shuffled=[...candidates].sort(()=>Math.random()-.5);
+  const amount=Math.max(1,Math.round(candidates.length*(.22+Math.random()*.18)));
+  shuffled.slice(0,amount).forEach(k=>{
+    const cfg=effectiveConfigForKey(k);if(cfg.effect!=='Рябь')return;
+    const power=medvedRgbBrightness.power(cfg.brightness);let color;
+    if(allColorsEnabled(cfg,'Рябь')){const hue=Math.random()*360;const {r,g,b}=hsvToRgb(hue,.92,1);color=rgbToHex(r,g,b)}
+    else{const prev=k.dataset.rippleSlot==='1'?1:0;const next=prev?0:1;k.dataset.rippleSlot=String(next);color=cfg.effectColors[next]}
+    setColorVars(k,'key',color,power);setColorVars(k,'hit',color,power);
+  });
+  const speed=Math.max(1,Math.min(6,state.speed));
+  const interval=260+(6-speed)*120;
+  rippleTimer=setTimeout(rippleTick,interval);
+}
+function scheduleRipple(){clearRippleTimers();if(!rgbPreviewAnyEnabled())return;const candidates=rippleCandidates();if(!candidates.length)return;candidates.forEach((k,i)=>{const cfg=effectiveConfigForKey(k);const power=medvedRgbBrightness.power(cfg.brightness);let color;if(allColorsEnabled(cfg,'Рябь')){const hue=Math.random()*360;const {r,g,b}=hsvToRgb(hue,.92,1);color=rgbToHex(r,g,b)}else{const slot=i%2;k.dataset.rippleSlot=String(slot);color=cfg.effectColors[slot]}setColorVars(k,'key',color,power);setColorVars(k,'hit',color,power)});rippleTimer=setTimeout(rippleTick,80)}
+
+let snakeTimer=null,snakeIndex=0;
+function clearSnake(){clearTimeout(snakeTimer);snakeTimer=null;$$('.key.snake-hit,.key.snake-fade-1,.key.snake-fade-2,.key.snake-fade-3,.key.snake-fade-4').forEach(k=>k.classList.remove('snake-hit','snake-fade-1','snake-fade-2','snake-fade-3','snake-fade-4'))}
+function snakeCandidates(){return $$('.key').filter(q=>{const host=q.closest('.keyboard,.num-pad');if(!host)return false;if(host.id==='keyboard'&&!state.kd)return false;if(host.id==='numpad'&&!state.num)return false;return effectiveConfigForKey(q).effect==='Змейка'})}
+// Pure layout function. Coordinates are UI data, never MCU/scan/physical LED addresses.
+function medvedSnakePath(items, vertical = false) {
+  const primary = vertical ? 'x' : 'y', secondary = vertical ? 'y' : 'x';
+  const sorted = [...items].sort((a, b) => a[primary] - b[primary] || a[secondary] - b[secondary]);
+  const groups = [];
+  for (const item of sorted) {
+    let group = groups.find(g => Math.abs(g.position - item[primary]) < 12);
+    if (!group) { group = {position: item[primary], items: []}; groups.push(group); }
+    group.items.push(item);
+  }
+  groups.sort((a, b) => a.position - b.position);
+  const result = [];
+  groups.forEach((g, i) => {
+    g.items.sort((a, b) => a[secondary] - b[secondary]);
+    if (i % 2) g.items.reverse();
+    result.push(...g.items.map(item => item.key));
+  });
+  return result;
+}
+function buildSnakePath(keys,vertical=false){
+  return medvedSnakePath(keys.map(key=>{const r=key.getBoundingClientRect();return {key,x:r.left+r.width/2,y:r.top+r.height/2}}),vertical);
+}
+function snakeTick(){
+  clearTimeout(snakeTimer);snakeTimer=null;if(!state.light){clearSnake();return}
+  let path=buildSnakePath(snakeCandidates());if(!path.length){clearSnake();return}
+  const baseCfg=effectiveConfigForKey(path[0]);if(baseCfg.direction==='up'||baseCfg.direction==='down')path=buildSnakePath(snakeCandidates(),true);if(baseCfg.direction==='left'||baseCfg.direction==='up')path=path.reverse();
+  $$('.key.snake-hit,.key.snake-fade-1,.key.snake-fade-2,.key.snake-fade-3,.key.snake-fade-4').forEach(k=>k.classList.remove('snake-hit','snake-fade-1','snake-fade-2','snake-fade-3','snake-fade-4'));
+  const activeCount=3,fadeCount=4,totalLen=activeCount+fadeCount;
+  for(let tail=0;tail<Math.min(totalLen,path.length);tail++){
+    const idx=(snakeIndex-tail+path.length)%path.length,k=path[idx],cfg=effectiveConfigForKey(k),power=effectForegroundPower(k.dataset.uid,cfg);
+    let color;if(allColorsEnabled(cfg,'Змейка'))color=spectrumColor((snakeIndex-tail)%Math.max(1,path.length),path.length);else color=cfg.effectColors[tail%Math.min(3,cfg.effectColors.length)];
+    setColorVars(k,'key',color,power);setColorVars(k,'hit',color,power);
+    if(tail<activeCount)k.classList.add('snake-hit');else k.classList.add('snake-fade-'+(tail-activeCount+1));
+  }
+  const head=path[snakeIndex%path.length],speed=effectMotionSpeed(head.dataset.uid,effectiveConfigForKey(head));
+  snakeIndex=(snakeIndex+1)%path.length;const interval=155+(6-speed)*55;snakeTimer=setTimeout(snakeTick,interval);
+}
+function scheduleSnake(){clearSnake();snakeIndex=0;if(!rgbPreviewAnyEnabled()||!snakeCandidates().length)return;snakeTimer=setTimeout(snakeTick,80)}
+
+function activeDynamicEffects(){
+  const active=new Set();
+  if(!state.light||document.hidden)return active;
+  $$('.key').forEach(q=>{
+    const host=q.closest('.keyboard,.num-pad');
+    if(!host)return;
+    if(host.id==='keyboard'&&!state.kd)return;
+    if(host.id==='numpad'&&!state.num)return;
+    active.add(effectiveConfigForKey(q).effect);
+  });
+  return active;
+}
+function syncAnimationEngines(){
+  const active=activeDynamicEffects();
+  active.has('Радар')?scheduleRadar():clearRadar();
+  active.has('Звёзды')?scheduleStars():clearStarTimers();
+  active.has('Рябь')?scheduleRipple():clearRippleTimers();
+  active.has('Змейка')?scheduleSnake():clearSnake();
+}
+// Pure normalized fields; grouping keeps devices and different effects independent.
+function medvedSpatialPhases(items) {
+  const bounds = new Map(), result = new Map();
+  for (const p of items) {
+    let b = bounds.get(p.group);
+    if (!b) { b = {minX:p.x, maxX:p.x, minY:p.y, maxY:p.y}; bounds.set(p.group,b); }
+    b.minX=Math.min(b.minX,p.x); b.maxX=Math.max(b.maxX,p.x);
+    b.minY=Math.min(b.minY,p.y); b.maxY=Math.max(b.maxY,p.y);
+  }
+  for (const p of items) {
+    const b=bounds.get(p.group), dx=b.maxX-b.minX, dy=b.maxY-b.minY;
+    result.set(p.key,{x:dx?(p.x-b.minX)/dx:0,y:dy?(p.y-b.minY)/dy:0,hasX:dx>0,hasY:dy>0});
+  }
+  return result;
+}
+function medvedSpatialOffset(point,direction) {
+  if (!point) return 0;
+  const vertical=direction==='up'||direction==='down';
+  if (!(vertical?point.hasY:point.hasX)) return 0;
+  const position=vertical?point.y:point.x;
+  // Decreasing phase offset makes the moving front follow the labelled direction.
+  return Math.round((direction==='right'||direction==='down'?1-position:position)*10000)/10000;
+}
+function spatialLightingItems(){return $$('#keyboard .key,#numpad .key').filter(k=>(k.dataset.device==='KD'?state.kd:state.num)&&['Волна','Радуга'].includes(effectiveConfigForKey(k).effect)).map(key=>{const r=key.getBoundingClientRect();return {key,x:r.left+r.width/2,y:r.top+r.height/2,group:key.dataset.device+':'+effectiveConfigForKey(key).effect};});}
+function rainbowSpatialPhase(q,cfg){return medvedSpatialOffset(medvedSpatialPhases(spatialLightingItems()).get(q),cfg.direction);}
+
+function applyLighting(){
+  const maps={'Статичный':'fx-static','Волна':'fx-wave','Радар':'fx-radar','Интерактивный':'fx-reactive','Радуга':'fx-rainbow','Пульсация':'fx-pulse','Звёзды':'fx-stars','Рябь':'fx-ripple','Змейка':'fx-snake'};
+  const fxClasses=Object.values(maps);const globalRgb=rgbParts(state.color);const globalK=medvedRgbBrightness.power(state.brightness);const globalDur=(8.00-(Math.max(1,Math.min(6,state.speed))-1)*.75).toFixed(2)+'s';
+  const groups=['keyboard','numpad'].map(id=>({id,el:$('#'+id)})).filter(x=>x.el);const counts=groups.map(g=>g.el.querySelectorAll('.key').length);const totalKeys=counts.reduce((a,b)=>a+b,0);
+  groups.forEach(g=>{const el=g.el;el.classList.remove('lighting-off',...fxClasses);el.classList.add(maps[state.effect]||'fx-static');el.style.setProperty('--rgb',state.color);const [gr,gg,gb]=globalRgb;el.style.setProperty('--rgbA12',`rgba(${gr},${gg},${gb},${(.05+.10*globalK).toFixed(2)})`);el.style.setProperty('--rgbA28',`rgba(${gr},${gg},${gb},${(.10+.24*globalK).toFixed(2)})`);el.style.setProperty('--rgbA55',`rgba(${gr},${gg},${gb},${(.20+.45*globalK).toFixed(2)})`);el.style.setProperty('--rgbA82',`rgba(${gr},${gg},${gb},${(.35+.58*globalK).toFixed(2)})`);const globalGlow=3+12*globalK;el.style.setProperty('--glow',globalGlow.toFixed(1)+'px');el.style.setProperty('--glow2',(globalGlow*1.45).toFixed(1)+'px');el.style.setProperty('--dur',globalDur);el.style.setProperty('--durFast',(parseFloat(globalDur)*.72).toFixed(2)+'s');el.style.setProperty('--durLong',(parseFloat(globalDur)*1.45).toFixed(2)+'s');el.style.setProperty('--durSnake',(parseFloat(globalDur)*2.6).toFixed(2)+'s');if(!state.light)el.classList.add('lighting-off');
+const keys=[...el.querySelectorAll('.key')];keys.forEach((q,i)=>{const cfg=effectiveConfigForKey(q);const override=cfg!==state;q.classList.remove('key-override',...fxClasses);if(override)q.classList.add('key-override',maps[cfg.effect]||'fx-static');const k=effectForegroundPower(q.dataset.uid,cfg);const dur=(8.00-(effectMotionSpeed(q.dataset.uid,cfg)-1)*.75).toFixed(2)+'s';const glow=3+12*k;q.style.setProperty('--glow',glow.toFixed(1)+'px');q.style.setProperty('--glow2',(glow*1.45).toFixed(1)+'px');q.style.setProperty('--dur',dur);q.style.setProperty('--durFast',(parseFloat(dur)*.72).toFixed(2)+'s');q.style.setProperty('--durLong',(parseFloat(dur)*1.45).toFixed(2)+'s');q.style.setProperty('--durSnake',(parseFloat(dur)*2.6).toFixed(2)+'s');let n=i;if(cfg.direction==='left')n=keys.length-1-i;if(cfg.effect==='Радуга'||cfg.effect==='Волна'){const phase=rainbowSpatialPhase(q,cfg);const rainbowSpan=Math.max(1.8,parseFloat(dur)*.58);q.style.setProperty('--delay',(-(phase*rainbowSpan)).toFixed(3)+'s')}else{q.style.setProperty('--delay',cfg.effect==='Рябь'||cfg.effect==='Змейка'||(cfg.effect==='Пульсация'&&state.sync&&state.kd&&state.num)?'0s':(-(n*.065)).toFixed(3)+'s')}
+      if(cfg.effect==='Статичный'){setColorVars(q,'key',cfg.color,k);setColorVars(q,'hit',cfg.color,k)}
+      else if(cfg.effect==='Интерактивный'){const base=(previewSnapshotFor(q.dataset.device).keyColors[q.dataset.uid]||previewSnapshotFor(q.dataset.device).keyColors[q.dataset.key]||cfg.effectColors[0]);setColorVars(q,'key',base,k);setColorVars(q,'hit',cfg.effectColors[1],k)}
+      else {const useSpectrum=supportsAllColors(cfg.effect)&&cfg.effect!=='Звёзды'&&cfg.effect!=='Рябь'&&allColorsEnabled(cfg);const pick=['Радар','Рябь'].includes(cfg.effect)?(useSpectrum?spectrumColor(n,totalKeys||keys.length):cfg.effectColors[n%2]):(useSpectrum?spectrumColor(n,totalKeys||keys.length):cfg.effectColors[n%3]);setColorVars(q,'key',pick,k);setColorVars(q,'hit',pick,k)}
+    });});
+  renderModeColorConfig();
+  syncAnimationEngines();syncScopeUi();
+}
+function fitLightingDevices(){
+  const panel=$('#devicePanel');
+  if(!panel.clientWidth||(!state.kd&&!state.num))return;
+  const deviceWidth=(state.kd?720:0)+(state.num?170:0)+(state.kd&&state.num?12:0);
+  const scale=Math.min(1.16,(panel.clientWidth-16)/deviceWidth,(panel.clientHeight-12)/270);
+  panel.style.setProperty('--pair-scale',String(Math.max(.1,scale)));
+}
+new ResizeObserver(fitLightingDevices).observe($('#devicePanel'));
+function applyDevices(){const p=$('#devicePanel');$('#kdWrap').classList.toggle('off',!state.kd);$('#numWrap').classList.toggle('off',!state.num);p.classList.toggle('only-kd',state.kd&&!state.num);p.classList.toggle('only-num',!state.kd&&state.num);p.classList.toggle('none',!state.kd&&!state.num);fitLightingDevices();$('#kdDot').classList.toggle('off',!state.kd);$('#numDot').classList.toggle('off',!state.num);$('#syncSwitch').classList.toggle('disabled',!(state.kd&&state.num));toggle($('#syncSwitch'),state.sync&&state.kd&&state.num);applyLighting();updateSaveState()}
+const PROFILE_COUNT=3;
+function setProfile(n){n=+n;if(!Number.isInteger(n)||n<1||n>PROFILE_COUNT)return;state.profile=n;$$('[data-topprofile]').forEach(b=>b.classList.toggle('active',+b.dataset.topprofile===n));markLightingDirty();toast('Профиль '+n)}
+$$('[data-topprofile]').forEach(b=>b.onclick=()=>setProfile(+b.dataset.topprofile));
+$$('[data-dir]').forEach(b=>b.onclick=()=>{const value=b.dataset.dir;mutateActiveConfigs(c=>c.direction=value);updateDirectionUi();applyLighting();markLightingDirty()});
+$('#lightSwitch').onclick=()=>{state.light=!state.light;toggle($('#lightSwitch'),state.light);if(!state.light){clearRadar();clearStarTimers();clearRippleTimers();clearSnake()}applyLighting();markLightingDirty()};$('#syncSwitch').onclick=()=>{if(!(state.kd&&state.num))return;state.sync=!state.sync;toggle($('#syncSwitch'),state.sync);applyLighting();markLightingDirty()};$('#saveToKeyboard').onclick=saveLightingToKeyboard;$('#cancelLightingChanges').onclick=cancelLightingChanges;
+
+$('#scopeAll').onclick=()=>{state.scope='all';state.selectedUids=[];syncScopeUi();toast('Область: все клавиши')};$('#scopeKey').onclick=()=>{state.scope='key';state.selectedUids=[];if(!state.selectedUid){const q=$('#keyboard .key')||$('#numpad .key');if(q){state.selectedUid=q.dataset.uid;state.selectedKey=keyLabelFromEl(q)}}syncScopeUi();toast('Выберите клавишу на схеме')};
+$$('[data-etab]').forEach(b=>b.onclick=()=>{const v=b.dataset.etab;$$('[data-etab]').forEach(x=>x.classList.toggle('active',x===b));$('#effectGrid').classList.toggle('hide',v!=='effects');$('#windowsAppearancePanel').classList.toggle('hide',v!=='effects');$('#advancedTab').classList.toggle('show',v==='advanced');if(v==='advanced'){ $('#advancedTab').innerHTML='<div class="card" style="height:250px"><h3>Дополнительно</h3><div class="setting"><span>Синхронизация KD + NUM</span><b>'+(state.sync?'ВКЛ':'ВЫКЛ')+'</b></div><div class="setting"><span>Динамическое освещение Windows 11</span><span id="windowsLightSync" class="switch disabled" role="switch" aria-checked="false" aria-disabled="true" title="Состояние устройства ещё не подтверждено"></span></div></div>';  }});
+function tgl(id,on){return `<span id="${id}" class="switch ${on?'on':''}"></span>`}
+
+function installMarqueeSelection(){
+  const panel=$('#devicePanel');if(!panel)return;
+  let dragging=false,startClientX=0,startClientY=0,startKey=null,box=null,moved=false,suppressNextClick=false;
+  const eligibleKeys=()=>[...panel.querySelectorAll('#keyboard .key,#numpad .key')].filter(k=>{const dev=k.dataset.device;return (dev==='KD'&&state.kd)||(dev==='NUM'&&state.num)});
+  const cleanupPreview=()=>eligibleKeys().forEach(k=>k.classList.remove('marquee-preview'));
+  const clampClient=(cx,cy)=>{const pr=panel.getBoundingClientRect();return {x:Math.max(pr.left,Math.min(cx,pr.right)),y:Math.max(pr.top,Math.min(cy,pr.bottom)),pr}};
+  const clientToLocal=(cx,cy,pr)=>{const sx=panel.clientWidth/pr.width,sy=panel.clientHeight/pr.height;return {x:(cx-pr.left)*sx,y:(cy-pr.top)*sy,sx,sy}};
+  const draw=e=>{
+    if(!dragging||!box)return;
+    const {x,y,pr}=clampClient(e.clientX,e.clientY);
+    const a=clientToLocal(startClientX,startClientY,pr),b=clientToLocal(x,y,pr);
+    const left=Math.min(a.x,b.x),top=Math.min(a.y,b.y),right=Math.max(a.x,b.x),bottom=Math.max(a.y,b.y);
+    moved=moved||Math.abs(x-startClientX)>4||Math.abs(y-startClientY)>4;
+    box.style.left=left+'px';box.style.top=top+'px';box.style.width=(right-left)+'px';box.style.height=(bottom-top)+'px';
+    const cLeft=Math.min(startClientX,x),cTop=Math.min(startClientY,y),cRight=Math.max(startClientX,x),cBottom=Math.max(startClientY,y);
+    cleanupPreview();
+    eligibleKeys().forEach(k=>{const r=k.getBoundingClientRect();const hit=r.right>=cLeft&&r.left<=cRight&&r.bottom>=cTop&&r.top<=cBottom;k.classList.toggle('marquee-preview',hit)});
+  };
+  const finish=e=>{
+    if(!dragging)return;
+    draw(e);dragging=false;
+    try{(startKey||panel).releasePointerCapture(e.pointerId)}catch(_){}
+    const picked=eligibleKeys().filter(k=>k.classList.contains('marquee-preview'));
+    cleanupPreview();if(box){box.remove();box=null}
+    if(!moved)return;
+    suppressNextClick=true;setTimeout(()=>suppressNextClick=false,80);
+    if(picked.length){state.scope='selection';state.selectedUids=picked.map(k=>k.dataset.uid);state.selectedUid=state.selectedUids[0];state.selectedKey=picked.length===1?keyLabelFromEl(picked[0]):picked.length+' клавиш';syncScopeUi();toast('Выбрано клавиш: '+picked.length)}
+  };
+  panel.addEventListener('pointerdown',e=>{
+    if(e.button!==0||state.view!=='home')return;
+    if(e.target.closest('.lcd'))return;
+    const key=e.target.closest('.key');
+    const otherButton=e.target.closest('button');
+    if(otherButton&&!key)return;
+    const {x,y}=clampClient(e.clientX,e.clientY);
+    suppressNextClick=false;dragging=true;moved=false;startClientX=x;startClientY=y;startKey=key||null;
+    box=document.createElement('div');box.className='marquee-box';panel.appendChild(box);
+    const pr=panel.getBoundingClientRect(),p=clientToLocal(startClientX,startClientY,pr);box.style.left=p.x+'px';box.style.top=p.y+'px';box.style.width='0';box.style.height='0';
+    const captureTarget=startKey||panel;captureTarget.setPointerCapture&&captureTarget.setPointerCapture(e.pointerId);
+  });
+  panel.addEventListener('pointermove',e=>{if(dragging){draw(e);if(moved)e.preventDefault()}});
+  panel.addEventListener('pointerup',finish);panel.addEventListener('pointercancel',finish);
+  panel.addEventListener('click',e=>{if(suppressNextClick){suppressNextClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);
+}
+
+const fnCommandGroups=[
+  ['profiles','Профили',[
+    ['profile_1','Профиль 1','Profile 1'],
+    ['profile_2','Профиль 2','Profile 2'],
+    ['profile_3','Профиль 3','Profile 3']
+  ]],
+  ['media','Звук и медиа',[
+    ['mute','Беззвучный режим','Mute'],
+    ['vol_down','Громкость ниже','Volume Down'],
+    ['vol_up','Громкость выше','Volume Up'],
+    ['play_pause','Воспроизведение / пауза','Play/Pause'],
+    ['media_prev','Предыдущий трек','Previous Track'],
+    ['media_next','Следующий трек','Next Track'],
+    ['media_stop','Стоп','Media Stop']
+  ]],
+  ['apps','Приложения',[
+    ['launch_computer','Мой компьютер','This PC'],
+    ['launch_calculator','Калькулятор','Calculator'],
+    ['launch_mail','Почта','Mail'],
+    ['launch_player','Медиаплеер','Media Player']
+  ]],
+  ['browser','Браузер',[
+    ['browser_home','Домашняя страница','Home'],
+    ['browser_refresh','Обновить страницу','Refresh'],
+    ['browser_stop','Остановить загрузку','Stop'],
+    ['browser_back','Назад','Back'],
+    ['browser_forward','Вперёд','Forward'],
+    ['browser_favorites','Избранное','Favorites'],
+    ['browser_search','Поиск','Search']
+  ]],
+  ['lighting','Подсветка',[
+    ['light_on_off','Вкл. / выкл. подсветку','Lighting On/Off'],
+    ['brightness_up','Яркость подсветки выше','Brightness +'],
+    ['brightness_down','Яркость подсветки ниже','Brightness -'],
+    ['effect_speed_up','Увеличить скорость светового эффекта','Effect Speed +'],
+    ['effect_speed_down','Уменьшить скорость светового эффекта','Effect Speed -']
+  ]],
+  ['system','Системные клавиши',[
+    ['print_screen','Print Screen','Print Screen'],
+    ['scroll_lock','Scroll Lock','Scroll Lock'],
+    ['pause','Pause','Pause'],
+    ['winlock','Блокировка / разблокировка клавиши Win','WinLock']
+  ]]
+];
+const fnCommands=fnCommandGroups.flatMap(([, , commands])=>commands);
+const fixedFnCommands={
+  esc:['fn_lock','Включить / выключить Fn Lock','Fn + ESC'],
+  f1:['software_version','Информация о версии ПО','Fn + F1'],
+  del:['factory_delete','Сброс настроек клавиатуры к заводским','Fn + Delete'],
+  win:['win_lock_fixed','Блокировка Win','Fn + Win'],
+  calculator:['calculator','Калькулятор','Fn + .'],
+  game:['game','Игровой режим','Fn + G']
+};
+const fnCalculatorKey='NUM:20';
+const fixedFnAssignments={};
+let savedFnAssignments={};
+function cloneFnAssignments(){return JSON.parse(JSON.stringify(state.fnAssignments||{}))}
+function fnAssignmentsDirty(){return JSON.stringify(state.fnAssignments||{})!==JSON.stringify(savedFnAssignments||{})}
+function uploadFnAssignments(){toast('Запись Fn в память клавиатуры пока недоступна. Изменения не загружены.')}
+function cancelFnAssignments(){state.fnAssignments=JSON.parse(JSON.stringify(savedFnAssignments||{}));renderView('keys');toast('Изменения Fn отменены')}
+function initFixedFnAssignments(){
+  const kdKeys=[...$('#keyboard').querySelectorAll('.key')];
+  const esc=kdKeys.find(k=>keyLabelFromEl(k)==='Esc');
+  const f1=kdKeys.find(k=>keyLabelFromEl(k)==='F1');
+  const del=kdKeys.find(k=>keyLabelFromEl(k)==='Del');
+  const game=kdKeys.find(k=>{
+    const key=medvedFnKey(k.dataset.uid);
+    return key&&medvedKdKeyMap.lookup[key.slot]===0x0a;
+  });
+  const win=kdKeys.find(k=>{
+    const key=medvedFnKey(k.dataset.uid);
+    return key&&medvedKdKeyMap.lookup[key.slot]===0xe3;
+  });
+  if(esc)fixedFnAssignments[esc.dataset.uid]=fixedFnCommands.esc;
+  if(f1)fixedFnAssignments[f1.dataset.uid]=fixedFnCommands.f1;
+  if(del)fixedFnAssignments[del.dataset.uid]=fixedFnCommands.del;
+  if(win)fixedFnAssignments[win.dataset.uid]=fixedFnCommands.win;
+  if(game)fixedFnAssignments[game.dataset.uid]=fixedFnCommands.game;
+}
+function showFnCalculator(){return state.num}
+function fixedFnCommand(uid){
+  if(uid===fnCalculatorKey&&showFnCalculator())return fixedFnCommands.calculator;
+  return fixedFnAssignments[uid]||null;
+}
+function extraFnBindingMarkup(){
+  const commands=[fixedFnCommands.game];
+  if(showFnCalculator())commands.push(fixedFnCommands.calculator);
+  return commands.map(([,name,chord])=>`<div class="fn-system-binding fn-system-wide"><b>${chord}</b><span>${name}</span></div>`).join('');
+}
+let gameStatus={busy:false,message:'',file:'',progress:null},gameCatalogRequest=0;
+function gamePicker(){
+  const dialog=document.createElement('dialog');
+  dialog.id='kdGameCatalog';dialog.className='fn-modal game-picker';
+  const request=String(++gameCatalogRequest);
+  dialog.dataset.request=request;
+  dialog.setAttribute('aria-labelledby','kdGameCatalogTitle');
+  dialog.innerHTML=`<div class="fn-modal-head"><h3 id="kdGameCatalogTitle">Выбрать игру</h3>
+    <button class="fn-modal-close" type="button" aria-label="Закрыть">×</button></div>
+    <p id="kdGameCatalogStatus" class="small" role="status">Загрузка каталога…</p>
+    <div class="game-picker-list"></div>
+    <div class="fn-modal-actions"><button type="button" class="btn" data-game-local disabled>Выбрать файл на ПК</button></div>`;
+  dialog.querySelector('.fn-modal-close').onclick=()=>dialog.close();
+  dialog.querySelector('[data-game-local]').onclick=()=>{
+    dialog.close();
+    window.chrome?.webview?.postMessage({command:'chooseLocalGame'});
+  };
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  document.body.append(dialog);dialog.showModal();
+  window.chrome?.webview?.postMessage({command:'chooseKdGame',request});
+}
+window.__nativeGameCatalog=result=>{
+  const dialog=$('#kdGameCatalog');if(!dialog?.open||dialog.dataset.request!==result.request)return;
+  dialog.querySelector('[data-game-local]').disabled=false;
+  const notice=dialog.querySelector('#kdGameCatalogStatus');
+  notice.textContent=result.message||'';notice.hidden=!notice.textContent;
+  const list=dialog.querySelector('.game-picker-list');
+  list.replaceChildren();
+  for(const entry of result.entries||[]){
+    const row=document.createElement('button'),name=document.createElement('span'),state=document.createElement('span');
+    row.type='button';row.className='fn-command';
+    name.textContent=entry.name;state.className='cmd-code';
+    state.textContent=entry.saved?(entry.remote?'Загрузить заново':'Сохранена в GAMES'):'Скачать';
+    row.append(name,state);list.append(row);
+    row.onclick=()=>{
+      dialog.close();
+      window.chrome?.webview?.postMessage({command:'selectCatalogGame',request:result.request,id:entry.id});
+    };
+  }
+};
+function paintGameStatus(){
+  const choose=$('#chooseKdGame'),install=$('#installKdGame'),file=$('#kdGameFile'),notice=$('#kdGameStatus'),progress=$('#kdGameProgress');
+  if(!choose||!install||!file||!notice||!progress)return;
+  choose.disabled=gameStatus.busy;
+  install.disabled=!state.kd||!gameStatus.file||gameStatus.busy;
+  file.textContent=gameStatus.file||'Не выбран';
+  notice.textContent=gameStatus.message||(state.kd?'':'Подключите KD87A.');
+  progress.hidden=gameStatus.progress===null;
+  if(!progress.hidden)progress.value=gameStatus.progress;
+}
+window.__nativeKdGame=status=>{
+  const progress=Number.isInteger(status.progress)&&status.progress>=0&&status.progress<=100?status.progress:null;
+  gameStatus={busy:status.busy===true,message:String(status.message||''),file:String(status.file||''),progress};
+  paintGameStatus();
+};
+function renderGameView(body){
+  body.innerHTML=`<div class="view-grid">
+    <section class="card span12">
+      <h3>Установка на КД</h3>
+      <div class="setting"><span>Файл игры</span><b id="kdGameFile">Не выбран</b></div>
+      <div class="choice">
+        <button id="chooseKdGame" type="button" class="btn">Выбрать</button>
+        <button id="installKdGame" type="button" class="btn active" disabled>Установить</button>
+      </div>
+      <p id="kdGameStatus" class="small" role="status"></p>
+      <progress id="kdGameProgress" class="game-progress" max="100" aria-labelledby="kdGameStatus" hidden></progress>
+    </section>
+    <section class="card span12">
+      <h3>Управление</h3>
+      <div class="setting"><span>Крестовина</span><b>← ↑ ↓ →</b></div>
+      <div class="setting"><span>Кнопки X · Y · Z</span><b>Q · W · E</b></div>
+      <div class="setting"><span>Кнопки A · B · C</span><b>A · S · D</b></div>
+      <div class="setting"><span>Start</span><b>Enter</b></div>
+      <div class="setting"><span>Select</span><b>Левый Shift</b></div>
+      <div class="setting"><span>Запуск / выход</span><b>Fn + G</b></div>
+      <p class="small">Для запуска удерживайте сочетание 3 секунды. Для выхода нажмите его коротко.</p>
+      <p class="small">В платформере A — прыжок, S — бег. Enter открывает паузу, где можно продолжить, перезапустить, сохранить или загрузить игру. Стрелки или левый Shift меняют выбор, Enter подтверждает.</p>
+    </section>
+  </div>`;
+  $('#chooseKdGame').onclick=gamePicker;
+  $('#installKdGame').onclick=()=>window.chrome?.webview?.postMessage({command:'installKdGame'});
+  paintGameStatus();
+}
+function fnCommandById(id){return fnCommands.find(x=>x[0]===id)||null}
+function fnAssignmentText(uid){const fixed=fixedFnCommand(uid);if(fixed)return fixed[1]+' ('+fixed[2]+')';const cmd=fnCommandById(state.fnAssignments[uid]);return cmd?cmd[1]+' ('+cmd[2]+')':'Не назначено'}
+function fnKeyLabelByUid(uid){const all=[...document.querySelectorAll('#keyboard .key,#numpad .key')];const el=all.find(k=>(k.dataset.uid||'')===uid);return el?keyLabelFromEl(el):uid}
+function fnAssignedUidByCommand(cmdId,exceptUid=''){return medvedFnAssignedUid(state.fnAssignments,cmdId,exceptUid)}
+function fnAssignedListMarkup(){const entries=Object.entries(state.fnAssignments||{});if(!entries.length)return '<div class="fn-assigned-list"><div class="fn-assigned-list-title">Назначенные клавиши</div><div class="fn-assigned-list-empty">Назначенных клавиш пока нет</div></div>';return '<div class="fn-assigned-list"><div class="fn-assigned-list-title">Назначенные клавиши</div>'+entries.map(([uid,id])=>{const cmd=fnCommandById(id);return `<div class="fn-assigned-list-row"><span class="fn-assigned-list-key">${fnKeyLabelByUid(uid)}</span><span class="fn-assigned-list-command">${cmd?cmd[1]:id}</span></div>`}).join('')+'</div>'}
+function closeFnCommandModal(){const m=$('#fnCommandModal');if(m)m.remove()}
+function fnCommandGroupMarkup([group,title,commands],current,uid){
+  if((group==='apps'||group==='browser')&&!uid.startsWith('KD:'))return '';
+  const buttons=commands.map(([id,ru,en])=>{
+    const takenUid=fnAssignedUidByCommand(id,uid);
+    return `<button type="button" class="fn-command ${current===id?'active':''} ${takenUid?'taken':''}" data-fncmd="${id}" aria-pressed="${current===id}" title="${en}" ${takenUid?'disabled':''}>
+      ${fnCommandIcon(id)}<span class="fn-command-label">${ru}${takenUid?'<small class="cmd-code taken">Уже: '+fnKeyLabelByUid(takenUid)+'</small>':''}</span>
+    </button>`;
+  }).join('');
+  const note=group==='media'&&uid.startsWith('KD:')
+    ?'<p class="small" style="margin:0">Для записи новых медиакоманд нужна прошивка KD с их поддержкой.</p>':'';
+  return `<section class="fn-command-group" aria-labelledby="fnGroup-${group}"><h4 id="fnGroup-${group}">${title}</h4>${note}${buttons}</section>`;
+}
+function openFnCommandModal(uid,label){
+  const mapped=medvedFnKey(uid);
+  if(mapped&&medvedKdKeyMap.lookup[mapped.slot]===0xaf)return toast('Fn используется для сочетаний и не назначается на другую команду.');
+  state.selectedUid=uid||state.selectedUid;state.selectedKey=label||state.selectedKey;
+  closeFnCommandModal();
+  const wrap=document.createElement('div');wrap.id='fnCommandModal';wrap.className='fn-modal-backdrop';
+  const fixed=fixedFnCommand(state.selectedUid);
+  if(fixed){
+    wrap.innerHTML=`<div class="fn-modal" role="dialog" aria-modal="true"><div class="fn-modal-head"><div><h3>Fn-команда: ${state.selectedKey}</h3><div class="small">Предустановленная системная команда</div></div><button class="fn-modal-close" data-fn-close>×</button></div><div class="fn-command-list"><div class="fn-command active fn-fixed-command">${fnCommandIcon(fixed[0])}<span class="fn-command-label">${fixed[1]}<small class="cmd-code">${fixed[2]}</small></span></div></div><div class="small">Эта привязка задана клавиатурой по умолчанию и не изменяется через список назначений.</div><div class="fn-modal-actions"><button class="btn" data-fn-close>Закрыть</button></div></div>`;
+    $('#stage').appendChild(wrap);
+    wrap.querySelectorAll('[data-fn-close]').forEach(b=>b.onclick=closeFnCommandModal);
+    wrap.onclick=e=>{if(e.target===wrap)closeFnCommandModal()};
+    return;
+  }
+  const current=state.fnAssignments[state.selectedUid]||'';
+  const columns=[[],[]];
+  fnCommandGroups.forEach((group,index)=>{
+    columns[index%2].push(fnCommandGroupMarkup(group,current,state.selectedUid));
+  });
+  wrap.innerHTML=`<div class="fn-modal fn-assignment-picker" role="dialog" aria-modal="true" aria-labelledby="fnPickerTitle">
+    <div class="fn-modal-head">
+      <div><h3 id="fnPickerTitle">Fn-команда: ${state.selectedKey}</h3><div class="small">На каждом устройстве команда назначается одной клавише.</div></div>
+      <button class="fn-modal-close" type="button" aria-label="Закрыть" data-fn-close>×</button>
+    </div>
+    <div class="fn-command-groups">${columns.map(groups=>'<div class="fn-command-column">'+groups.join('')+'</div>').join('')}</div>
+    <div class="fn-modal-actions"><button class="btn fn-reset" id="fnResetAssignment">Сбросить назначение</button><button class="btn" data-fn-close>Отмена</button></div>
+  </div>`;
+  $('#stage').appendChild(wrap);
+  wrap.querySelectorAll('[data-fn-close]').forEach(b=>b.onclick=closeFnCommandModal);
+  wrap.onclick=e=>{if(e.target===wrap)closeFnCommandModal()};
+  wrap.querySelectorAll('[data-fncmd]').forEach(b=>b.onclick=()=>{if(!b.disabled)assignFnCommand(state.selectedUid,b.dataset.fncmd);});
+  $('#fnResetAssignment').onclick=()=>{delete state.fnAssignments[state.selectedUid];closeFnCommandModal();renderView('keys');toast('Fn-назначение сброшено: '+state.selectedKey)};
+}
+function assignFnCommand(uid,id){
+  const taken=fnAssignedUidByCommand(id,uid);
+  if(taken)return toast('Команда уже назначена на '+fnKeyLabelByUid(taken)+'.');
+  state.fnAssignments[uid]=id;
+  closeFnCommandModal();renderView('keys');toast(state.selectedKey+' → '+fnCommandById(id)[1]);
+}
+
+function stripFnPreviewNode(root,newId){
+  if(!root)return null;
+  root.id=newId;
+  root.classList.remove('fx-static','fx-wave','fx-radar','fx-rainbow','fx-pulse','fx-stars','fx-ripple','fx-snake','fx-reactive');
+  root.classList.add('lighting-off');
+  root.removeAttribute('style');
+  root.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  root.querySelectorAll('.key').forEach(k=>{
+    k.classList.remove('active-key','scope-selected-key','key-override','reactive-hit','star-hit','ripple-hit','snake-hit','snake-fade-1','snake-fade-2','snake-fade-3','snake-fade-4','radar-head','radar-trail-1','radar-trail-2','fn-assigned','fn-fixed');
+    k.removeAttribute('style');
+    const label=(k.dataset.key||'').replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+    const uid=k.dataset.uid||'';
+    if(uid===state.selectedUid)k.classList.add('fn-selected');
+    if(fixedFnCommand(uid)){k.classList.add('fn-assigned','fn-fixed')}else if(state.fnAssignments[uid]){k.classList.add('fn-assigned')}
+    k.title=(state.fnAssignments[uid]||fixedFnCommand(uid))?label+' — '+fnAssignmentText(uid):label;
+    k.onclick=()=>openFnCommandModal(uid,label);
+  });
+  return root;
+}
+function renderFnDevicePreview(){
+  const stage=$('#fnDeviceStage');if(!stage)return;
+  stage.classList.toggle('only-kd',state.kd&&!state.num);
+  stage.classList.toggle('only-num',!state.kd&&state.num);
+  stage.classList.toggle('none',!state.kd&&!state.num);
+  const kdHost=$('#fnKdHost'),numHost=$('#fnNumHost');
+  if(kdHost){kdHost.innerHTML='';if(state.kd){const clone=$('#keyboard').cloneNode(true);kdHost.appendChild(stripFnPreviewNode(clone,'fnKeyboard'))}}
+  if(numHost){numHost.innerHTML='';if(state.num){const clone=$('#numpad').cloneNode(true);numHost.appendChild(stripFnPreviewNode(clone,'fnNumpad'))}}
+}
+
+function nextFreeMacroId(){
+  const used=new Set((state.macros||[]).map(m=>+m.id).filter(Number.isFinite));
+  for(let id=1;id<=20;id++)if(!used.has(id))return id;return null;
+}
+function macroBaseName(m){
+  const prefix=new RegExp('^M'+m.id+'\\s*[—-]\\s*','i');
+  return String(m.name||'').replace(prefix,'').trim()||'Новый макрос';
+}
+function renameMacro(id){
+  const m=(state.macros||[]).find(x=>x.id===id);if(!m)return;
+  const current=macroBaseName(m);
+  const next=window.prompt('Новое название макроса',current);
+  if(next===null)return;
+  const clean=next.trim();if(!clean)return toast('Название макроса не может быть пустым');
+  m.name='M'+m.id+' — '+clean;
+  window.__desktop?.persist();
+  renderView('macros');toast('Макрос M'+m.id+' переименован');
+}
+function ensureMacroData(){
+  (state.macros||[]).forEach(m=>{if(!Array.isArray(m.steps))m.steps=[]});
+  if(state.activeMacroId&&!state.macros.some(m=>m.id===state.activeMacroId))state.activeMacroId=state.macros.length?[...state.macros].sort((a,b)=>a.id-b.id)[0].id:null;
+}
+function activeMacro(){ensureMacroData();return (state.macros||[]).find(m=>m.id===state.activeMacroId)||null}
+function stopMacroRecording(auto=false){if(macroRecordingTimer){clearTimeout(macroRecordingTimer);macroRecordingTimer=null}if(!state.macroRecording)return;state.macroRecording=false;state.macroRecordingLastTs=0;if(state.view==='macros')renderView('macros');if(auto)toast('Запись завершена: лимит 10 секунд')}
+function selectMacro(id){if(!(state.macros||[]).some(m=>m.id===id))return;state.activeMacroId=id;if(state.macroRecording)stopMacroRecording(false);else renderView('macros')}
+function macroKeyName(e){
+  const map={ControlLeft:'LCtrl',ControlRight:'RCtrl',ShiftLeft:'LShift',ShiftRight:'RShift',AltLeft:'LAlt',AltRight:'RAlt',MetaLeft:'LWin',MetaRight:'RWin',Space:'Space',Enter:'Enter',NumpadEnter:'Num Enter',Escape:'Esc',Backspace:'Backspace',Delete:'Delete',Insert:'Insert',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Tab:'Tab',CapsLock:'Caps Lock',NumLock:'Num Lock',ScrollLock:'Scroll Lock',Pause:'Pause',PrintScreen:'Print Screen'};
+  if(map[e.code])return map[e.code];
+  if(/^Key[A-Z]$/.test(e.code))return e.code.slice(3);
+  if(/^Digit\d$/.test(e.code))return e.code.slice(5);
+  if(/^F\d{1,2}$/.test(e.code))return e.code;
+  if(/^Numpad\d$/.test(e.code))return 'Num '+e.code.slice(6);
+  const numMap={NumpadAdd:'Num +',NumpadSubtract:'Num -',NumpadMultiply:'Num *',NumpadDivide:'Num /',NumpadDecimal:'Num .'};
+  return numMap[e.code]||e.key||e.code;
+}
+// Installed once by the recorder module below.
+let appendMacroKeyStep,toggleMacroRecording;
+function addMacroDelay(ms=50){
+  if(state.macroRecording)return toast('Сначала остановите запись');
+  const m=activeMacro();if(!m)return toast('Сначала выберите или создайте макрос');
+  const elapsed=m.steps.reduce((sum,step)=>sum+Math.max(0,Number(step.delay)||0),0);
+  const duration=Math.max(elapsed,Number(m.durationMs)||0);
+  if(!Number.isInteger(ms)||ms<0||duration+ms>MACRO_RECORDING_MAX_MS)return toast('Общая длительность — не более 10 секунд');
+  if(m.steps.length===0){m.captureSchema=2;m.durationMs=duration;}
+  m.steps.push({type:'delay',delay:duration+ms-elapsed,atMs:duration+ms});
+  m.durationMs=duration+ms;
+  renderView('macros');
+}
+function clearActiveMacro(){
+  const m=activeMacro();if(!m)return toast('Макрос не выбран');
+  m.steps=[];state.macroRecordingLastTs=state.macroRecording?performance.now():0;renderView('macros');toast('Макрос очищен');
+}
+function macroStepMarkup(m){
+  const steps=(m&&Array.isArray(m.steps))?m.steps:[];
+  if(!steps.length)return '<div class="macro-record-empty">Последовательность пуста</div>';
+  return steps.map((s,i)=>{const action=s.type==='delay'?('Задержка '+s.delay+' ms'):(s.type==='down'?'Press ':'Release ')+escapeHtml(s.key||'');const delay=s.type==='delay'?'—':(s.delay||0)+' ms';return `<div class="macro-record-row"><span class="macro-record-index">${i+1}.</span><span class="macro-record-action">${action}</span><span class="macro-record-delay">${delay}</span></div>`}).join('');
+}
+function syncLiveLcdPreview(){const preview=$('#liveLcdPreview');if(!preview)return;const source=$('#lcd');preview.classList.toggle('off',!state.lcd);const time=$('#liveLcdTime');if(time)time.textContent=source?(source.dataset.time||''):'';}
+function renderView(v){const body=$('#viewBody');const title=$('#viewTitle'),sub=$('#viewSubtitle');if(v==='keys'){title.textContent='Клавиши Fn';sub.textContent='Назначение функций Fn для KD87 и NUMPAD.';body.innerHTML=`<div class="view-grid"><div class="card span12 fn-device-card"><h3>Клавиши Fn</h3><div id="fnDeviceStage" class="fn-device-stage"><div id="fnKdHost" class="fn-kd"></div><div id="fnNumHost" class="fn-num"></div></div><div class="fn-assignment-summary">Нажмите любую клавишу на схеме для назначения Fn-команды.<br>Выбрано: <b>${state.selectedKey}</b> · Текущее назначение: <b>${fnAssignmentText(state.selectedUid)}</b></div><div class="fn-bottom-grid"><div class="fn-system-binding"><b>Fn + Esc</b><span>Включает / выключает функцию Fn Lock (блокировка Fn)</span></div><button id="fnUploadToKeyboard" class="btn active fn-bottom-action" ${fnAssignmentsDirty()?'':'disabled'}>Загрузить на клавиатуру</button><div class="fn-system-binding"><b>Fn + Delete</b><span>Сброс настроек клавиатуры к заводским настройкам</span></div><button id="fnCancelChanges" class="btn fn-bottom-action" ${fnAssignmentsDirty()?'':'disabled'}>Отменить изменения</button><div class="fn-system-binding fn-system-wide"><b>Fn + F1</b><span>Информация о версии ПО</span></div><div class="fn-system-binding fn-system-wide"><b>Fn + Win</b><span>Блокировка Win</span></div>${extraFnBindingMarkup()}</div>${fnAssignedListMarkup()}</div></div>`;renderFnDevicePreview();const fnUpload=$('#fnUploadToKeyboard'),fnCancel=$('#fnCancelChanges');if(fnUpload)fnUpload.onclick=uploadFnAssignments;if(fnCancel)fnCancel.onclick=cancelFnAssignments}
+else if(v==='remap'){
+  title.textContent='Переназначение клавиш';sub.textContent='Выберите клавишу на схеме. Назначения сохраняются в выбранном устройстве.';
+  medvedKeyRemapping.render(body);
+}
+else if(v==='macros'){
+  title.textContent='Макросы';sub.textContent='Создание, запись и запуск макросов.';ensureMacroData();
+  const current=activeMacro();
+  const macroRows=(state.macros&&state.macros.length)?[...state.macros].sort((a,b)=>a.id-b.id).map(m=>`<div class="macro-row ${m.id===state.activeMacroId?'macro-selected':''}" data-selectmacro="${m.id}"><span class="macro-row-name">${escapeHtml(m.name)}</span><div class="macro-actions"><button class="macro-icon-btn macro-rename" data-renamemacro="${m.id}" title="Переименовать макрос">✎</button><button class="macro-icon-btn macro-delete" data-delmacro="${m.id}" title="Удалить макрос">🗑</button></div></div>`).join(''):'<div class="macro-empty">Макросов нет</div>';
+  body.innerHTML=`<div class="view-grid"><div class="card span5"><h3>Список макросов</h3>${macroRows}<button id="newMacro" class="btn active">＋ Новый макрос</button></div><div class="card span7"><h3>Запись${current?' — '+escapeHtml(current.name):''}</h3><div class="setting"><span>Состояние</span><b id="recState" class="${state.macroRecording?'macro-recording':''}">${state.macroRecording?'ИДЁТ ЗАПИСЬ · 10 сек · без лимита клавиш':'Остановлена'}</b></div><div class="choice" style="margin-top:14px"><button id="recMacro" class="btn active">${state.macroRecording?'■ Стоп':'● Запись'}</button><button id="delayMacro" class="btn">＋ 50 ms</button><button id="clearMacro" class="btn">Очистить</button></div><div class="macro-record-list">${macroStepMarkup(current)}</div></div></div>`;
+  $$('[data-selectmacro]').forEach(row=>row.onclick=e=>{if(e.target.closest('button'))return;selectMacro(+row.dataset.selectmacro)});
+  $$('[data-renamemacro]').forEach(b=>b.onclick=e=>{e.stopPropagation();renameMacro(+b.dataset.renamemacro)});
+  $$('[data-delmacro]').forEach(b=>b.onclick=e=>{e.stopPropagation();window.__deleteMacro?.(+b.dataset.delmacro)});
+  $('#newMacro').onclick=()=>{const id=nextFreeMacroId();if(id===null)return toast('В библиотеке не более 20 макросов.');if(state.macroRecording)stopMacroRecording(false);state.macros.push({id,name:'M'+id+' — Новый макрос',steps:[],captureSchema:2,durationMs:0});state.activeMacroId=id;renderView('macros');toast('Создан макрос M'+id)};
+  $('#recMacro').onclick=toggleMacroRecording;$('#delayMacro').onclick=()=>addMacroDelay(50);$('#clearMacro').onclick=clearActiveMacro;
+}
+else if(v==='display'){title.textContent='Экран';sub.textContent='Оформление LCD, настройки темы и управление дисплеем.';displayShop.openScreen(body)}
+else if(v==='game'){title.textContent='Игра';sub.textContent='Игровые файлы KD87A в формате .gmd.';renderGameView(body)}
+else if(v==='shop'){title.textContent='Магазин';sub.textContent='Выберите интерфейс для настройки в разделе «Экран».';displayShop.open(body)}
+else if(v==='firmware'){title.textContent='Прошивка';sub.textContent='Прошивки KD87A и NumPad GAM/GMS.';const isKD=state.fwTab==='kd';const fwName=isKD?state.fwFileKD:state.fwFileNUM;const connected=isKD?state.kd:state.num;const devName=isKD?'KD87A':'NumPad';const fwVer='Не считывается';body.innerHTML=`<div class="view-grid"><div class="card span12"><h3>Устройство</h3><div class="choice" style="margin-top:6px;display:flex;align-items:center;width:100%"><button class="btn ${isKD?'active':''}" data-fwtab="kd">KD87A</button><button class="btn ${!isKD?'active':''}" data-fwtab="num">NumPad</button></div></div><div class="card span12"><h3>${isKD?'Прошивка KD':'Прошивка NUM'}</h3><div class="setting"><span>Устройство</span><b>${devName}</b></div><div class="setting"><span>Состояние</span><b style="color:${connected?'var(--green)':'var(--muted)'}">${connected?'Подключено':'Отключено'}</b></div><div class="setting"><span>Текущая версия</span><b>${fwVer}</b></div><div class="setting"><span>Файл прошивки</span><b id="fwFileName">${escapeHtml(fwName)||'Не выбран'}</b></div><input id="fwFileInput" type="file" accept=".mdvd" hidden><div class="choice" style="margin-top:14px"><button id="chooseFw" class="btn active">Выбрать</button><button id="flashFw" class="btn">Прошить</button><button id="checkFw" class="btn">Проверить обновления</button></div></div></div>`;$$('[data-fwtab]').forEach(b=>b.onclick=()=>{state.fwTab=b.dataset.fwtab;renderView(v)});['chooseFw','flashFw','checkFw'].forEach(id=>$('#'+id).disabled=true)}
+else if(v==='settings'){title.textContent='Настройки';sub.textContent='Система и параметры приложения.';body.innerHTML=`<div class="view-grid"><div class="card span6"><h3>Система</h3><div class="setting"><span>Режим ОС</span><div class="choice"><button class="btn ${state.os==='Windows'?'active':''}" data-os="Windows">Windows</button><button class="btn ${state.os==='macOS'?'active':''}" data-os="macOS">macOS</button></div></div><div class="setting"><span>Win Lock</span>${tgl('winLock',state.winLock)}</div></div><div class="card span6"><h3>Приложение</h3><div class="setting"><span>Запуск с Windows</span>${tgl('startup',true)}</div><div class="setting"><span>Сворачивать в трей</span>${tgl('tray',state.tray)}</div></div><div class="card span12"><h3>Версия</h3><p id="applicationVersionLabel" class="small">MEDVED Control Center — DEV UI 720p</p><div class="setting"><span>KD87</span><b>${state.kd?'Подключена':'Отключена'}</b></div><div class="setting"><span>NUMPAD</span><b>${state.num?'Подключён':'Отключён'}</b></div></div></div>`}
+}
+function navigate(v){if(v==='lighting')v='home';if(v===state.view)return;if((state.view==='shop'||state.view==='display')&&v!=='shop'&&v!=='display')displayShop.close();state.view=v;$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===v));const home=v==='home';$$('.home-only').forEach(el=>el.classList.toggle('hidden',!home));$('#viewPage').classList.toggle('show',!home);const updateBtn=$('#softwareUpdateBtn');if(updateBtn)updateBtn.style.display=v==='settings'?'inline-flex':'none';const centerStatus=$('#viewCenterStatus');if(centerStatus)centerStatus.style.display=v==='display'?'block':'none';if(!home)renderView(v);fit()}
+$$('[data-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.view));$$('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
+const softwareUpdateBtn=$('#softwareUpdateBtn');if(softwareUpdateBtn)softwareUpdateBtn.onclick=()=>toast('Обновление ПО');
+$('#minBtn').onclick=()=>toast('Эмуляция: свернуть');$('#maxBtn').onclick=()=>toast('Эмуляция: развернуть');$('#closeBtn').onclick=()=>toast('Закрытие отключено в HTML-прототипе');
+function wheelScrollTarget(start,dx,dy){let el=start instanceof Element?start:null;while(el&&el!==document.body){if(el.matches('.sidebar,.lighting-workspace,.effects,.mid-center>.panel,.sync,.view-page,.emulator,.card')){const maxY=el.scrollHeight-el.clientHeight,maxX=el.scrollWidth-el.clientWidth;const canY=maxY>1&&((dy>0&&el.scrollTop<maxY-1)||(dy<0&&el.scrollTop>1));const canX=maxX>1&&((dx>0&&el.scrollLeft<maxX-1)||(dx<0&&el.scrollLeft>1));if(canY||canX)return {el,canY,canX}}el=el.parentElement}return null}
+
+document.addEventListener('keydown',e=>appendMacroKeyStep('down',e),true);
+document.addEventListener('keyup',e=>appendMacroKeyStep('up',e),true);
+let lcdClockTimer;
+const lcdTimeFormat=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'});
+function refreshLcdClock(){
+  clearTimeout(lcdClockTimer);
+  if(document.hidden)return;
+  const now=new Date(),lcd=$('#lcd');
+  if(lcd)lcd.dataset.time=lcdTimeFormat.format(now);
+  if(state.view==='display')syncLiveLcdPreview();
+  lcdClockTimer=setTimeout(refreshLcdClock,60000-now.getSeconds()*1000-now.getMilliseconds());
+}
+document.addEventListener('visibilitychange',()=>{
+  refreshLcdClock();
+  if(document.hidden){clearRadar();clearStarTimers();clearRippleTimers();clearSnake();}
+  else if(lightingPaintPending)paintRestoredLighting();
+  else applyLighting();
+});
+document.addEventListener('wheel',e=>{if(e.target.closest('#volumeWheel'))return;const dx=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;const dy=e.shiftKey?0:e.deltaY;const hit=wheelScrollTarget(e.target,dx,dy);if(!hit)return;e.preventDefault();const scale=window.__medvedScale||1;if(hit.canY)hit.el.scrollTop+=dy/scale;else if(hit.canX)hit.el.scrollLeft+=dx/scale},{passive:false});
+function fit(){
+  const width=Math.max(1,innerWidth-8), height=Math.max(1,innerHeight-8);
+  const stage=$('#stage'), holder=$('#holder');
+  stage.style.width=holder.style.width=width+'px';
+  stage.style.height=holder.style.height=height+'px';
+  if(state.view!=='home'){
+    const body=$('#viewBody');
+    // Both diagrams sit inside full-width cards with 15px padding and a 1px border.
+    const available=Math.max(1,body.clientWidth-32);
+    body.style.setProperty('--page-pair-scale',Math.min(1,available/904));
+    body.style.setProperty('--page-kd-scale',Math.min(1,available/720));
+  }
+}
+buildKeyboard();buildNumpad();assignKeyUids();initFixedFnAssignments();savedFnAssignments=cloneFnAssignments();wireKeys();installMarqueeSelection();buildEffects();updateDirectionUi();buildSwatches();attachColorWheel();applyDevices();savedLighting=lightingSnapshot();syncScopeUi();updateSaveState();fit();addEventListener('resize',fit,{passive:true});refreshLcdClock();
+window.__medvedShellReady = true;
+</script>
+</body></html>
