@@ -1,0 +1,17 @@
+/Data/
+/build/
+/release/
+/server-update/
+/validation/
+/evidence/
+/deps/
+/source/app.html
+/assets/*.png
+/assets/*.ico
+/assets/kd-clean*.md
+/assets/LcdSystemResources/
+/assets/native/
+/assets/store/fonts/
+/assets/store/bear-kd.md.theme
+__pycache__/
+*.py[cod]
