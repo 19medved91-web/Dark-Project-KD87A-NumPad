@@ -157,7 +157,7 @@ Only the key matrix.
 Discussion, bug reports and the latest versions — in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427#entry145411912)
 ## License
 
-Free to use with attribution.
+Free to use with attribution up to version 1.4.0 and above.
 
 ## About the Installer
 
