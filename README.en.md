@@ -1,5 +1,9 @@
 [🇷🇺 Русская версия](README.md)
-# MEDVED — Custom Firmware for Dark Project KD87A
+# Dark Project KD87A, NumPad HS5 v2 and Logitech G502 Mouse — Software
+
+«Medved» (Bear) Control Center for the Dark Project KD87A keyboard, Dark Project HS5 v2 numpad and Logitech G502 mouse.
+Dark Project KD87A — display, macro and backlight settings.
+
 
 I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427)
 
