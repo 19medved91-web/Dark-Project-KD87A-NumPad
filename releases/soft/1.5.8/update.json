@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "product": "MEDVED_CONTROL_CENTER",
+  "version": "1.5.8",
+  "executable": "MEDVED_CONTROL_CENTER_1.5.8.exe",
+  "files": [
+    {
+      "path": "MEDVED_CONTROL_CENTER_1.5.8.exe",
+      "bytes": 25207808,
+      "sha256": "74312f76d59e654e781d97a4f4add57b55fa2d07f865806aca228d86667ed530"
+    },
+    {
+      "path": "WEBVIEW2_LICENSE.txt",
+      "bytes": 1487,
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "path": "Resources/HS5/FxSound/LICENSE",
+      "bytes": 34523,
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "path": "Resources/HS5/FxSound/license.rtf",
+      "bytes": 4664,
+      "sha256": "0c6da8bfb327a607258afe81a24a84814187ceb4ad164e1a07cd5c07969bfd66"
+    },
+    {
+      "path": "Resources/HS5/FxSound/NOTICE.txt",
+      "bytes": 935,
+      "sha256": "5fccc64ff16bd14709a54ab1f0107edefc33f42bf29b733bdef7c739daf7341a"
+    },
+    {
+      "path": "Resources/HS5/MedvedHs5Eq.dll",
+      "bytes": 164352,
+      "sha256": "134d8775d318b52e7aca6a4d209c2ec4c440b1a60664d7a6b08c57f538e2d03e"
+    },
+    {
+      "path": "Resources/HS5/MedvedHs5Stream.dll",
+      "bytes": 405504,
+      "sha256": "d7a94f6aae0a3d8c5d33d4a677d686fb50eb1002825b788dfeeec1a06f1cd9b7"
+    },
+    {
+      "path": "Resources/HS5/RNNoise/COPYING",
+      "bytes": 1612,
+      "sha256": "45d37ca1cdb278c088e1aa85e0e65ca3a534ed86a28dcc96ca16810248a61d35"
+    },
+    {
+      "path": "Resources/HS5/RNNoise/PROVENANCE.txt",
+      "bytes": 34450,
+      "sha256": "1f614d4e4dfd63b243da8e92cf59dd79b29a1b783b36edbe9d5bf3b449615f40"
+    },
+    {
+      "path": "Resources/HS5/RNNoise/rnnoise.dll",
+      "bytes": 1589760,
+      "sha256": "0ed7ca07d4a855bc1d27efccb68ecbe186c98919992466fe75bbba7b0dfffa79"
+    },
+    {
+      "path": "Resources/HS5/Stream-PROVENANCE.txt",
+      "bytes": 2869,
+      "sha256": "08a43021f0d11a49a5db78ffbcb649a04b2748ded80c02f45d37123bf00f33fa"
+    },
+    {
+      "path": "Resources/HS5/TacAudio-LICENSE.txt",
+      "bytes": 1078,
+      "sha256": "59c8913e9f7ad2957fa9655f358bbe6390383996403f6226965acb8fd552d3fd"
+    },
+    {
+      "path": "Resources/HS5/TacAudio-PROVENANCE.txt",
+      "bytes": 2592,
+      "sha256": "4770c8de4bc14be01dfe0830a67b2f578e6709b7a736f5d9451cf3af3adebdd9"
+    },
+    {
+      "path": "Resources/HS5/TacAudio-THIRD_PARTY_NOTICES.md",
+      "bytes": 4017,
+      "sha256": "56fcffb7de2c355779cd0853c9e238ecd2c35b6f9432b7e681ee12cab6a8d946"
+    },
+    {
+      "path": "Resources/HS5/VB-CABLE-NOTICE.txt",
+      "bytes": 733,
+      "sha256": "69488fba8fba5c3c8f12245b50ccfa5bc86372da53a49a3c3186cfdf409112c7"
+    },
+    {
+      "path": "Resources/LcdSystemResources/0044C9B8-2411.bin",
+      "bytes": 2411,
+      "sha256": "aae2c148d5a13fcfa9ec293cfb9f708ddcf1bb16591417d114c87c02c16251a9"
+    },
+    {
+      "path": "Resources/LcdSystemResources/37808FCC-2411.bin",
+      "bytes": 2411,
+      "sha256": "3ff950a5534c61e6e7298e53d5de90da5a20f873423c9bce35e5f278a7530526"
+    },
+    {
+      "path": "Resources/LcdSystemResources/408A154D-2411.bin",
+      "bytes": 2411,
+      "sha256": "1af8ade1563f754de2baf6fdd300565d576bf785c67c067d3ab40b083e916cdf"
+    },
+    {
+      "path": "Resources/LcdSystemResources/444590B3-2411.bin",
+      "bytes": 2411,
+      "sha256": "7c86bb7291297152db030a299c6ec44ebe61383d4c5573568b2e58b747f663a2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/48656A73-2411.bin",
+      "bytes": 2411,
+      "sha256": "aefc8f463f742e504d265e6c6f8eddaa34b646e5387db2346f71ee7cf830be3f"
+    },
+    {
+      "path": "Resources/LcdSystemResources/688C2EFD-2411.bin",
+      "bytes": 2411,
+      "sha256": "357e3bde12b22e079a76c07962bdd8a63ae6e6f5eaabc9d1a16dd4d4905b8fb7"
+    },
+    {
+      "path": "Resources/LcdSystemResources/6F91423D-2411.bin",
+      "bytes": 2411,
+      "sha256": "3323574c3bbc8014317c82e44c5c864e3d37e8fc895f346b5b4121c9f9cee975"
+    },
+    {
+      "path": "Resources/LcdSystemResources/7B7970EE-2411.bin",
+      "bytes": 2411,
+      "sha256": "621797c1f69c03f9f45cef0c2c6d022955a6e3060b360818d7f8fb36e883c72b"
+    },
+    {
+      "path": "Resources/LcdSystemResources/87E8546D-2411.bin",
+      "bytes": 2411,
+      "sha256": "645dfd081c03c295a9a0f13bb0a8a8a28fcf4bed08a92308aa9a41d44cd594a1"
+    },
+    {
+      "path": "Resources/LcdSystemResources/A76AF23A-2411.bin",
+      "bytes": 2411,
+      "sha256": "9204adc2f5ff867dfdce265fdb2969edfa2da60350f60507a152fbc5238d8281"
+    },
+    {
+      "path": "Resources/LcdSystemResources/B8E250EC-2411.bin",
+      "bytes": 2411,
+      "sha256": "ce3ed782b4eef72e3064b9af25a19a58b90f136a9b100ecf474493ff3efad6ee"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C3E90D66-2411.bin",
+      "bytes": 2411,
+      "sha256": "3f91b5ee4ebc4628e69d2e71b57856787bd5853ec04f448477a879aa22c8c210"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C7268898-2411.bin",
+      "bytes": 2411,
+      "sha256": "c294904e94e318a1ed169fd3d5156a40b3e32dfe664fa30b232119bde0aba5a2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/C95018A8-2411.bin",
+      "bytes": 2411,
+      "sha256": "873d3f6fc644724351125d68c0579e200eff7ca54716be7c7534e219f492fbb2"
+    },
+    {
+      "path": "Resources/LcdSystemResources/CATALOG.json",
+      "bytes": 3695,
+      "sha256": "01f89d334c93eeddbdc02a31b8564cd49f480c89400bd76cdcbda1477a1d0d4d"
+    },
+    {
+      "path": "Resources/LcdSystemResources/CFC9F7A6-2411.bin",
+      "bytes": 2411,
+      "sha256": "049c09b3b7ffc37f298588207ce32564dbd0e429ef31952b0df1586278031696"
+    },
+    {
+      "path": "Resources/LcdSystemResources/D770A591-2411.bin",
+      "bytes": 2411,
+      "sha256": "9939e20b88c8a92a493ba375458d93b177a96165f73dd4bdad495ad43af8fd7c"
+    },
+    {
+      "path": "Resources/LcdSystemResources/DAA546BB-2411.bin",
+      "bytes": 2411,
+      "sha256": "dda1ed102a003ddccbc361ea485d0c2a9152d67c2f72c2c2d485fdb63f2ce7a8"
+    },
+    {
+      "path": "Resources/LcdSystemResources/DDB82A7B-2411.bin",
+      "bytes": 2411,
+      "sha256": "13955c849f036ac6df9d3492b7fd92e991d048344116f6b4373ea8a7cfa2f860"
+    },
+    {
+      "path": "Resources/LcdSystemResources/FC66D11A-2411.bin",
+      "bytes": 2411,
+      "sha256": "87916b612108841a12f402cf9ac8400baf52be9f7892c8566517a10d3b596b6e"
+    },
+    {
+      "path": "Resources/Native/LUA_LICENSE.html",
+      "bytes": 11046,
+      "sha256": "760d00c8b494ec2f170bcdd969e36b038027b0288232c60e15ffa6b0d784e9c7"
+    },
+    {
+      "path": "Resources/Native/MEDVED_G502_LUA.exe",
+      "bytes": 443392,
+      "sha256": "248736d15808dcf460db9a0a02756d2c2c58c6e1c0cb49eeb7571543d75d2b05"
+    },
+    {
+      "path": "Resources/Native/MEDVED_GMS_NATIVE_019.exe",
+      "bytes": 3321856,
+      "sha256": "8a60ff9f748b704daf8b8e292b4683a7ecf3d2a6152a4bb9f4727fdde4a40690"
+    }
+  ]
+}
