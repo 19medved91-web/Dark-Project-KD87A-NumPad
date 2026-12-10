@@ -1,7 +1,7 @@
 [🇬🇧 English](README.en.md)
 # Дарк Проджект (Dark Project) KD87A, NumPad HS5 v2 и мышь Logitech G502 — софт
 
-Софт и инструкции для клавиатуры Dark Project KD87A, номпада Dark Project HS5 v2 и мыши Logitech G502.
+Центр управления «Медведь» для клавиатуры Dark Project KD87A, номпада Dark Project HS5 v2 и мыши Logitech G502.
 Дарк Проджект KD87A — настройка дисплея, макросов и подсветки.
 
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
