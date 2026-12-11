@@ -1,7 +1,7 @@
 [🇬🇧 English](README.en.md)
-# [Софт](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC_1.1.1/MCC.ver.1.1.1.exe) Дарк Проджект (Dark Project) KD87A, NumPad HS5 v2 и мышь Logitech G502.
+# [Софт](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) Дарк Проджект (Dark Project) KD87A, NumPad HS5 v2 и мышь Logitech G502.
 
-[Центр управления «Медведь»](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC_1.1.1/MCC.ver.1.1.1.exe) — универсальный Центр управления для Windows и альтернативная прошивка для клавиатуры Dark Project KD87A и её съёмного NumPad. В Центре можно настроить подсветку, профили, макросы и дисплей клавиатуры.
+[Центр управления «Медведь»](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) — универсальный Центр управления для Windows и альтернативная прошивка для клавиатуры Dark Project KD87A и её съёмного NumPad. В Центре можно настроить подсветку, профили, макросы и дисплей клавиатуры.
 
 Также Центр управления поддерживает гарнитуру Dark Project HS5 v2 и мышь Logitech G502..
 
