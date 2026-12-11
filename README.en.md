@@ -1,7 +1,7 @@
 [🇷🇺 Русская версия](README.md)
-# [Software](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC_1.1.1/MCC.ver.1.1.1.exe) for the Dark Project KD87A, NumPad, and HS5 v2, and the Logitech G502 mouse
+# [Software](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) for the Dark Project KD87A, NumPad, and HS5 v2, and the Logitech G502 mouse
 
-[MEDVED Control Center](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC_1.1.1/MCC.ver.1.1.1.exe) is an all-in-one Windows utility and an alternative firmware package for the Dark Project KD87A keyboard and its detachable NumPad. The Control Center lets you configure the keyboard’s lighting, profiles, macros, and display.
+[MEDVED Control Center](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) is an all-in-one Windows utility and an alternative firmware package for the Dark Project KD87A keyboard and its detachable NumPad. The Control Center lets you configure the keyboard’s lighting, profiles, macros, and display.
 
 I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427)
 
