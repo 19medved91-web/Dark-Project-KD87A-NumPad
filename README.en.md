@@ -80,7 +80,7 @@ The stock firmware and DPOne have a number of drawbacks: laggy animations, flick
 
 ## MEDVED — First Flash: Switching from Stock Firmware
 
-Instructions for Dark Project KD87A owners who still have the stock firmware and DPOne. A full erase is only needed here — for subsequent MEDVED updates, nothing needs to be erased.
+[Instructions for Dark Project KD87A owners who still have the stock firmware and DPOne. A full erase is only needed here — for subsequent MEDVED updates, nothing needs to be erased.](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/blob/main/INSTALL.md)
 
 ### Before You Start
 
