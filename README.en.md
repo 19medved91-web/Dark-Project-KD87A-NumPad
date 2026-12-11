@@ -1,9 +1,7 @@
 [🇷🇺 Русская версия](README.md)
-# Dark Project KD87A, NumPad HS5 v2 and Logitech G502 Mouse — Software
+# Software for the Dark Project KD87A, NumPad, and HS5 v2, and the Logitech G502 mouse
 
-«Medved» (Bear) Control Center for the Dark Project KD87A keyboard, Dark Project HS5 v2 numpad and Logitech G502 mouse.
-Dark Project KD87A — display, macro and backlight settings.
-
+MEDVED Control Center is an all-in-one Windows utility and an alternative firmware package for the Dark Project KD87A keyboard and its detachable NumPad. The Control Center lets you configure the keyboard’s lighting, profiles, macros, and display.
 
 I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427)
 
