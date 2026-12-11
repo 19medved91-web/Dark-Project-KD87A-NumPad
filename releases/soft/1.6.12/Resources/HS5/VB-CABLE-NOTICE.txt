@@ -1,0 +1,9 @@
+VB-CABLE от VB-Audio Software
+
+Для передачи обработанного звука микрофона HS5 в программы Windows Центр
+использует VB-CABLE — виртуальное аудиоустройство компании VB-Audio Software.
+В Центр включён оригинальный пакет VBCABLE_Driver_Pack46.zip.
+
+VB-CABLE распространяется как donationware. Поддержать разработчика
+пожертвованием или приобрести лицензию можно на сайте https://www.vb-cable.com/
+Условия использования и распространения: https://vb-audio.com/Services/licensing.htm
