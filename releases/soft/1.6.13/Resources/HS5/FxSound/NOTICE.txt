@@ -1,0 +1,18 @@
+FxSound Audio Enhancer 14.1.0.0 (Windows x64)
+
+MEDVED Control Center includes the unmodified signed FxSound virtual audio
+driver, provided by FxSound. FxSound Audio Enhancer is the driver's original
+device name. FxSound and Microsoft retain their respective rights and notices.
+
+The Microsoft-derived sample portions are distributed under the Microsoft
+Limited Public License 1.1 (license.rtf). FxSound's modifications are
+distributed under the GNU Affero General Public License v3.0 (LICENSE).
+
+Corresponding driver source, build files and original notices:
+https://github.com/fxsound2/fxsound-driver/tree/v14.1.0.0
+Download source:
+https://github.com/fxsound2/fxsound-driver/archive/refs/tags/v14.1.0.0.zip
+
+Original signed Windows driver package:
+https://github.com/fxsound2/fxsound-app/tree/576eb5d38895af236d7cc6e7fc8fd3f79a3be012/Installer/Drivers/Version14/win10/x64
+The embedded INF uses the original signed CRLF line endings.
