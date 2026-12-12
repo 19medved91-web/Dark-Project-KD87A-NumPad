@@ -159,8 +159,8 @@ Only the key matrix.
 Discussion, bug reports and the latest versions — in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427#entry145411912)
 ## License
 
-Free to use with attribution up to version 1.4.0 and above.
 
+Licensed under the MEDVED Public License (free personal use and distribution of unmodified builds with attribution; commercial use by separate agreement).
 ## About the Installer
 
 - MCC does not collect or send any data from your PC;
