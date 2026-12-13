@@ -50,7 +50,7 @@
 <img width="2557" height="1387" alt="Снимок экрана 2026-12-07 142102" src="https://github.com/user-attachments/assets/ad38224b-dab0-4b2f-aebe-f0eb84d4401a" />
 <img width="2559" height="1389" alt="Снимок экрана 2026-12-07 142055" src="https://github.com/user-attachments/assets/ec194908-e41f-4902-b700-2d3f38a0c339" />
 <img width="2554" height="1387" alt="Снимок экрана 2026-12-07 142049" src="https://github.com/user-attachments/assets/2b03bfb0-fe01-48a5-8189-ecf64f0df989" />
-</details>
+</details></summary>
 
 ## Форматы файлов
 
