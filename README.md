@@ -35,10 +35,10 @@
 </details></summary>
 
 <details>
-
+<summary>📜 Скриншоты старых версий MCC (версия 1.3.10)</summary>
 <p><em>Эти скриншоты относятся к устаревшей версии 1.3.10.</em></p>
 
-<img width="1200" alt="Главный экран, версия 1.3.10" src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4"
+<img width="1200" alt="Главный экран, версия 1.3.10" src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4" />
 
 <details>
 <summary>Все скриншоты MCC 1.3.10 (клик, чтобы раскрыть)</summary>
