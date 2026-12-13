@@ -39,10 +39,6 @@
 <p><em>Эти скриншоты относятся к устаревшей версии 1.3.10.</em></p>
 
 <img width="1200" alt="Главный экран, версия 1.3.10" src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4" />
-
-<details>
-<summary>Все скриншоты MCC 1.3.10 (клик, чтобы раскрыть)</summary>
-
 <img width="2556" height="1385" alt="Снимок экрана 2026-12-07 142215" src="https://github.com/user-attachments/assets/1d4a0117-5c78-4f2c-adb8-4bab21a27bc9" />
 <img width="2559" height="1386" alt="Снимок экрана 2026-12-07 142154" src="https://github.com/user-attachments/assets/5deb9af7-8a33-4ad1-a2fd-623ce42da58e" />
 <img width="2559" height="1384" alt="Снимок экрана 2026-12-07 142145" src="https://github.com/user-attachments/assets/880779a9-2ce0-4e1e-8232-7817ca7c48e0" />
@@ -50,8 +46,7 @@
 <img width="2557" height="1387" alt="Снимок экрана 2026-12-07 142102" src="https://github.com/user-attachments/assets/ad38224b-dab0-4b2f-aebe-f0eb84d4401a" />
 <img width="2559" height="1389" alt="Снимок экрана 2026-12-07 142055" src="https://github.com/user-attachments/assets/ec194908-e41f-4902-b700-2d3f38a0c339" />
 <img width="2554" height="1387" alt="Снимок экрана 2026-12-07 142049" src="https://github.com/user-attachments/assets/2b03bfb0-fe01-48a5-8189-ecf64f0df989" />
-
-</details>
+</details></summary>
 
 ## Форматы файлов
 
