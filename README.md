@@ -8,7 +8,7 @@
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
 
 
-<summary>## утсаревшие Скриншоты MCC вер. 03.201
+<summary> ## утсаревшие Скриншоты MCC вер. 03.201
 ![Главный экран](https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144)
 <details>
 <summary>Все скриншоты MCC (клик, чтобы раскрыть)</summary>
@@ -29,7 +29,7 @@
 
 <img width="2559" height="1385" alt="image" src="https://github.com/user-attachments/assets/b1545f85-357a-48c3-8658-74b70820f73d" />
 
-</details></details>
+</details></summary>
 
 ## Скриншоты MCC 1.3.10
 ![Главный экран](https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4)
