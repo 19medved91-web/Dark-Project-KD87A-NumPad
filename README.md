@@ -7,6 +7,19 @@
 
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
 
+![Скриншоты актуальной версии 1.6.Xn](https://github.com/user-attachments/assets/48d61eab-39bc-4610-9d65-22d882b90fd9")
+
+<details>
+<summary>Все скриншоты</summary>
+<img width="1566" height="974" alt="Снимок экрана 2026-12-14 003152" src="https://github.com/user-attachments/assets/e9b9c24f-fde1-48c4-98d2-05b5de973979" />
+<img width="1579" height="973" alt="Снимок экрана 2026-12-14 003209" src="https://github.com/user-attachments/assets/271f2b05-ecff-4e48-892a-edeeaa30a536" />
+<img width="1580" height="981" alt="Снимок экрана 2026-12-14 000921" src="https://github.com/user-attachments/assets/69817e4e-d511-4d8e-aeae-255c01754058" />
+<img width="1576" height="978" alt="Снимок экрана 2026-12-14 003223" src="https://github.com/user-attachments/assets/fedb4dcf-7e60-41a4-a06a-d5ee2de66073" />
+<img width="1582" height="980" alt="Снимок экрана 2026-12-14 000926" src="https://github.com/user-attachments/assets/22f399c8-e9da-49b3-9582-dd3d5f755cbe" />
+<img width="1568" height="976" alt="Снимок экрана 2026-12-14 003234" src="https://github.com/user-attachments/assets/5f8ddbbc-109a-4e24-ba32-ba2c954dbab1" />
+
+
+</details>
 
 
 <details>
