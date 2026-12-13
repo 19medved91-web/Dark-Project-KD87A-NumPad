@@ -7,8 +7,7 @@
 
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
 
-![Скриншоты актуальной версии 1.6.Xn](https://github.com/user-attachments/assets/48d61eab-39bc-4610-9d65-22d882b90fd9")
-
+![Скриншоты актуальной версии 1.6.X](
 <details>
 <summary>Все скриншоты</summary>
 <img width="1566" height="974" alt="Снимок экрана 2026-12-14 003152" src="https://github.com/user-attachments/assets/e9b9c24f-fde1-48c4-98d2-05b5de973979" />
