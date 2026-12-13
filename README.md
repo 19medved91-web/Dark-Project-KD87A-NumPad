@@ -10,9 +10,9 @@
 
 
 <details>
-<summary>📜 Скриншоты старых версий MCC (версия 03.201)</summary>
+<summary>📜 Скриншоты старых версий MCC (версия 0.3.201)</summary>
 
-<p><em>Эти скриншоты относятся к устаревшей версии. Для актуальной версии смотрите раздел «Быстрый старт» или демо-видео.</em></p>
+<p><em>Эти скриншоты относятся к устаревшей версии.</em></p>
 
 <img width="1200" alt="Главный экран, версия 03.201" src="https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144" />
 
@@ -34,8 +34,11 @@
 
 </details></summary>
 
-## Скриншоты MCC 1.3.10
-![Главный экран](https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4)
+<details>
+
+<p><em>Эти скриншоты относятся к устаревшей версии 1.3.10.</em></p>
+
+<img width="1200" alt="Главный экран, версия 1.3.10" src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4"
 
 <details>
 <summary>Все скриншоты MCC 1.3.10 (клик, чтобы раскрыть)</summary>
