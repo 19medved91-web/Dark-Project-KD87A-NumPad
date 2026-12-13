@@ -8,12 +8,15 @@
 Оперативно отвечаю на [форуме 4PDA](https://4pda.to/forum/index.php?showtopic=1127427)
 
 
-<summary> ## утсаревшие Скриншоты MCC вер. 03.201
-![Главный экран](https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144)
-<details>
-<summary>Все скриншоты MCC (клик, чтобы раскрыть)</summary>
 
-<img width="2559" height="1387" alt="image" src="https://github.com/user-attachments/assets/90992f04-728b-46ba-86f5-510cbef2b99a" />
+<details>
+<summary>📜 Скриншоты старых версий MCC (версия 03.201)</summary>
+
+<p><em>Эти скриншоты относятся к устаревшей версии. Для актуальной версии смотрите раздел «Быстрый старт» или демо-видео.</em></p>
+
+<img width="1200" alt="Главный экран, версия 03.201" src="https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144" />
+
+<img width="1200" alt="Настройки подсветки, версия 03.201" src="https://github.com/user-attachments/assets/90992f04-728b-46ba-86f5-510cbef2b99a" />
 
 <img width="2559" height="1385" alt="image" src="https://github.com/user-attachments/assets/8cb2e0bf-8f39-47af-b5e2-4d4f411f7148" />
 
