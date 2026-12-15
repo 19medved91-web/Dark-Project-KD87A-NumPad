@@ -1,5 +1,5 @@
 [🇷🇺 Русская версия](README.md)
-# MEDVED — Software for Dark Project KD87A, Logitech G502, and Thermalright Trofeo Vision
+# MEDVED — Software for Dark Project KD87A, HS 5, Logitech G502, and Thermalright Trofeo Vision
 
 **MEDVED (MEDVED Control Center, MCC)** is a Windows app for configuring the Dark Project KD87A keyboard with NumPad, the Logitech G502 mouse, the Dark Project HS5 v2 headset, and the standalone Thermalright Trofeo Vision USB display.
 
