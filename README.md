@@ -52,11 +52,9 @@ https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629
 
 По вопросам коммерческого лицензирования: [uroltar@ya.ru](mailto:uroltar@ya.ru).
 
-![Скриншоты 1.6.X](https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629)
-
-
 <details>
-<summary>Все скриншоты</summary>
+<summary>Все скриншоты вер. 1.6.x</summary>
+<img width="1568" height="973" alt="Снимок экрана 2026-12-14 003152" src="  https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629" />
 <img width="1566" height="974" alt="Снимок экрана 2026-12-14 003152" src="https://github.com/user-attachments/assets/e9b9c24f-fde1-48c4-98d2-05b5de973979" />
 <img width="1579" height="973" alt="Снимок экрана 2026-12-14 003209" src="https://github.com/user-attachments/assets/271f2b05-ecff-4e48-892a-edeeaa30a536" />
 <img width="1580" height="981" alt="Снимок экрана 2026-12-14 000921" src="https://github.com/user-attachments/assets/69817e4e-d511-4d8e-aeae-255c01754058" />
