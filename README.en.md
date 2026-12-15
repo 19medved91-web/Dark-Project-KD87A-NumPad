@@ -1,18 +1,78 @@
 [🇷🇺 Русская версия](README.md)
-# [Software](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) for the Dark Project KD87A, NumPad, and HS5 v2, and the Logitech G502 mouse
+# MEDVED — Software for Dark Project KD87A, Logitech G502, and Thermalright Trofeo Vision
 
-[MEDVED Control Center](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) is an all-in-one Windows utility and an alternative firmware package for the Dark Project KD87A keyboard and its detachable NumPad. The Control Center lets you configure the keyboard’s lighting, profiles, macros, and display.
+**MEDVED (MEDVED Control Center, MCC)** is a Windows app for configuring the Dark Project KD87A keyboard with NumPad, the Logitech G502 mouse, the Dark Project HS5 v2 headset, and the standalone Thermalright Trofeo Vision USB display.
 
-I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427)
+**[Download MCC.exe for Windows](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe)** · [Release page](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/tag/MCC) · [Project website](https://mdd-soft.ru/) · [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427)
 
-## MCC Screenshots
+https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629
 
-![Main screen](https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144)
+![MEDVED Control Center interface on Windows](https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629)
+
+## Supported devices
+
+### Dark Project KD87A + NumPad keyboard
+
+Configure lighting, profiles, Fn key assignments, and macros. The keyboard display supports clocks, animations, and additional themes. Lighting can span the keyboard and detachable NumPad. For example, the “Droplet” effect flows across the seam whether the NumPad is attached on the left or the right.
+
+The alternative firmware is intended for the **KD87A with a display and detachable NumPad**. The **GAM** and **GMS** hardware revisions use different firmware images. The KD87A name on the box isn't enough: check the full model number and hardware revision before flashing.
+
+### Logitech G502 mouse
+
+Customize the Logitech G502's buttons and use G-Shift for a second layer of commands. Available features depend on the G502 variant and how it is connected. Support for one G502 variant does not imply support for the entire lineup.
+
+### Dark Project HS5 v2 headset
+
+Adjust headphone and microphone settings in MEDVED Control Center. The HS5 v2 is a separate device and does not use KD87A firmware.
+
+### Thermalright Trofeo Vision LCD 6.86-inch USB display
+
+Configure the standalone **Trofeo Vision LCD 6.86-inch (1280 × 480)** display to show clocks, system metrics, and music visualizations. Close TRCC before enabling the display in MCC. This section applies only to the standalone USB display, not to the entire Trofeo Vision lineup.
+
+## Installation
+
+1. Download and run the [MCC.exe web installer](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe). Installation requires an internet connection.
+2. Connect your device and open its section in MEDVED Control Center.
+3. If you're switching from the stock KD87A firmware to MEDVED, read the [illustrated installation guide](INSTALL.md) first. **Do not run a full erase until you've checked the model and hardware revision.** Routine MEDVED updates do not require a full erase.
+
+## How it works
+
+MEDVED Control Center is a Windows app built with C# and WinForms. The interface uses HTML, CSS, and JavaScript and runs inside WebView2. The app communicates with the keyboard over USB HID. I wrote about how the project started and how it works with the KD87A and NumPad in [this Habr article](https://habr.com/ru/articles/1118594/).
+
+## Questions and support
+
+Ask questions or join the discussion in the [4PDA project thread](https://4pda.to/forum/index.php?showtopic=1127427). You can also report bugs in [GitHub Issues](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/issues).
+
+To help troubleshoot, include the exact device model, your MCC and Windows versions, and the steps that reproduce the problem. For the KD87A and NumPad, also include the hardware revision and firmware version.
+
+## License
+
+[MEDVED Public License](LICENSE)
+
+For commercial licensing inquiries, contact [uroltar@ya.ru](mailto:uroltar@ya.ru).
 
 <details>
-<summary>All MCC screenshots (click to expand)</summary>
+<summary>All screenshots from version 1.6.x</summary>
+<img width="1568" height="973" alt="Screenshot 2026-12-14 003152" src="https://github.com/user-attachments/assets/06f7aef7-cd88-446b-8afc-055c54835629" />
+<img width="1566" height="974" alt="Screenshot 2026-12-14 003152" src="https://github.com/user-attachments/assets/e9b9c24f-fde1-48c4-98d2-05b5de973979" />
+<img width="1579" height="973" alt="Screenshot 2026-12-14 003209" src="https://github.com/user-attachments/assets/271f2b05-ecff-4e48-892a-edeeaa30a536" />
+<img width="1580" height="981" alt="Screenshot 2026-12-14 000921" src="https://github.com/user-attachments/assets/69817e4e-d511-4d8e-aeae-255c01754058" />
+<img width="1576" height="978" alt="Screenshot 2026-12-14 003223" src="https://github.com/user-attachments/assets/fedb4dcf-7e60-41a4-a06a-d5ee2de66073" />
+<img width="1582" height="980" alt="Screenshot 2026-12-14 000926" src="https://github.com/user-attachments/assets/22f399c8-e9da-49b3-9582-dd3d5f755cbe" />
+<img width="1568" height="976" alt="Screenshot 2026-12-14 003234" src="https://github.com/user-attachments/assets/5f8ddbbc-109a-4e24-ba32-ba2c954dbab1" />
 
-<img width="2559" height="1387" alt="image" src="https://github.com/user-attachments/assets/90992f04-728b-46ba-86f5-510cbef2b99a" />
+
+</details>
+
+
+<details>
+<summary>📜 Screenshots from an older MCC release (version 0.3.201)</summary>
+
+<p><em>These screenshots show an older release.</em></p>
+
+<img width="1200" alt="Main screen, version 0.3.201" src="https://github.com/user-attachments/assets/045e95c3-6357-4d1f-8301-9b77ebbb9144" />
+
+<img width="1200" alt="Lighting settings, version 0.3.201" src="https://github.com/user-attachments/assets/90992f04-728b-46ba-86f5-510cbef2b99a" />
 
 <img width="2559" height="1385" alt="image" src="https://github.com/user-attachments/assets/8cb2e0bf-8f39-47af-b5e2-4d4f411f7148" />
 
@@ -27,145 +87,19 @@ I answer promptly in the [4PDA forum thread](https://4pda.to/forum/index.php?sho
 <img width="2559" height="1392" alt="image" src="https://github.com/user-attachments/assets/dd3b8f10-33e2-4499-9c68-c33085089ac2" />
 
 <img width="2559" height="1385" alt="image" src="https://github.com/user-attachments/assets/b1545f85-357a-48c3-8658-74b70820f73d" />
+
 </details>
-
-## File Formats
-
-Firmware comes in two formats, the type is determined by the file extension:
-
-- KD87A keyboard — `.md`
-- NumPad — `.nmd`
-
-Game banks are stored in `.gmd` files.
-
-These are MCC's proprietary formats — do not rename or change the extensions, the program distinguishes file types by them.
-
-## Replacing the Stock Firmware and DPOne
-
-Faster response time, a smart mini-screen with a bear, games, live indication, and full NumPad support.
-
-![**Live mini-screen: bear**](https://github.com/user-attachments/assets/45323bb4-0ee1-4cfb-bdf6-adf0cc8d9b12)
 
 <details>
-<summary>Other mini-screen themes</summary>
+<summary>📜 Screenshots from an older MCC release (version 1.3.10)</summary>
+<p><em>These screenshots show the older 1.3.10 release.</em></p>
 
-<img width="608" height="346" alt="Экранчик: ромашка" src="https://github.com/user-attachments/assets/c66b1dc9-f50e-4dc1-9e6a-337b5ee0cb7d" />
-
-<img width="612" height="350" alt="Экранчик: ещё одна тема" src="https://github.com/user-attachments/assets/00ad4ac0-abe8-4210-97e3-495a2beb4dbc" />
-
+<img width="1200" alt="Main screen, version 1.3.10" src="https://github.com/user-attachments/assets/47e40368-a092-4b7d-ab10-afadac5cb7e4" />
+<img width="2556" height="1385" alt="Screenshot 2026-12-07 142215" src="https://github.com/user-attachments/assets/1d4a0117-5c78-4f2c-adb8-4bab21a27bc9" />
+<img width="2559" height="1386" alt="Screenshot 2026-12-07 142154" src="https://github.com/user-attachments/assets/5deb9af7-8a33-4ad1-a2fd-623ce42da58e" />
+<img width="2559" height="1384" alt="Screenshot 2026-12-07 142145" src="https://github.com/user-attachments/assets/880779a9-2ce0-4e1e-8232-7817ca7c48e0" />
+<img width="2559" height="1385" alt="Screenshot 2026-12-07 142114" src="https://github.com/user-attachments/assets/bbf1ee92-c3ff-4fa4-a107-3a111763223b" />
+<img width="2557" height="1387" alt="Screenshot 2026-12-07 142102" src="https://github.com/user-attachments/assets/ad38224b-dab0-4b2f-aebe-f0eb84d4401a" />
+<img width="2559" height="1389" alt="Screenshot 2026-12-07 142055" src="https://github.com/user-attachments/assets/ec194908-e41f-4902-b700-2d3f38a0c339" />
+<img width="2554" height="1387" alt="Screenshot 2026-12-07 142049" src="https://github.com/user-attachments/assets/2b03bfb0-fe01-48a5-8189-ecf64f0df989" />
 </details>
-
-## Why Not Stock
-
-The stock firmware and DPOne have a number of drawbacks: laggy animations, flickering backlight in static mode, broken volume control. MEDVED rewrites all of this from scratch and adds things the stock firmware never had:
-
-- **Increased polling rate** — the keyboard responds noticeably faster;
-- **MEDVED Control Center (MCC)** — modern software instead of DPOne;
-- **Live mini-screen**: the bear reacts to keypresses, clock, NumPad status;
-- **Games and a calculator** right on the display;
-- **High-contrast Caps Lock / Num Lock / Scroll Lock / Win Lock indication** — the active mode is highlighted in color on top of the current effect;
-- **Dynamic Lighting support in Windows**;
-- **Full NumPad support** — its own key matrix, media keys, RGB effects, and profile saving without running software;
-- **Auto-updates**: MCC itself notifies you about a new version and installs the firmware itself.
-
-## Installation
-
-1. Download the [MCC](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/releases/download/MCC/MCC.exe) web installer and install it.
-2. Connect the keyboard, open MCC.
-3. If the program did not offer to download the firmware on its own, switch to the Firmware tab and download the firmware for your keyboard revision, GAM or GMS.
-4. Press "Flash" — the program will download and install the latest firmware on its own.
-5. After flashing, select a backlight effect and press "Apply" — after a full erase, the backlight does not turn on by itself.
-
-## MEDVED — First Flash: Switching from Stock Firmware
-
-[Instructions for Dark Project KD87A owners who still have the stock firmware and DPOne. A full erase is only needed here — for subsequent MEDVED updates, nothing needs to be erased.](https://github.com/19medved91-web/Dark-Project-KD87A-NumPad/blob/main/INSTALL.md)
-
-### Before You Start
-
-- Install the latest version of MEDVED Control Center (MCC) — the link is in the first post of the 4PDA thread.
-- Nothing else needs to be downloaded: MCC will offer to download and install the latest firmware itself.
-- Connect the keyboard to USB and open the "Settings" tab.
-- Do not reconnect the keyboard between steps — this is a common cause of errors.
-
-### Step by Step
-
-1. **Erase.** Press "Fully erase" and wait for the success message.
-
-2. **Ready.** Wait for the next message — the keyboard is ready for flashing.
-
-3. **First flash.** Press "Flash". After the first attempt a message will appear — this is normal, it is supposed to happen.
-
-4. **Second flash.** Press "Flash" again. A window will appear:
-
-   Do not reconnect the keyboard — reconnecting causes an error.
-
-5. **KD recovery.** After an interrupted operation, fully unplug the keyboard's USB cable, then plug it back in. Has this been done?
-
-   Press "Yes".
-
-6. **Done.** After a successful flash, the final message will appear.
-
-7. **Backlight.** Select an effect in MCC and press "Apply". After a full erase, the backlight does not turn on by itself — this step is mandatory.
-
-## Important to Know
-
-- **The firmware may fail on the first attempt.** This is how the MCU's write protection works. Simply retry the flash — or reconnect the keyboard and start over.
-- **The screen stayed black.** This is not a malfunction — retry the flash: the keyboard's MCU is limited, and loading themes, games and other resources takes time. Wait or reflash. A successful installation is confirmed by the "Use software" message on the display.
-
-### If You Get Errors
-
-| Error | Solution |
-|---|---|
-| "KD did not confirm the external memory type" | Update MCC to the latest version and retry the erase |
-| "KD is busy" during erase | Reconnect the keyboard and run the erase again |
-| "Operation not confirmed: KD is busy" | Wait for the current operation to finish — writing to the keyboard's memory takes a few seconds |
-
-### Post-Flash Checklist
-
-- The display shows the "Use software" message.
-- The backlight is on (you selected an effect and pressed "Apply").
-- The current firmware version is visible on the display via Fn + F1.
-
-## NumPad
-
-The NumPad is flashed with a separate firmware through the same MCC — it will detect the version (GAM/GMS) itself and offer the right one. The old standalone flashers have been removed: updates now go through MCC only.
-
-If you have questions or an error not listed in the table — post in the 4PDA thread, we will help and extend the guide.
-
-A detailed illustrated guide is available on [4pda](https://4pda.to/forum/index.php?showtopic=1127427&view=findpost&p=146012156) .
-
-The current firmware version is shown on the keyboard display: press Fn + F1.
-
-## FAQ
-
-**The screen went blank after flashing — is it broken?**
-No. The keyboard's MCU is limited, and loading themes and games takes time. Wait or reflash.
-
-**Error "KD is busy" / "KD did not confirm the external memory type"**
-Update MCC to the latest version and retry. Do not reconnect the keyboard between the erase and the flash.
-
-**I want to return to the stock state**
-The stock firmware file is available in the 4PDA thread — install it via MCC.
-
-**I have a NumPad — which firmware do I need?**
-MCC will detect the version (GAM/GMS) and offer the right one automatically.
-
-## What Is Kept from Stock
-
-Only the key matrix.
-
-## Feedback and Support
-
-Discussion, bug reports and the latest versions — in the [4PDA forum thread](https://4pda.to/forum/index.php?showtopic=1127427#entry145411912)
-## License
-
-
-Licensed under the MEDVED Public License (free personal use and distribution of unmodified builds with attribution; commercial use by separate agreement).
-## About the Installer
-
-- MCC does not collect or send any data from your PC;
-- it uses the network only to download firmware and updates from Yandex Disk;
-- all file links in the program are public — the same ones as in the 4PDA thread and this README.
-
-Ready for commercial enhancements and integrations. Please contact me at uroltar@ya.ru.
-Questions and suggestions — on the [4PDA forum](https://4pda.to/forum/index.php?showtopic=1127427#entry145411912).
