@@ -167,4 +167,5 @@ Licensed under the MEDVED Public License (free personal use and distribution of 
 - it uses the network only to download firmware and updates from Yandex Disk;
 - all file links in the program are public — the same ones as in the 4PDA thread and this README.
 
+Ready for commercial enhancements and integrations. Please contact me at uroltar@ya.ru.
 Questions and suggestions — on the [4PDA forum](https://4pda.to/forum/index.php?showtopic=1127427#entry145411912).
