@@ -1,6 +1,6 @@
 [English](README.en.md)
 
-# МЕДВЕДЬ — софт для Dark Project KD87A, Logitech G502 и Thermalright Trofeo Vision
+# МЕДВЕДЬ — софт для Dark Project KD87A, HS5 v2, Logitech G502 и Thermalright Trofeo Vision
 
 **МЕДВЕДЬ (MEDVED Control Center, MCC)** — программа для Windows, в которой можно настроить клавиатуру Dark Project KD87A с NumPad, мышь Logitech G502, гарнитуру Dark Project HS5 v2 и отдельный USB-экран Thermalright Trofeo Vision.
 
