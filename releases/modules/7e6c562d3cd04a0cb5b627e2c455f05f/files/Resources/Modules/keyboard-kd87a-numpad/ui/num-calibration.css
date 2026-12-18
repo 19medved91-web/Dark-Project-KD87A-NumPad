@@ -1,0 +1,91 @@
+#numCalibrationSetting.card {
+  display:flex;flex-direction:column;align-items:stretch;gap:9px;
+  border:1px solid var(--accent);box-shadow:inset 3px 0 var(--accent);
+}
+#numCalibrationSetting header {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#numCalibrationSetting header svg {color:var(--accent);flex:none}
+#numCalibrationSetting header h3 {margin:0;line-height:1.3}
+#numCalibrationSetting [data-model] {margin-left:auto;color:var(--accent);font-size:13px;font-weight:600}
+#numCalibrationSetting p.hint {margin:0;color:var(--muted)}
+#numCalibrationSetting .num-cal-levels:not([hidden]) {display:flex;gap:6px;flex-wrap:wrap}
+#numCalibrationSetting .num-cal-levels>span {
+  display:flex;gap:6px;align-items:center;justify-content:center;flex:1 0 57px;
+  border:1px solid var(--line);border-radius:7px;background:var(--app-surface-inset);padding:4px;
+  font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;
+}
+#numCalibrationSetting .num-cal-levels b {font-weight:500}
+#numCalibrationSetting .num-cal-levels i {width:9px;height:9px;border-radius:50%;background:var(--accent)}
+#numCalibrationSetting .num-cal-levels span:nth-of-type(2) i {background:#e76b65}
+#numCalibrationSetting .num-cal-levels span:nth-of-type(3) i {background:#73c68c}
+#numCalibrationSetting .num-cal-levels span:nth-of-type(4) i {background:#629feb}
+#numCalibrationSetting .num-cal-caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#numCalibrationSetting .btn {margin-top:auto;align-self:flex-start;border-color:var(--accent)}
+#numCalibrationSetting .btn:disabled {border-color:var(--line)}
+#numCalibrationSetting .num-cal-levels strong {font-weight:600;align-self:center;flex-basis:100%}
+#numCalibrationDialog .num-cal-picker {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#numCalibrationDialog :is(.num-cal-devices,.num-cal-profiles) {
+  display:grid;gap:4px;padding:4px;align-items:center;
+  border:1px solid var(--line);border-radius:11px;background:var(--app-surface-inset);
+}
+#numCalibrationDialog .num-cal-devices {flex:1 1 184px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#numCalibrationDialog .num-cal-profiles {grid-template-columns:auto repeat(3,36px)}
+#numCalibrationDialog .num-cal-profiles span {padding:0 6px;color:var(--muted);font-size:13px}
+#numCalibrationDialog .num-cal-picker .btn {border-color:transparent;background:transparent;min-width:0}
+#numCalibrationDialog .num-cal-profiles .btn {position:relative;padding-inline:0;font-weight:600}
+#numCalibrationDialog .num-cal-profiles [data-modified]::after {
+  content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:var(--accent);
+}
+#numCalibrationDialog .num-cal-picker .btn[aria-pressed=true],
+#numCalibrationDialog .num-cal-picker .btn:enabled:hover {
+  color:var(--accent);border-color:var(--accent);background:var(--panel);
+}
+#numCalibrationDialog .num-cal-picker .btn:disabled {opacity:.5}
+#numCalibrationDialog {
+  position:fixed;inset:0;margin:auto;width:min(516px,calc(100vw - 32px));max-width:none;
+  box-sizing:border-box;max-height:calc(100vh - 32px);overflow-y:auto;
+  padding:18px 20px 16px;border:1px solid var(--line2);border-radius:14px;
+  background:var(--panel);color:var(--text);font:inherit;
+  box-shadow:0 16px 54px -12px var(--app-dialog-shadow);
+}
+#numCalibrationDialog::backdrop {background:rgb(0 0 0 / 55%)}
+#numCalibrationDialog :is(header,footer,.num-cal-samples) {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#numCalibrationDialog h2 {margin:0;font:inherit;font-weight:650;font-size:17px}
+#numCalibrationDialog header b {margin-left:auto;color:var(--accent);font-size:13px;font-weight:600}
+#numCalibrationDialog p {margin:8px 0 14px;color:var(--muted);line-height:1.45;font-size:13px}
+#numCalibrationDialog .num-cal-wait:not([hidden]) {
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;color:var(--text);
+  background:var(--app-surface-inset);border:1px solid var(--accent);border-radius:9px;
+}
+#numCalibrationDialog .num-cal-wait svg {flex:none;color:var(--accent)}
+#numCalibrationDialog .num-cal-wait strong {display:block;font-weight:600}
+#numCalibrationDialog .num-cal-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#numCalibrationDialog .num-cal-comparison div {
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border-radius:9px;border:1px solid var(--line);background:var(--app-surface-inset);
+  font-size:14px;font-weight:600;
+}
+#numCalibrationDialog .num-cal-comparison i {height:35px;flex:1;border-radius:5px;border:1px solid rgb(128 128 128 / 25%)}
+#numCalibrationDialog .num-cal-samples {margin:12px 0 15px}
+#numCalibrationDialog [data-sample] {
+  flex:0 0 21px;width:21px;height:21px;min-width:0;min-height:0;
+  border:2px solid transparent;border-radius:50%;padding:0;
+  background:var(--sample);cursor:pointer;
+}
+#numCalibrationDialog [data-sample][aria-pressed=true] {border-color:#fff;outline:2px solid var(--accent);outline-offset:0}
+#numCalibrationDialog .btn {padding:6px 11px;font-size:13px;line-height:1.3;min-height:32px;height:auto}
+#numCalibrationDialog .num-cal-gains {border-block:1px solid var(--line);padding:7px 0}
+#numCalibrationDialog label {display:grid;align-items:center;grid-template-columns:82px 1fr 54px;gap:12px;min-height:34px}
+#numCalibrationDialog input {min-width:0;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+#numCalibrationDialog output {text-align:right;font-variant-numeric:tabular-nums}
+#numCalibrationDialog [role=status] {color:var(--accent)}
+#numCalibrationDialog [role=status]:empty {display:none}
+#numCalibrationDialog .num-cal-limit {font-size:12px}
+#numCalibrationDialog footer {justify-content:flex-end}
+#numCalibrationDialog [data-reset] {margin-right:auto}
+#numCalibrationDialog [data-save] {background:var(--trial-cta,var(--accent));color:var(--trial-cta-ink,#1d1811);font-weight:600;border-color:transparent}
+:root[data-theme="light"]:not([data-design-trial]) #numCalibrationDialog [data-save] {color:white}
+#numCalibrationDialog button:focus-visible {outline:2px solid var(--text);outline-offset:3px}
+@media(max-width:480px){
+  #numCalibrationDialog .num-cal-profiles {flex:1 1 100%;grid-template-columns:auto repeat(3,1fr)}
+  #numCalibrationDialog label {grid-template-columns:68px 1fr 46px;gap:6px}
+}
