@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анимация</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#ddd;font:16px system-ui}body{position:relative}
+canvas{display:block;width:100%;height:100%}p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;padding:20px;color:#c5cdd0}
+#media{position:absolute;inset:0;background:#000;pointer-events:none}
+.profile-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:none}
+[hidden]{display:none!important}
+</style>
+<canvas id="movie" width="240" height="135" aria-label="Предпросмотр анимации"></canvas><p id="hint">Выберите GIF или набор кадров</p><canvas id="media" width="240" height="135" aria-label="Индикация громкости и яркости" hidden></canvas>
+<script>
+(()=>{
+ const canvas=document.querySelector('#movie'),ctx=canvas.getContext('2d',{alpha:false}),hint=document.querySelector('#hint');
+ const media=document.querySelector('#media'),mediaContext=media.getContext('2d',{alpha:false});
+ let images=[],delays=[],ends=[],total=0,started=0,drawn=-1,raf=0,generation=0;
+ let levelAction=null,levelUntil=0,pausedAt=0;
+ let profileFrame=null,profileAction=null,profileTimeout=0;
+ const report=data=>parent.postMessage(data,'*');
+ function stop(){cancelAnimationFrame(raf);raf=0;}
+ function clearLevel(){levelAction=null;levelUntil=0;pausedAt=0;media.hidden=true;}
+ function clearProfile(){clearTimeout(profileTimeout);profileTimeout=0;profileFrame?.remove();profileFrame=null;profileAction=null;}
+ function profileDone(){
+  clearProfile();if(images.length)started=performance.now()-(drawn>0?ends[drawn-1]:0);
+  pausedAt=0;drawn=-1;hint.hidden=!!images.length;
+  if(!document.hidden&&!raf&&images.length)raf=requestAnimationFrame(play);
+ }
+ function profileExport(data){
+  const requestId=profileAction?.requestId;clearProfile();
+  report({kind:'medved-store-theme-export',themeId:5,requestId,base64:data.base64,message:data.message});
+ }
+ function openProfile(action){
+  if(profileAction?.type==='export')return;
+  if(action.type==='export'&&profileAction?.type==='preview')profileDone();
+  clearProfile();profileAction=action;
+  if(action.type==='preview'){
+   stop();if(!pausedAt)pausedAt=performance.now();levelAction=null;levelUntil=0;media.hidden=true;hint.hidden=true;
+  }
+  profileFrame=document.createElement('iframe');profileFrame.className='profile-frame';
+  profileFrame.setAttribute('sandbox','allow-scripts');profileFrame.tabIndex=-1;
+  profileFrame.title='Профиль';profileFrame.src='https://medved.local/store/clock.html?movieProfiles=1';
+  if(action.type==='export')profileFrame.hidden=true;
+  document.body.append(profileFrame);
+  profileTimeout=setTimeout(()=>{
+   if(profileAction?.type==='export')profileExport({message:'Не удалось подготовить профили анимации.'});
+   else profileDone();
+  },action.type==='export'?20000:6000);
+ }
+ function paintLevel(action){
+  const c=mediaContext,brightness=action.type==='backlight';
+  c.fillStyle='#000';c.fillRect(0,0,240,135);c.fillStyle='#fff';c.strokeStyle='#fff';
+  c.font='20px "Times New Roman",serif';c.textAlign='center';c.textBaseline='middle';
+  const text=(label,y)=>{c.fillText(label,120,y);return c.measureText(label).width;};
+  const heading=text(brightness?'Яркость':'Громкость',24);c.fillRect(120-heading/2,36,heading,1);
+  if(brightness){
+   text((action.level*20)+'%',67);
+   const width=10.32,gap=3.12,left=120-(5*width+4*gap)/2;
+   for(let step=0;step<5;step++){c.fillStyle=step<action.level?'#fff':'#454545';c.fillRect(left+step*(width+gap),107,width,1.68);}
+  }else{
+   c.save();const scale=55.2/88;c.translate(120-72*scale,37);c.scale(scale,scale);
+   c.lineWidth=2.4;c.lineCap='round';c.lineJoin='round';
+   c.stroke(new Path2D('M31 34H45L67 18V70L45 54H31Z'));
+   if(action.type==='volume'){
+    c.stroke(new Path2D('M83 44H111'));if(action.direction==='up')c.stroke(new Path2D('M97 30V58'));
+   }else c.stroke(new Path2D(action.enabled?'M87 34L107 54M107 34L87 54':'M83 32Q95 44 83 56M94 24Q115 44 94 64'));
+   c.restore();
+   const label=action.type==='volume'?(action.direction==='up'?'Громче':'Тише'):(action.enabled?'Без звука':'Звук включён');
+   const footer=text(label,109);c.fillRect(120-footer/2,97,footer,1);
+  }
+ }
+ function showLevel(action){
+  if(profileAction?.type==='preview')clearProfile();
+  const now=performance.now();if(!levelAction&&!pausedAt)pausedAt=now;
+  levelAction=action;levelUntil=now+1800;paintLevel(action);media.hidden=false;hint.hidden=true;
+  if(!document.hidden&&!raf)raf=requestAnimationFrame(play);
+ }
+ function play(now){
+  raf=0;
+  if(document.hidden)return;
+  if(profileAction?.type==='preview')return;
+  if(levelAction){
+   if(now<levelUntil){raf=requestAnimationFrame(play);return;}
+   if(images.length)started+=now-pausedAt;
+   clearLevel();hint.hidden=!!images.length;drawn=-1;
+  }
+  if(!images.length)return;
+  const time=(now-started)%total;
+  let lo=0,hi=ends.length-1;
+  while(lo<hi){const mid=(lo+hi)>>1;if(time<ends[mid])hi=mid;else lo=mid+1;}
+  if(lo!==drawn){ctx.drawImage(images[lo],0,0,240,135);drawn=lo;}
+  raf=requestAnimationFrame(play);
+ }
+ async function load(action){
+  const own=++generation;stop();clearProfile();clearLevel();images=[];delays=[];ends=[];total=0;drawn=-1;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,240,135);hint.hidden=false;
+  if(!/^[a-f0-9]{16,64}$/.test(action.id??'')||!Array.isArray(action.delays)||action.delays.length<1||action.delays.length>69){hint.textContent='Выберите GIF или набор кадров';return;}
+  if(action.delays.some(delay=>!Number.isInteger(delay)||delay<20||delay>655350)){hint.textContent='Неверное время кадров';return;}
+  hint.textContent='Подготовка предпросмотра…';
+  try{
+   const loaded=await Promise.all(action.delays.map((_,index)=>new Promise((resolve,reject)=>{
+    const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;
+    image.src='https://medved.local/animation/'+action.id+'/frame-'+index+'.png';
+   })));
+   if(own!==generation)return;
+   images=loaded;delays=action.delays.slice();ends=delays.map(delay=>(total+=delay));
+   hint.hidden=true;started=performance.now();if(levelAction)pausedAt=started;
+   stop();if(!document.hidden)raf=requestAnimationFrame(play);
+  }catch(error){if(own===generation)hint.textContent='Не удалось открыть кадры. Выберите анимацию ещё раз.';}
+ }
+ window.addEventListener('message',event=>{
+  if(profileFrame&&event.source===profileFrame.contentWindow&&event.origin==='null'){
+   const data=event.data;
+   if(data?.kind==='medved-animation-profile-ready')
+    profileFrame.contentWindow.postMessage({kind:'medved-clock-profile-action',action:profileAction},'*');
+   else if(data?.kind==='medved-animation-profile-done'&&profileAction?.type==='preview')profileDone();
+   else if(data?.kind==='medved-animation-profile-export'&&profileAction?.type==='export'&&data.requestId===profileAction.requestId)profileExport(data);
+   return;
+  }
+  if(event.source!==parent||event.data?.kind!=='medved-store-action')return;
+  const action=event.data.action;if(!action||typeof action!=='object')return;
+  if(action.type==='animation')void load(action);
+  else if(action.type==='keyboardMode'&&Number.isInteger(action.value)&&action.value>=1&&action.value<=3)openProfile({type:'preview',value:action.value});
+  else if(action.type==='exportMovieProfiles'&&Number.isSafeInteger(action.requestId)&&action.requestId>0)openProfile({type:'export',requestId:action.requestId});
+  else if(action.type==='backlight'&&Number.isInteger(action.level)&&action.level>=0&&action.level<=5)showLevel(action);
+  else if(action.type==='volume'&&(action.direction==='up'||action.direction==='down'))showLevel(action);
+  else if(action.type==='mute'&&typeof action.enabled==='boolean')showLevel(action);
+ });
+ document.addEventListener('visibilitychange',()=>{stop();if(!document.hidden&&(images.length||levelAction))raf=requestAnimationFrame(play);});
+ window.addEventListener('pagehide',()=>{generation++;stop();clearProfile();clearLevel();images=[];});
+ if(parent!==window){report({kind:'medved-store-export-ready',themeId:5});report({kind:'medved-store-ready'});}
+})();
+</script></html>

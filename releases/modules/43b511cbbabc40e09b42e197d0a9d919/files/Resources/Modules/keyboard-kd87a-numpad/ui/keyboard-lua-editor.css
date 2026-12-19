@@ -1,0 +1,89 @@
+.kle {
+  container-type:inline-size;
+  min-width:0;color:var(--text);line-height:1.42;text-align:left
+}
+.kle * {box-sizing:border-box;min-width:0}
+.kle [hidden],.kle :is(.kle-warning,.kle-hint,.kle-sequence):empty {display:none!important}
+.kle .btn,.kle-picker .mkp-bar .btn {
+  margin:0;min-height:30px;height:auto;padding:5px 10px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer
+}
+.kle .btn:disabled {opacity:.4;cursor:default}
+.kle :is(.kle-tabs,.kle-tools,.kle-sample,.kle-head,.kle-controls,.kle-delay) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px
+}
+.kle .kle-tabs {
+  width:fit-content;max-width:100%;gap:3px;padding:3px;margin-bottom:12px;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px
+}
+.kle .kle-tabs .btn {border-color:transparent;background:transparent}
+.kle .kle-tabs .btn[aria-pressed=true] {
+  color:var(--accent);background:var(--app-selected-bg);border-color:var(--accent)
+}
+.kle .kle-tabs .btn:hover,.kle .kle-add,.kle .kle-head strong,.kle .kle-sample strong,.kle .kle-pick-action {color:var(--accent)}
+.kle :is(.kle-hint,.kle-field>span,.kle-remove,.kle-kind,.kle-index) {color:var(--muted)}
+.kle .kle-hint,.kle .kle-warning {overflow-wrap:anywhere}
+.kle .kle-warning,.kle .kle-builder>.kle-hint:last-child {margin-top:10px}
+.kle .kle-position {margin-top:0}
+.kle .kle-warning,.kle .kle-remove:hover {color:#ff9688}
+:root[data-theme=light] .kle :is(.kle-warning,.kle-remove:hover) {color:#9c3026}
+.kle .kle-rules,.kle .kle-code,.kle .kle-rule,.kle .kle-sequence {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.kle .kle-rules {margin:10px 0}
+.kle .kle-sample,.kle .kle-rule {
+  padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px
+}
+.kle .kle-sample {border-left:3px solid var(--accent);padding-block:18px}
+.kle .kle-sample strong {display:block;margin-bottom:4px}
+.kle :is(.kle-sample,.kle-head,.kle-tools) {justify-content:space-between}
+.kle .kle-head .btn {padding:3px 8px;min-height:25px}
+.kle .kle-fields {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(146px,1fr);gap:10px}
+.kle .kle-field {display:grid;gap:4px;grid-template-rows:auto 1fr}
+.kle .field {
+  width:100%;height:100%;min-height:31px;padding:4px 7px;color:var(--text);background:var(--panel);
+  border:1px solid var(--line2);border-radius:8px;text-overflow:ellipsis
+}
+.kle .kle-chord {width:100%;white-space:normal;background:var(--panel);color:var(--text);text-align:left}
+.kle .kle-chord:hover {border-color:var(--accent);color:var(--accent)}
+.kle .kle-sequence {gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.kle .kle-step {display:grid;align-items:center;grid-template-columns:22px 124px minmax(0,1fr) auto;gap:8px}
+.kle .kle-index {text-align:center;font-variant-numeric:tabular-nums}
+.kle .kle-step .kle-controls {gap:4px}
+.kle .kle-delay .field {width:88px;min-height:30px}
+.kle .kle-icon {width:28px;min-height:28px;padding:3px}
+.kle .kle-text {
+  display:grid;grid-template-columns:auto minmax(0,1fr);height:clamp(200px,36vh,475px);overflow:hidden;
+  background:var(--bg);border:1px solid var(--line2);border-radius:9px
+}
+.kle .kle-text:focus-within {border-color:var(--accent)}
+.kle .kle-text :is(.kle-lines,.kle-ink,textarea) {
+  min-height:0;height:100%;border:0;padding:12px;margin:0;outline:none;white-space:pre;
+}
+.kle .kle-text :is(.kle-lines,.kle-ink,textarea),.kle .kle-text .kle-ink span {
+  font-family:Consolas,"Courier New",monospace!important;font-size:13px!important;line-height:20px;
+  font-variant-ligatures:none;font-weight:400;letter-spacing:normal;tab-size:2
+}
+.kle .kle-text .kle-lines {
+  background:var(--panel2);border-right:1px solid var(--line);color:var(--muted);text-align:right;
+  overflow:hidden;padding:12px 10px 36px;user-select:none
+}
+.kle .kle-text textarea {
+  width:100%;background:transparent;color:var(--text);overflow:auto;overscroll-behavior:contain;
+  box-shadow:none;resize:none;border-radius:0;user-select:text
+}
+.kle .kle-input {position:relative;min-height:0;overflow:hidden}
+.kle .kle-input :is(.kle-ink,textarea) {position:absolute;inset:0;width:100%}
+.kle .kle-input .kle-ink {
+  overflow:hidden;pointer-events:none;user-select:none;padding-right:40px;padding-bottom:40px;color:var(--text)
+}
+.kle .kle-text textarea::placeholder {color:var(--muted)}
+.kle-picker .mkp>.mkp-bar {display:none}
+.kle-picker .mkp-content>.mkp-bar {margin-bottom:10px}
+.kle-picker .mkp-content>.mkp-note {margin-top:10px}
+.kle-picker .mkp-board .kle-media {display:grid;place-items:center;padding:2px}
+.kle-picker .kle-media .fn-command-icon {width:17px;height:17px;fill:currentColor;pointer-events:none}
+@container (max-width:500px) {
+  .kle .kle-fields {grid-template-columns:minmax(0,1fr)}
+  .kle .kle-step {grid-template-columns:18px minmax(0,1fr) auto;gap:5px}
+  .kle .kle-kind {grid-column:2/-1}
+  .kle .kle-step>.kle-chord,.kle .kle-step>.kle-delay {grid-column:2}
+  .kle .kle-sample,.kle .kle-rule {padding:10px}
+}
