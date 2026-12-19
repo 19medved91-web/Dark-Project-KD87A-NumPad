@@ -1,0 +1,217 @@
+{
+  "Schema": 1,
+  "HistorySha256": "83087dca7275da07d01402c2d7584eae02a962afabff3cefa56b85a98399d2aa",
+  "Buckets": {
+    "keyboard-kd87a-numpad": "Keyboard",
+    "keyboard-gam": "Keyboard",
+    "keyboard-gms": "Keyboard",
+    "mouse-g502": "Mouse",
+    "headphones-hs5": "Headphones",
+    "display-trofeo": "Display",
+    "lua": "Shared"
+  },
+  "Shared": [
+    {
+      "Id": "keyboard-kd87a-numpad",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "KD87A + NumPad · общие файлы",
+      "Dependencies": [
+        "lua"
+      ]
+    },
+    {
+      "Id": "lua",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "Lua",
+      "Dependencies": []
+    }
+  ],
+  "Cards": [
+    {
+      "Id": "keyboard-gam",
+      "Manufacturer": "Dark Project",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "KD87A + NumPad",
+      "Category": "keyboard",
+      "Art": "keyboard",
+      "Variant": "GAM",
+      "Available": true,
+      "UsbIds": [
+        "0C45:8009",
+        "0C45:8007"
+      ],
+      "Products": [
+        "DP-KD-87A-000101-GAM",
+        "DP-KD-87A-000102-GAM"
+      ],
+      "Dependencies": [
+        "keyboard-kd87a-numpad"
+      ],
+      "Notice": {
+        "Ru": {
+          "Title": "Модуль для KD87A и NumPad",
+          "Intro": "Добавьте поддержку ревизии GAM.",
+          "Description": "Настраивайте подсветку, калибруйте цвета в трёх профилях и синхронизируйте NumPad с клавиатурой."
+        },
+        "En": {
+          "Title": "KD87A and NumPad module",
+          "Intro": "Add support for the GAM revision.",
+          "Description": "Customize lighting, calibrate colors for three profiles and sync your NumPad with the keyboard."
+        }
+      }
+    },
+    {
+      "Id": "keyboard-gms",
+      "Manufacturer": "Dark Project",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "KD87A + NumPad",
+      "Category": "keyboard",
+      "Art": "keyboard",
+      "Variant": "GMS",
+      "Available": true,
+      "UsbIds": [
+        "0C45:8009",
+        "0C45:8006"
+      ],
+      "Products": [
+        "KD-87A-000101-GMS",
+        "DP-KD-87A-000102-GMS"
+      ],
+      "Dependencies": [
+        "keyboard-kd87a-numpad"
+      ],
+      "Notice": {
+        "Ru": {
+          "Title": "Модуль для KD87A и NumPad",
+          "Intro": "Добавьте поддержку ревизии GMS.",
+          "Description": "Настраивайте подсветку, калибруйте цвета в трёх профилях и синхронизируйте NumPad с клавиатурой."
+        },
+        "En": {
+          "Title": "KD87A and NumPad module",
+          "Intro": "Add support for the GMS revision.",
+          "Description": "Customize lighting, calibrate colors for three profiles and sync your NumPad with the keyboard."
+        }
+      }
+    },
+    {
+      "Id": "mouse-g502",
+      "Manufacturer": "Logitech",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "Logitech G502 LIGHTSPEED",
+      "Category": "mouse",
+      "Art": "mouse",
+      "Available": true,
+      "UsbIds": [
+        "046D:C539",
+        "046D:C547",
+        "046D:C53A",
+        "046D:C07D",
+        "046D:C332",
+        "046D:C08B",
+        "046D:C08D",
+        "046D:C099",
+        "046D:C098",
+        "046D:C095"
+      ],
+      "Dependencies": [
+        "lua"
+      ],
+      "Notice": {
+        "Ru": {
+          "Title": "Модуль для мыши Logitech",
+          "Intro": "Настройте мышь под свои задачи.",
+          "Description": "Выберите чувствительность, назначьте действия кнопкам и настройте подсветку каждой зоны."
+        },
+        "En": {
+          "Title": "Logitech mouse module",
+          "Intro": "Personalize your mouse.",
+          "Description": "Choose sensitivity, assign button actions and customize lighting for each zone."
+        }
+      }
+    },
+    {
+      "Id": "headphones-hs5",
+      "Manufacturer": "Dark Project",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "HS5",
+      "Category": "headphones",
+      "Art": "headphones",
+      "Available": true,
+      "UsbIds": [
+        "10D6:B011"
+      ],
+      "Notice": {
+        "Ru": {
+          "Title": "Ваши наушники HS5",
+          "Intro": "Управляйте звуком и микрофоном в Центре управления.",
+          "Description": "Подберите эквалайзер, настройте объёмный звук и подавление шума микрофона."
+        },
+        "En": {
+          "Title": "Your HS5 headset",
+          "Intro": "Manage audio and microphone settings in Control Center.",
+          "Description": "Choose an equalizer preset, adjust spatial audio and set up microphone noise suppression."
+        }
+      }
+    },
+    {
+      "Id": "display-trofeo",
+      "Manufacturer": "Thermalright",
+      "Api": 1,
+      "MinHost": "2.0.2",
+      "Name": "Thermalright Trofeo Vision",
+      "Category": "display",
+      "Art": "display",
+      "Available": true,
+      "UsbIds": [
+        "0416:5302"
+      ],
+      "Notice": {
+        "Ru": {
+          "Title": "Модуль дисплея Trofeo Vision",
+          "Intro": "Выберите, что показывать на дисплее.",
+          "Description": "Создавайте макеты с показателями компьютера, часами и погодой. Настройте смену экранов для игр и музыки."
+        },
+        "En": {
+          "Title": "Trofeo Vision display module",
+          "Intro": "Choose what to show on your display.",
+          "Description": "Build layouts with system stats, clocks and weather. Switch screens automatically for games and music."
+        }
+      }
+    },
+    {
+      "Id": "hs6-pro",
+      "Manufacturer": "Dark Project",
+      "Name": "Dark Project HS6 PRO",
+      "Category": "headphones",
+      "Art": "hs6-pro",
+      "Available": false,
+      "Status": "Сбор закончен — ведётся разработка"
+    },
+    {
+      "Id": "ion-pro",
+      "Manufacturer": "Dark Project",
+      "Name": "Dark Project ION PRO · DP-ION-2001",
+      "Category": "mouse",
+      "Art": "ion-pro",
+      "Available": false,
+      "Status": "Открыт сбор денежных средств",
+      "Link": "https://mdd-soft.ru/"
+    },
+    {
+      "Id": "type-84",
+      "Manufacturer": "IO by Red Square",
+      "Name": "IO by Red Square TYPE 84 Magnetic Pro",
+      "Category": "keyboard",
+      "Art": "type-84",
+      "Available": false,
+      "Status": "Открыт сбор денежных средств",
+      "Link": "https://mdd-soft.ru/"
+    }
+  ]
+}
