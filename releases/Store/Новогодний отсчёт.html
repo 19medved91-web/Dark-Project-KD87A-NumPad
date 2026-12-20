@@ -805,7 +805,8 @@
     const dayPlural = new Intl.PluralRules('ru');
     const indicatorBandY = 116;
     const indicatorSize = 6;
-    const indicatorFont = `700 12px ${textFamily}`;
+    const headingFont = `700 13px ${textFamily}`;
+    const indicatorFont = `700 16px ${textFamily}`;
     const indicatorKeys = ['win', 'caps', 'fn', 'insert', 'num'];
     const indicatorLabels = ['WIN', 'CAPS', 'FN', 'INS', 'NUM'];
 
@@ -813,7 +814,7 @@
       const measure = newCanvas(1,1).getContext('2d');
       measure.font = indicatorFont;
       const lampY = indicatorBandY + 7;
-      const labelGap = 5, groupGap = 8;
+      const labelGap = 4, groupGap = 5;
       const labels = indicatorLabels.slice(0,count).map(label => measure.measureText(label));
       const rowWidth = labels.reduce((sum, label) => sum + indicatorSize + labelGap +
         label.actualBoundingBoxLeft + label.actualBoundingBoxRight, (count-1)*groupGap);
@@ -1079,7 +1080,7 @@
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'left';
       ctx.fillStyle = palette.heading;
-      ctx.font = '700 9px '+textFamily;
+      ctx.font = headingFont;
       ctx.fillText(time.celebrating?'С НОВЫМ ГОДОМ!':'ДО НОВОГО ГОДА',19,24);
       star(ctx,13,21,3.65,1.2,palette.heading);
       ctx.fillStyle = '#efb579a0';
@@ -1100,9 +1101,9 @@
         const days = String(time.days);
         ctx.fillText(days,11,71);
         const afterDays = 17 + ctx.measureText(days).width;
-        ctx.font = '600 13px '+textFamily;
+        ctx.font = '700 18px '+textFamily;
         ctx.fillStyle = palette.heading;
-        ctx.fillText(dayForm,afterDays,69);
+        ctx.fillText(dayForm,afterDays,69,143-afterDays);
       }
 
       const baseline = time.days>0?101:76;
@@ -1152,19 +1153,19 @@
       if (index < 3) {
         star(ctx, 25, h/2, 5, 1.8, '#e1c281');
         star(ctx, w-25, h/2, 5, 1.8, '#e1c281');
-        ctx.font = `700 10px ${textFamily}`;
+        ctx.font = `700 14px ${textFamily}`;
         ctx.fillText('ПРОФИЛЬ',w/2,15);
         ctx.font = `700 38px Georgia, serif`;
         ctx.fillText(['I','II','III'][index],w/2,46);
       } else if (index < 5) {
-        ctx.font = `700 8px ${textFamily}`;
+        ctx.font = `700 11px ${textFamily}`;
         ctx.fillText('Флешка',w/2,8);
-        ctx.font = `400 8px ${textFamily}`;
-        ctx.fillText(index===3?'Подключена':'Извлечена',w/2,18);
+        ctx.font = `600 11px ${textFamily}`;
+        ctx.fillText(index===3?'Подключена':'Извлечена',w/2,19,w-8);
       } else if (index <= 10) {
         const level = index-5;
         ctx.textAlign = 'left';
-        ctx.font = `700 9px ${textFamily}`;
+        ctx.font = headingFont;
         ctx.fillText('ЯРКОСТЬ',9,10);
         ctx.textAlign = 'right';
         ctx.fillText(`${level}/5`,w-9,10);
@@ -1195,7 +1196,7 @@
         }
         ctx.stroke();
         ctx.textAlign = 'left';
-        ctx.font = `700 13px ${textFamily}`;
+        ctx.font = `700 15px ${textFamily}`;
         ctx.fillText(['Тише','Громче','Без звука','Звук включён'][index-11],32,15,w-41);
       }
       ctx.restore();
@@ -1341,12 +1342,12 @@ function countdownRecord() {
   digits(2,62,81,14,24,2,ink(palette.digits),21,20);
   digits(3,108,81,14,24,2,ink(palette.seconds),21,20);
   field(4,8,12,137,indicatorBandY-12,1,ink(palette.heading),3,(ctx,n)=>{
-    ctx.font='700 9px '+textFamily;
+    ctx.font=headingFont;
     ctx.fillText(n===1?'С НОВЫМ ГОДОМ!':'ДО НОВОГО ГОДА',11,12);
     star(ctx,5,9,3.65,1.2,'white');ctx.fillRect(2,19,132,1);
     if(n===0){
-      ctx.font='700 7px '+textFamily;ctx.textAlign='center';
-      ctx.fillText('ДНИ',62,67);
+      ctx.textAlign='center';
+      ctx.fillText('ДНИ',62,69);
       ctx.font='400 21px '+digitsFamily;ctx.fillText(':',45,88);ctx.fillText(':',91,88);
     }
   });
