@@ -796,6 +796,7 @@
     const textFamily = '"Segoe UI", sans-serif';
     const digitsFamily = '"Arial Black", "Segoe UI", sans-serif';
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const dayAbbreviation = 'дн.';
     const dayForms = { one: 'день', few: 'дня', many: 'дней', other: 'дня' };
     const dayPlural = new Intl.PluralRules('ru');
     const indicatorBandY = 116;
@@ -1083,7 +1084,7 @@
         const afterDays = 17 + ctx.measureText(days).width;
         ctx.font = '700 18px '+textFamily;
         ctx.fillStyle = '#f4d28d';
-        ctx.fillText(dayForm,afterDays,69,143-afterDays);
+        ctx.fillText(dayAbbreviation,afterDays,69,143-afterDays);
       }
 
       const baseline = time.days>0?101:76;
@@ -1319,7 +1320,7 @@ function countdownRecord() {
     star(ctx,5,9,3.65,1.2,'white');ctx.fillRect(2,19,132,1);
     if(n===0){
       ctx.font='700 18px '+textFamily;
-      ctx.fillText('дн.',82,57);
+      ctx.fillText(dayAbbreviation,82,57);
       ctx.textAlign='center';
       ctx.font='400 21px '+digitsFamily;ctx.fillText(':',45,88);ctx.fillText(':',91,88);
     }
