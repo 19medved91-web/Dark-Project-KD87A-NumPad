@@ -11,7 +11,7 @@
   "id": "clock-new",
   "name": "Часы 2.3",
   "description": "Перемещай время, дату, день недели и индикаторы по экрану. Меняй размер текста и фон, включай или отключай подчёркивания.",
-  "version": "0.0.45",
+  "version": "0.0.46",
   "preview": "index.html",
   "positionEditing": true,
   "settings": [
@@ -2263,23 +2263,60 @@ const indicatorParts = clockLabels.map(label=>label.toLowerCase());
 const positionParts = [...clockParts,...indicatorParts];
 const clockPositionKey = (part,axis) => "position-v-"+part+"-"+axis;
 const indicatorRowHeight = 24;
-const indicatorRowEdges = [0,clockDisplayHeight-indicatorRowHeight];
+const indicatorInset = 3;
+const indicatorEdges = ['top','bottom','left','right'];
 
-function indicatorEdgeAt(y){
-  if(y>=0&&y<indicatorRowHeight)return indicatorRowEdges[0];
-  return y>=indicatorRowEdges[1]?indicatorRowEdges[1]:null;
+function horizontalIndicatorEdge(edge){
+  return edge==='top'||edge==='bottom';
 }
 
-function indicatorRowOrder(values,edge){
+function savedIndicatorEdge(values,part){
+  const x=values[clockPositionKey(part,'x')]??-1,y=values[clockPositionKey(part,'y')]??-1;
+  if(y===0||y===clockDisplayHeight)return y===0?'top':'bottom';
+  if(x===0||x===clockDisplayWidth)return x===0?'left':'right';
+  // Earlier versions stored the visible center of a snapped top or bottom row.
+  if(y>=0&&y<indicatorRowHeight)return 'top';
+  return y>=clockDisplayHeight-indicatorRowHeight?'bottom':null;
+}
+
+function indicatorEdgeAt(x,y,preferred){
+  const sideDistance=clockColumnWidth/2+indicatorInset+4;
+  const near=[
+    ['top',y,indicatorRowHeight],['bottom',clockDisplayHeight-y,indicatorRowHeight],
+    ['left',x,sideDistance],['right',clockDisplayWidth-x,sideDistance]
+  ].filter(([,distance,limit])=>distance<=limit);
+  if(near.some(([edge])=>edge===preferred))return preferred;
+  return near.sort((a,b)=>a[1]-b[1])[0]?.[0]??null;
+}
+
+function automaticIndicator(values,part){
+  return (values[clockPositionKey(part,'x')]??-1)<0&&(values[clockPositionKey(part,'y')]??-1)<0;
+}
+
+function indicatorEdgeOrder(values,edge){
+  const axis=horizontalIndicatorEdge(edge)?'x':'y';
+  const position=part=>values[clockPositionKey(part,axis)]??-1;
+  const order=part=>position(part)<0
+    ?(indicatorParts.indexOf(part)+.5)*clockDisplayHeight/indicatorParts.length
+    :position(part);
   return indicatorParts
-    .filter(part=>indicatorEdgeAt(values[clockPositionKey(part,'y')]??-1)===edge)
-    .sort((a,b)=>(values[clockPositionKey(a,'x')]??-1)-(values[clockPositionKey(b,'x')]??-1));
+    .filter(part=>savedIndicatorEdge(values,part)===edge||(edge==='right'&&automaticIndicator(values,part)))
+    .sort((a,b)=>order(a)-order(b));
 }
 
-function indicatorRowCell(edge,index,count){
-  const x=Math.floor(index*clockDisplayWidth/count);
-  const right=Math.floor((index+1)*clockDisplayWidth/count);
-  return {x,y:edge,w:right-x,h:indicatorRowHeight};
+function indicatorEdgeCell(edge,index,count,top,bottom){
+  if(horizontalIndicatorEdge(edge)){
+    const width=clockDisplayWidth-2*indicatorInset;
+    const x=indicatorInset+Math.floor(index*width/count);
+    const right=indicatorInset+Math.floor((index+1)*width/count);
+    const y=edge==='top'?indicatorInset:clockDisplayHeight-indicatorInset-indicatorRowHeight;
+    return {x,y,w:right-x,h:indicatorRowHeight};
+  }
+  const height=bottom-top;
+  const y=top+Math.floor(index*height/count);
+  const end=top+Math.floor((index+1)*height/count);
+  const x=edge==='left'?indicatorInset:clockDisplayWidth-indicatorInset-clockColumnWidth;
+  return {x,y,w:clockColumnWidth,h:end-y};
 }
 
 function indicatorRect(layout,index,num){
@@ -2499,14 +2536,21 @@ const clockNewKdExport = (() => {
     const readoutWidth=hasColumn?width-columnWidth:width;
     const cellsFor = names => {
       const snapped=new Map();
-      let top=0,bottom=height;
-      for(const edge of indicatorRowEdges){
-        const row=indicatorRowOrder(values,edge).map(part=>part.toUpperCase()).filter(label=>names.includes(label));
-        if(!row.length)continue;
-        if(edge===0)top=indicatorRowHeight;
-        else bottom=edge;
+      const groups=Object.fromEntries(indicatorEdges.map(edge=>{
+        const row=indicatorEdgeOrder(values,edge).map(part=>part.toUpperCase()).filter(label=>names.includes(label));
+        // Keep the ordinary right column until an indicator is explicitly snapped to it.
+        const pinned=edge!=='right'||row.some(label=>savedIndicatorEdge(values,label.toLowerCase())==='right');
+        return [edge,pinned?row:[]];
+      }));
+      const top=groups.top.length?indicatorInset+indicatorRowHeight:0;
+      const bottom=groups.bottom.length?height-indicatorInset-indicatorRowHeight:height;
+      const left=groups.left.length?indicatorInset+columnWidth:0;
+      const right=groups.right.length?width-indicatorInset-columnWidth:width;
+      for(const edge of indicatorEdges){
+        const row=groups[edge];
         for(const [index,label] of row.entries()){
-          snapped.set(label,{...indicatorRowCell(edge,index,row.length),manual:true});
+          const rect=indicatorEdgeCell(edge,index,row.length,Math.max(top,indicatorInset),Math.min(bottom,height-indicatorInset));
+          snapped.set(label,{...rect,manual:true});
         }
       }
 
@@ -2519,16 +2563,16 @@ const clockNewKdExport = (() => {
         const y=top+Math.floor(index*available/free.length);
         const cellHeight=top+Math.floor((index+1)*available/free.length)-y;
         const part=label.toLowerCase();
-        const centerX=values[clockPositionKey(part,'x')]??-1,centerY=values[clockPositionKey(part,'y')]??-1;
-        if(centerX<0&&centerY<0)return [label,{x:readoutWidth,y,w:columnWidth,h:cellHeight}];
+        if(automaticIndicator(values,part))return [label,{x:readoutWidth,y,w:columnWidth,h:cellHeight}];
 
+        const centerX=values[clockPositionKey(part,'x')]??-1,centerY=values[clockPositionKey(part,'y')]??-1;
         const halfLabelWidth=16,halfLabelHeight=8;
         const desiredCenterY=centerY<0?y+Math.floor(cellHeight/2):centerY;
         const cy=Math.min(bottom-halfLabelHeight,Math.max(top+halfLabelHeight,desiredCenterY));
         const h=Math.min(cellHeight,2*(cy-top)+1,2*(bottom-cy));
         const desiredCenterX=centerX<0?readoutWidth+Math.floor(columnWidth/2):centerX;
-        const cx=Math.min(width-halfLabelWidth,Math.max(halfLabelWidth,desiredCenterX));
-        const w=Math.min(columnWidth,2*cx+1,2*(width-cx));
+        const cx=Math.min(right-halfLabelWidth,Math.max(left+halfLabelWidth,desiredCenterX));
+        const w=Math.min(columnWidth,2*(cx-left)+1,2*(right-cx));
         return [label,{x:cx-Math.floor(w/2),y:cy-Math.floor(h/2),w,h,manual:true}];
       }));
     };
@@ -2934,8 +2978,9 @@ const clockNewKdExport = (() => {
       if (!positionParts.includes(part)) return;
       const keys = ["x", "y"].map(axis => clockPositionKey(part, axis));
       const initialValues=readThemeValues();
-      const start=positionValues(clockNewKdExport(initialValues,el),part,keys);
-      clockDrag = {id:event.pointerId, part, keys, x:event.clientX, y:event.clientY, start, initialValues, values:{}};
+      const initialTheme=clockNewKdExport(initialValues,el);
+      const start=positionValues(initialTheme,part,keys);
+      clockDrag = {id:event.pointerId, part, keys, x:event.clientX, y:event.clientY, start, initialValues, initialTheme, values:{}};
       el.screen.setPointerCapture(event.pointerId);
       el.screen.setAttribute("data-dragging", "");
       event.preventDefault();
@@ -2957,9 +3002,11 @@ const clockNewKdExport = (() => {
       if(indicatorParts.includes(part)){
         candidate[xKey]=Math.min(clockDisplayWidth,Math.max(0,candidate[xKey]));
         candidate[yKey]=Math.min(clockDisplayHeight,Math.max(0,candidate[yKey]));
-        const edge=indicatorEdgeAt(candidate[yKey]);
+        const preferred=savedIndicatorEdge(initialValues,part)??(automaticIndicator(initialValues,part)?'right':null);
+        const edge=indicatorEdgeAt(candidate[xKey],candidate[yKey],preferred);
         if(edge!==null){
-          clockDrag.values=snappedIndicatorPositions(part,candidate[xKey],edge,initialValues);
+          const along=horizontalIndicatorEdge(edge)?candidate[xKey]:candidate[yKey];
+          clockDrag.values=snappedIndicatorPositions(part,along,edge,initialValues,clockDrag.initialTheme.layout);
           layoutClock();
           return;
         }
@@ -2968,18 +3015,20 @@ const clockNewKdExport = (() => {
       layoutClock();
     }
 
-    function snappedIndicatorPositions(part,x,edge,values){
-      const order=indicatorRowOrder(values,edge);
+    function snappedIndicatorPositions(part,along,edge,values,layout){
+      const order=indicatorEdgeOrder(values,edge);
       const shown=order.filter(item=>item===part||
         (values['show-'+item]!==false&&(item!=='num'||numpadConnected)));
-      const next=shown.find((item,index)=>{
-        const cell=indicatorRowCell(edge,index,shown.length);
-        return item!==part&&x<cell.x+cell.w/2;
+      const horizontal=horizontalIndicatorEdge(edge);
+      const next=shown.find(item=>{
+        if(item===part)return false;
+        const cell=indicatorRect(layout,indicatorParts.indexOf(item),numpadConnected);
+        return along<(horizontal?cell.x+cell.w/2:cell.y+cell.h/2);
       });
 
       let row;
       if(order.includes(part)){
-        // Keep hidden items in the same slots when reordering the visible row.
+        // Keep hidden items in the same slots when reordering the visible edge.
         const moved=shown.filter(item=>item!==part);
         moved.splice(next===undefined?moved.length:moved.indexOf(next),0,part);
         row=order.map(item=>shown.includes(item)?moved.shift():item);
@@ -2987,11 +3036,13 @@ const clockNewKdExport = (() => {
         row=[...order];
         row.splice(next===undefined?row.length:row.indexOf(next),0,part);
       }
+      const length=horizontal?clockDisplayWidth:clockDisplayHeight;
+      const anchor=edge==='top'||edge==='left'?0:(horizontal?clockDisplayHeight:clockDisplayWidth);
       return Object.fromEntries(row.flatMap((item,index)=>{
-        const cell=indicatorRowCell(edge,index,row.length);
+        const center=Math.floor((index+.5)*length/row.length);
         return [
-          [clockPositionKey(item,'x'),cell.x+Math.floor(cell.w/2)],
-          [clockPositionKey(item,'y'),cell.y+Math.floor(cell.h/2)]
+          [clockPositionKey(item,'x'),horizontal?center:anchor],
+          [clockPositionKey(item,'y'),horizontal?anchor:center]
         ];
       }));
     }
