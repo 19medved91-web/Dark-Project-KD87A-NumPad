@@ -1309,7 +1309,7 @@ function countdownRecord() {
       ctx.fillText(n===10?'—':String(n),cell/2,baseline,cell);
     });
   }
-  digits(0,12,39,23,37,5,0xff9b,34,32);
+  digits(0,0,39,17,37,5,0xff9b,34,32);
   digits(1,16,81,14,24,2,0xff9b,21,20);
   digits(2,62,81,14,24,2,0xff9b,21,20);
   digits(3,108,81,14,24,2,0xfeD2,21,20);
@@ -1318,8 +1318,9 @@ function countdownRecord() {
     ctx.fillText(n===1?'С НОВЫМ ГОДОМ!':'ДО НОВОГО ГОДА',11,12);
     star(ctx,5,9,3.65,1.2,'white');ctx.fillRect(2,19,132,1);
     if(n===0){
+      ctx.font='700 18px '+textFamily;
+      ctx.fillText('дн.',82,57);
       ctx.textAlign='center';
-      ctx.fillText('ДНИ',62,69);
       ctx.font='400 21px '+digitsFamily;ctx.fillText(':',45,88);ctx.fillText(':',91,88);
     }
   });
