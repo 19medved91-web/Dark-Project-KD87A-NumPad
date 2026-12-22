@@ -11,7 +11,7 @@
   "id": "clock-new",
   "name": "Часы 2.3",
   "description": "Перемещай время, дату, день недели и индикаторы по экрану. Меняй размер текста и фон, включай или отключай подчёркивания.",
-  "version": "0.0.46",
+  "version": "0.0.48",
   "preview": "index.html",
   "positionEditing": true,
   "settings": [
@@ -2263,7 +2263,6 @@ const indicatorParts = clockLabels.map(label=>label.toLowerCase());
 const positionParts = [...clockParts,...indicatorParts];
 const clockPositionKey = (part,axis) => "position-v-"+part+"-"+axis;
 const indicatorRowHeight = 24;
-const indicatorInset = 3;
 const indicatorEdges = ['top','bottom','left','right'];
 
 function horizontalIndicatorEdge(edge){
@@ -2280,7 +2279,7 @@ function savedIndicatorEdge(values,part){
 }
 
 function indicatorEdgeAt(x,y,preferred){
-  const sideDistance=clockColumnWidth/2+indicatorInset+4;
+  const sideDistance=clockColumnWidth/2+7;
   const near=[
     ['top',y,indicatorRowHeight],['bottom',clockDisplayHeight-y,indicatorRowHeight],
     ['left',x,sideDistance],['right',clockDisplayWidth-x,sideDistance]
@@ -2306,16 +2305,15 @@ function indicatorEdgeOrder(values,edge){
 
 function indicatorEdgeCell(edge,index,count,top,bottom){
   if(horizontalIndicatorEdge(edge)){
-    const width=clockDisplayWidth-2*indicatorInset;
-    const x=indicatorInset+Math.floor(index*width/count);
-    const right=indicatorInset+Math.floor((index+1)*width/count);
-    const y=edge==='top'?indicatorInset:clockDisplayHeight-indicatorInset-indicatorRowHeight;
+    const x=Math.floor(index*clockDisplayWidth/count);
+    const right=Math.floor((index+1)*clockDisplayWidth/count);
+    const y=edge==='top'?0:clockDisplayHeight-indicatorRowHeight;
     return {x,y,w:right-x,h:indicatorRowHeight};
   }
   const height=bottom-top;
   const y=top+Math.floor(index*height/count);
   const end=top+Math.floor((index+1)*height/count);
-  const x=edge==='left'?indicatorInset:clockDisplayWidth-indicatorInset-clockColumnWidth;
+  const x=edge==='left'?0:clockDisplayWidth-clockColumnWidth;
   return {x,y,w:clockColumnWidth,h:end-y};
 }
 
@@ -2542,14 +2540,14 @@ const clockNewKdExport = (() => {
         const pinned=edge!=='right'||row.some(label=>savedIndicatorEdge(values,label.toLowerCase())==='right');
         return [edge,pinned?row:[]];
       }));
-      const top=groups.top.length?indicatorInset+indicatorRowHeight:0;
-      const bottom=groups.bottom.length?height-indicatorInset-indicatorRowHeight:height;
-      const left=groups.left.length?indicatorInset+columnWidth:0;
-      const right=groups.right.length?width-indicatorInset-columnWidth:width;
+      const top=groups.top.length?indicatorRowHeight:0;
+      const bottom=groups.bottom.length?height-indicatorRowHeight:height;
+      const left=groups.left.length?columnWidth:0;
+      const right=groups.right.length?width-columnWidth:width;
       for(const edge of indicatorEdges){
         const row=groups[edge];
         for(const [index,label] of row.entries()){
-          const rect=indicatorEdgeCell(edge,index,row.length,Math.max(top,indicatorInset),Math.min(bottom,height-indicatorInset));
+          const rect=indicatorEdgeCell(edge,index,row.length,top,bottom);
           snapped.set(label,{...rect,manual:true});
         }
       }
