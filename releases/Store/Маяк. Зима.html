@@ -11,7 +11,7 @@
   "themeId": 29,
   "name": "Маяк. Зима",
   "description": "Зимний маяк, часы и анимации событий. На KD фон статичный. В предпросмотре движутся луч и снег.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "preview": "index.html",
   "settings": [],
   "exports": []
@@ -822,7 +822,7 @@ const storeThemeExport=(()=>{
     const events=[];
     for(let index=0;index<eventCount;index++){
       const paint=wholeEvents||index>=5?eventPainter:index<3?painter:null;
-      const bounds=wholeEvents?fullScreen:index<3?cover:null;
+      const bounds=wholeEvents&&!(theme.flags&1)?fullScreen:index<3?cover:null;
       // The five newly full-screen tracks share the LCD dictionary with the level overlays.
       const step=wholeEvents&&index<5?55:33;
       events.push(await eventTrack(theme,index,paint,step,bounds,paint?blockPool:null));
@@ -1528,8 +1528,8 @@ function lighthouseEventDuration(index) {
   return index < 3 ? 1500 : 1200;
 }
 
-function lighthouseEventRect(index) {
-  return {x: 0, y: 0, w: 240, h: 135};
+function lighthouseEventRect() {
+  return {x: 43, y: 7, w: 154, h: 121};
 }
 
 function paintLighthouseEvent(context, index, age = 400) {
@@ -1543,13 +1543,11 @@ function paintLighthouseEvent(context, index, age = 400) {
 
   context.save();
   context.globalAlpha = 1;
-  context.fillStyle = '#071521';
+  context.fillStyle = '#000';
   context.fillRect(0, 0, 240, 135);
-  context.fillStyle = '#0b2031';
-  context.fillRect(0, 8, 240, 119);
   context.fillStyle = '#355065';
-  context.fillRect(0, 8, 240, 1);
-  context.fillRect(0, 126, 240, 1);
+  context.fillRect(43, 8, 154, 1);
+  context.fillRect(43, 126, 154, 1);
   context.fillRect(94, 31, 52, 1);
   context.fillStyle = amber;
   context.fillRect(96 + step * 6, 31, 6, 1);
@@ -1577,10 +1575,10 @@ function paintLighthouseEvent(context, index, age = 400) {
     context.font = '700 43px "Segoe UI", Arial, sans-serif';
     context.fillText(level * 20 + '%', 120, 64);
     for (let segment = 0; segment < steps; segment++) {
-      const left = 35 + segment * 35;
-      const filled = 6 * Math.round(5 * Math.max(0, Math.min(1, progress - segment)));
+      const left = 44 + segment * 31;
+      const filled = 5.6 * Math.round(5 * Math.max(0, Math.min(1, progress - segment)));
       context.fillStyle = '#27455a';
-      context.fillRect(left, 101, 30, 8);
+      context.fillRect(left, 101, 28, 8);
       context.fillStyle = amber;
       context.fillRect(left, 101, filled, 8);
     }
@@ -1589,7 +1587,7 @@ function paintLighthouseEvent(context, index, age = 400) {
     context.font = '600 24px "Segoe UI", Arial, sans-serif';
     const label = flash ? (index === 3 ? 'Подключена' : 'Извлечена') :
       ['Тише', 'Громче', 'Без звука', 'Звук включён'][index - 11];
-    context.fillText(label, 120, 105);
+    context.fillText(label, 120, 105, 148);
     context.strokeStyle = amber;
     context.lineWidth = 2;
     context.lineCap = 'round';
@@ -1715,7 +1713,7 @@ function paintLighthouseEvent(context, index, age = 400) {
       }
 
       function nativeEvent(index, age = 400) {
-        const rect = lighthouseEventRect(index);
+        const rect = lighthouseEventRect();
         const rendered = document.createElement('canvas');
         rendered.width = rect.w * 2;
         rendered.height = rect.h * 2;
@@ -1798,7 +1796,8 @@ function paintLighthouseEvent(context, index, age = 400) {
         storeThemeExport.register(29, async () => {
           const [indicators,indicatorsNum] = await Promise.all([indicatorLayout('four'),indicatorLayout('five')]);
           return {
-            flags:0,
+            // Use the firmware's full-screen clock transition and restoration.
+            flags:1,
             contiguousEventFrames:true,
             approvedMasks:Uint8Array.from(atob(approvedArtwork.masks), char => char.charCodeAt(0)),
             clock:{...approvedArtwork.clock,hour:'#fff3da',minute:'#fff3da'},
